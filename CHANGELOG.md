@@ -2,6 +2,12 @@
 
 All notable architectural, data, modeling, API, frontend, and QA changes to **Tashkent Real Estate Price Prediction** are documented in this file.
 
+## [0.13.0-phase12] - 2026-12-06
+### Added
+- Implemented `src/models/uncertainty.py` (`CalibratedUncertaintyPredictor` — locally-adaptive Split Conformal Prediction in log-price space calibrated on `val.parquet` + $k$-NN density & completeness reliability scoring).
+- Achieved `82.06%` empirical test coverage at `80%` nominal target (median width `$28,075`) and `90.37%` empirical test coverage at `90%` nominal target (median width `$40,693`) on locked `test.parquet` (`n=301`).
+- Generated `reports/uncertainty_report.md` and `tests/test_phase12_uncertainty.py`.
+
 ## [0.12.0-phase11] - 2026-12-06
 ### Added
 - Implemented `src/models/explainability.py` and `scripts/run_phase11_explainability.py` computing validation permutation importance, native CatBoost feature importance, exact global TreeSHAP rankings, and single-property local TreeSHAP contributions.

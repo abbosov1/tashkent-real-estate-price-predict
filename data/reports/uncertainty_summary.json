@@ -1,0 +1,146 @@
+{
+  "methodology": "Locally-Adaptive Split Conformal Prediction in log-price space calibrated on val.parquet (n=300)",
+  "conformal_quantiles": {
+    "80": 1.5674,
+    "90": 2.2565
+  },
+  "test_marginal_coverage_80_pct": 82.06,
+  "test_marginal_coverage_90_pct": 90.37,
+  "mean_width_80_usd": 60943.24,
+  "median_width_80_usd": 28074.69,
+  "mean_width_90_usd": 89866.9,
+  "median_width_90_usd": 40693.2,
+  "median_relative_width_80_pct": 34.42,
+  "coverage_by_district": [
+    {
+      "district": "Yashnobod",
+      "count": 84,
+      "coverage_80_pct": 84.5,
+      "coverage_90_pct": 90.5,
+      "median_width_80_usd": 23151.0,
+      "median_width_90_usd": 33505.0
+    },
+    {
+      "district": "Mirzo Ulugbek",
+      "count": 67,
+      "coverage_80_pct": 80.6,
+      "coverage_90_pct": 88.1,
+      "median_width_80_usd": 41732.0,
+      "median_width_90_usd": 60733.0
+    },
+    {
+      "district": "Mirabad",
+      "count": 42,
+      "coverage_80_pct": 95.2,
+      "coverage_90_pct": 97.6,
+      "median_width_80_usd": 27759.0,
+      "median_width_90_usd": 40089.0
+    },
+    {
+      "district": "Yunusobod",
+      "count": 24,
+      "coverage_80_pct": 66.7,
+      "coverage_90_pct": 79.2,
+      "median_width_80_usd": 36983.0,
+      "median_width_90_usd": 53536.0
+    },
+    {
+      "district": "Bektemir",
+      "count": 20,
+      "coverage_80_pct": 75.0,
+      "coverage_90_pct": 85.0,
+      "median_width_80_usd": 13698.0,
+      "median_width_90_usd": 19756.0
+    },
+    {
+      "district": "Yakkasaroy",
+      "count": 19,
+      "coverage_80_pct": 84.2,
+      "coverage_90_pct": 94.7,
+      "median_width_80_usd": 65805.0,
+      "median_width_90_usd": 96526.0
+    },
+    {
+      "district": "Chilonzor",
+      "count": 12,
+      "coverage_80_pct": 83.3,
+      "coverage_90_pct": 100.0,
+      "median_width_80_usd": 22823.0,
+      "median_width_90_usd": 33014.0
+    },
+    {
+      "district": "Sergeli",
+      "count": 9,
+      "coverage_80_pct": 77.8,
+      "coverage_90_pct": 88.9,
+      "median_width_80_usd": 35633.0,
+      "median_width_90_usd": 52194.0
+    },
+    {
+      "district": "Shayxontohur",
+      "count": 8,
+      "coverage_80_pct": 62.5,
+      "coverage_90_pct": 75.0,
+      "median_width_80_usd": 112242.0,
+      "median_width_90_usd": 168741.0
+    },
+    {
+      "district": "Yangihayot",
+      "count": 6,
+      "coverage_80_pct": 100.0,
+      "coverage_90_pct": 100.0,
+      "median_width_80_usd": 24004.0,
+      "median_width_90_usd": 34722.0
+    },
+    {
+      "district": "Olmazor",
+      "count": 5,
+      "coverage_80_pct": 60.0,
+      "coverage_90_pct": 100.0,
+      "median_width_80_usd": 44842.0,
+      "median_width_90_usd": 65102.0
+    },
+    {
+      "district": "Uchtepa",
+      "count": 5,
+      "coverage_80_pct": 80.0,
+      "coverage_90_pct": 100.0,
+      "median_width_80_usd": 15121.0,
+      "median_width_90_usd": 21822.0
+    }
+  ],
+  "coverage_by_price_segment": [
+    {
+      "price_segment": "Economy (<$65k)",
+      "count": 56,
+      "coverage_80_pct": 69.6,
+      "coverage_90_pct": 83.9,
+      "mean_width_80_usd": 22732.0,
+      "mean_width_90_usd": 33137.0
+    },
+    {
+      "price_segment": "Mid-Market ($65k-$110k)",
+      "count": 158,
+      "coverage_80_pct": 88.0,
+      "coverage_90_pct": 94.3,
+      "mean_width_80_usd": 31896.0,
+      "mean_width_90_usd": 46420.0
+    },
+    {
+      "price_segment": "Upper-Mid ($110k-$200k)",
+      "count": 73,
+      "coverage_80_pct": 79.5,
+      "coverage_90_pct": 89.0,
+      "mean_width_80_usd": 94140.0,
+      "mean_width_90_usd": 142071.0
+    },
+    {
+      "price_segment": "Luxury (>$200k)",
+      "count": 14,
+      "coverage_80_pct": 78.6,
+      "coverage_90_pct": 78.6,
+      "mean_width_80_usd": 368510.0,
+      "mean_width_90_usd": 534910.0
+    }
+  ]
+}

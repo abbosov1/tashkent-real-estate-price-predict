@@ -81,13 +81,13 @@ Status Legend: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `TESTING` | `PASSED` 
 - [x] Generate explainability visualizations and author `reports/model_explainability.md` distinguishing predictive association from causation
 - [x] Run explainability tests and generate `PHASE_11_REPORT.md`
 
-## Phase 12: Model Uncertainty and Reliability — `IN_PROGRESS`
-- [ ] Implement calibrated prediction intervals (80% and 90% conformalized quantile / residual intervals)
-- [ ] Measure empirical coverage and interval width overall, by district, and by price segment
-- [ ] Implement feature-completeness & training-density reliability scoring
-- [ ] Run calibration tests and generate `PHASE_12_REPORT.md`
+## Phase 12: Model Uncertainty and Reliability — `PASSED`
+- [x] Implement calibrated prediction intervals (80% and 90% conformalized quantile / residual intervals)
+- [x] Measure empirical coverage and interval width overall, by district, and by price segment
+- [x] Implement feature-completeness & training-density reliability scoring
+- [x] Run calibration tests and generate `PHASE_12_REPORT.md`
 
-## Phase 13: Model Artifacts and Inference Pipeline — `NOT_STARTED`
+## Phase 13: Model Artifacts and Inference Pipeline — `IN_PROGRESS`
 - [ ] Export versioned model, preprocessor, calibrator, schema, and SHA-256 metadata to `artifacts/`
 - [ ] Implement `src/inference/{validation.py,model_loader.py,predictor.py,output_formatter.py}`
 - [ ] Verify training-inference parity and strict input rejection on invalid payloads
