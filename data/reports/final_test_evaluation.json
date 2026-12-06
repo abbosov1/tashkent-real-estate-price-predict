@@ -1,0 +1,534 @@
+{
+  "champion_model": "CatBoost Regressor (Tuned)",
+  "champion_family": "CatBoost Regressor",
+  "champion_params": {
+    "iterations": 684,
+    "learning_rate": 0.07215964178207647,
+    "depth": 7,
+    "l2_leaf_reg": 7.293696705370003,
+    "subsample": 0.7051461235739506,
+    "random_strength": 2.7652378632447703
+  },
+  "acceptance_decision": "CONDITIONAL_ACCEPTANCE",
+  "mae_improvement_over_best_baseline_pct": 6.06,
+  "val_metrics": {
+    "mae_usd": 21987.32,
+    "rmse_usd": 86381.36,
+    "r2": 0.3749,
+    "medae_usd": 7999.9,
+    "mape_pct": 14.54,
+    "mdape_pct": 8.59,
+    "within_10pct": 55.67,
+    "within_15pct": 66.33,
+    "within_20pct": 78.33
+  },
+  "test_metrics": {
+    "mae_usd": 20480.22,
+    "rmse_usd": 100171.29,
+    "r2": 0.4435,
+    "medae_usd": 7342.58,
+    "mape_pct": 13.62,
+    "mdape_pct": 8.28,
+    "within_10pct": 57.48,
+    "within_15pct": 70.43,
+    "within_20pct": 79.73
+  },
+  "baseline_test_comparison": [
+    {
+      "model_name": "Mean Dummy Regressor",
+      "test_metrics": {
+        "mae_usd": 46019.72,
+        "rmse_usd": 134282.95,
+        "r2": -0.0,
+        "medae_usd": 32905.55,
+        "mape_pct": 45.58,
+        "mdape_pct": 37.28,
+        "within_10pct": 17.94,
+        "within_15pct": 23.59,
+        "within_20pct": 33.22
+      }
+    },
+    {
+      "model_name": "Median Dummy Regressor",
+      "test_metrics": {
+        "mae_usd": 41720.12,
+        "rmse_usd": 135718.14,
+        "r2": -0.0215,
+        "medae_usd": 21607.0,
+        "mape_pct": 33.5,
+        "mdape_pct": 25.33,
+        "within_10pct": 17.94,
+        "within_15pct": 28.57,
+        "within_20pct": 37.87
+      }
+    },
+    {
+      "model_name": "Linear Regression",
+      "test_metrics": {
+        "mae_usd": 26263.0,
+        "rmse_usd": 72826.17,
+        "r2": 0.7059,
+        "medae_usd": 12432.37,
+        "mape_pct": 21.12,
+        "mdape_pct": 14.77,
+        "within_10pct": 38.87,
+        "within_15pct": 51.16,
+        "within_20pct": 65.78
+      }
+    },
+    {
+      "model_name": "Log-Target Ridge Regression",
+      "test_metrics": {
+        "mae_usd": 21801.3,
+        "rmse_usd": 58744.21,
+        "r2": 0.8086,
+        "medae_usd": 11004.11,
+        "mape_pct": 17.18,
+        "mdape_pct": 10.95,
+        "within_10pct": 45.51,
+        "within_15pct": 59.8,
+        "within_20pct": 67.44
+      }
+    }
+  ],
+  "temporal_test_metrics": {
+    "mae_usd": 78905.35,
+    "rmse_usd": 206538.06,
+    "r2": 0.327,
+    "medae_usd": 26554.29,
+    "mape_pct": 26.76,
+    "mdape_pct": 21.53,
+    "within_10pct": 24.69,
+    "within_15pct": 40.74,
+    "within_20pct": 46.91
+  },
+  "geographic_lodo_summary": [
+    {
+      "held_out_district": "Bektemir",
+      "rows": 117,
+      "mae_usd": 11657.95,
+      "mape_pct": 13.88,
+      "within_20pct": 74.36
+    },
+    {
+      "held_out_district": "Mirabad",
+      "rows": 245,
+      "mae_usd": 28621.85,
+      "mape_pct": 17.33,
+      "within_20pct": 76.33
+    },
+    {
+      "held_out_district": "Mirzo Ulugbek",
+      "rows": 382,
+      "mae_usd": 29211.87,
+      "mape_pct": 17.58,
+      "within_20pct": 68.59
+    },
+    {
+      "held_out_district": "Yakkasaroy",
+      "rows": 104,
+      "mae_usd": 45040.91,
+      "mape_pct": 19.46,
+      "within_20pct": 56.73
+    },
+    {
+      "held_out_district": "Yashnobod",
+      "rows": 472,
+      "mae_usd": 12944.73,
+      "mape_pct": 13.63,
+      "within_20pct": 78.81
+    },
+    {
+      "held_out_district": "Yunusobod",
+      "rows": 136,
+      "mae_usd": 30638.93,
+      "mape_pct": 17.74,
+      "within_20pct": 63.97
+    }
+  ],
+  "underprediction_rate_pct": 47.18,
+  "overprediction_rate_pct": 52.82,
+  "by_district": [
+    {
+      "district": "Yashnobod",
+      "count": 84,
+      "mae_usd": 11244.95,
+      "medae_usd": 6998.5,
+      "rmse_usd": 19791.09,
+      "mape_pct": 12.55,
+      "mdape_pct": 6.72,
+      "within_15pct": 72.62,
+      "mean_signed_bias_usd": 2341.09
+    },
+    {
+      "district": "Mirzo Ulugbek",
+      "count": 67,
+      "mae_usd": 39945.67,
+      "medae_usd": 7731.03,
+      "rmse_usd": 204137.53,
+      "mape_pct": 14.17,
+      "mdape_pct": 9.31,
+      "within_15pct": 67.16,
+      "mean_signed_bias_usd": -25481.36
+    },
+    {
+      "district": "Mirabad",
+      "count": 42,
+      "mae_usd": 19788.92,
+      "medae_usd": 4109.46,
+      "rmse_usd": 43956.9,
+      "mape_pct": 12.71,
+      "mdape_pct": 3.77,
+      "within_15pct": 73.81,
+      "mean_signed_bias_usd": 1081.24
+    },
+    {
+      "district": "Yunusobod",
+      "count": 24,
+      "mae_usd": 15821.12,
+      "medae_usd": 10816.33,
+      "rmse_usd": 19221.76,
+      "mape_pct": 17.97,
+      "mdape_pct": 10.62,
+      "within_15pct": 66.67,
+      "mean_signed_bias_usd": -2114.65
+    },
+    {
+      "district": "Bektemir",
+      "count": 20,
+      "mae_usd": 6459.07,
+      "medae_usd": 2395.15,
+      "rmse_usd": 11227.88,
+      "mape_pct": 7.61,
+      "mdape_pct": 4.27,
+      "within_15pct": 85.0,
+      "mean_signed_bias_usd": -4071.49
+    },
+    {
+      "district": "Yakkasaroy",
+      "count": 19,
+      "mae_usd": 20181.41,
+      "medae_usd": 10246.72,
+      "rmse_usd": 34666.61,
+      "mape_pct": 11.1,
+      "mdape_pct": 8.7,
+      "within_15pct": 73.68,
+      "mean_signed_bias_usd": -11810.67
+    },
+    {
+      "district": "Chilonzor",
+      "count": 12,
+      "mae_usd": 4996.42,
+      "medae_usd": 3933.34,
+      "rmse_usd": 5650.83,
+      "mape_pct": 7.65,
+      "mdape_pct": 5.32,
+      "within_15pct": 83.33,
+      "mean_signed_bias_usd": 728.15
+    },
+    {
+      "district": "Sergeli",
+      "count": 9,
+      "mae_usd": 9945.56,
+      "medae_usd": 8071.71,
+      "rmse_usd": 12576.13,
+      "mape_pct": 17.0,
+      "mdape_pct": 16.26,
+      "within_15pct": 44.44,
+      "mean_signed_bias_usd": 4137.8
+    },
+    {
+      "district": "Shayxontohur",
+      "count": 8,
+      "mae_usd": 47989.86,
+      "medae_usd": 25339.99,
+      "rmse_usd": 82155.1,
+      "mape_pct": 26.92,
+      "mdape_pct": 25.38,
+      "within_15pct": 25.0,
+      "mean_signed_bias_usd": -6816.95
+    },
+    {
+      "district": "Yangihayot",
+      "count": 6,
+      "mae_usd": 8695.28,
+      "medae_usd": 7018.74,
+      "rmse_usd": 10845.52,
+      "mape_pct": 12.58,
+      "mdape_pct": 11.23,
+      "within_15pct": 83.33,
+      "mean_signed_bias_usd": 8695.28
+    },
+    {
+      "district": "Olmazor",
+      "count": 5,
+      "mae_usd": 14284.67,
+      "medae_usd": 3263.93,
+      "rmse_usd": 20860.58,
+      "mape_pct": 14.22,
+      "mdape_pct": 3.3,
+      "within_15pct": 60.0,
+      "mean_signed_bias_usd": 13944.23
+    },
+    {
+      "district": "Uchtepa",
+      "count": 5,
+      "mae_usd": 32632.22,
+      "medae_usd": 5616.96,
+      "rmse_usd": 65309.31,
+      "mape_pct": 32.1,
+      "mdape_pct": 9.56,
+      "within_15pct": 80.0,
+      "mean_signed_bias_usd": 30792.09
+    }
+  ],
+  "by_price_segment": [
+    {
+      "price_segment": "Economy (<$65k)",
+      "count": 56,
+      "mae_usd": 8472.01,
+      "medae_usd": 5725.14,
+      "rmse_usd": 13069.81,
+      "mape_pct": 17.4,
+      "mdape_pct": 10.29,
+      "within_15pct": 66.07,
+      "mean_signed_bias_usd": 5472.82
+    },
+    {
+      "price_segment": "Mid-Market ($65k-$110k)",
+      "count": 158,
+      "mae_usd": 8344.72,
+      "medae_usd": 5341.36,
+      "rmse_usd": 12092.27,
+      "mape_pct": 9.65,
+      "mdape_pct": 6.29,
+      "within_15pct": 79.75,
+      "mean_signed_bias_usd": 2401.81
+    },
+    {
+      "price_segment": "Upper-Mid ($110k-$200k)",
+      "count": 73,
+      "mae_usd": 23512.71,
+      "medae_usd": 16894.77,
+      "rmse_usd": 36566.29,
+      "mape_pct": 16.95,
+      "mdape_pct": 11.65,
+      "within_15pct": 58.9,
+      "mean_signed_bias_usd": 4174.12
+    },
+    {
+      "price_segment": "Luxury (>$200k)",
+      "count": 14,
+      "mae_usd": 189658.58,
+      "medae_usd": 42729.19,
+      "rmse_usd": 454347.51,
+      "mape_pct": 25.81,
+      "mdape_pct": 16.72,
+      "within_15pct": 42.86,
+      "mean_signed_bias_usd": -181796.54
+    }
+  ],
+  "by_area_segment": [
+    {
+      "area_segment": "Compact (<50 m²)",
+      "count": 80,
+      "mae_usd": 8226.99,
+      "medae_usd": 5554.83,
+      "rmse_usd": 12918.88,
+      "mape_pct": 12.35,
+      "mdape_pct": 8.9,
+      "within_15pct": 75.0,
+      "mean_signed_bias_usd": -1215.01
+    },
+    {
+      "area_segment": "Standard (50-80 m²)",
+      "count": 151,
+      "mae_usd": 12496.9,
+      "medae_usd": 5865.22,
+      "rmse_usd": 28993.82,
+      "mape_pct": 11.66,
+      "mdape_pct": 6.34,
+      "within_15pct": 75.5,
+      "mean_signed_bias_usd": -1189.43
+    },
+    {
+      "area_segment": "Large (80-120 m²)",
+      "count": 55,
+      "mae_usd": 20099.04,
+      "medae_usd": 14285.6,
+      "rmse_usd": 31008.88,
+      "mape_pct": 15.16,
+      "mdape_pct": 10.96,
+      "within_15pct": 58.18,
+      "mean_signed_bias_usd": 2295.69
+    },
+    {
+      "area_segment": "XL / House (>120 m²)",
+      "count": 15,
+      "mae_usd": 167593.96,
+      "medae_usd": 50738.68,
+      "rmse_usd": 434138.71,
+      "mape_pct": 34.4,
+      "mdape_pct": 19.15,
+      "within_15pct": 40.0,
+      "mean_signed_bias_usd": -93595.63
+    }
+  ],
+  "by_building_type": [
+    {
+      "building_type": "New building",
+      "count": 211,
+      "mae_usd": 9733.61,
+      "medae_usd": 5693.77,
+      "rmse_usd": 14932.99,
+      "mape_pct": 10.31,
+      "mdape_pct": 6.39,
+      "within_15pct": 77.25,
+      "mean_signed_bias_usd": -560.55
+    },
+    {
+      "building_type": "Secondary",
+      "count": 82,
+      "mae_usd": 22435.89,
+      "medae_usd": 10128.62,
+      "rmse_usd": 42829.33,
+      "mape_pct": 19.13,
+      "mdape_pct": 11.95,
+      "within_15pct": 56.1,
+      "mean_signed_bias_usd": 2738.51
+    },
+    {
+      "building_type": "Unknown",
+      "count": 8,
+      "mae_usd": 283876.56,
+      "medae_usd": 128047.56,
+      "rmse_usd": 594017.22,
+      "mape_pct": 44.22,
+      "mdape_pct": 30.2,
+      "within_15pct": 37.5,
+      "mean_signed_bias_usd": -207594.76
+    }
+  ],
+  "worst_10_errors": [
+    {
+      "district": "Mirzo Ulugbek",
+      "property_type": "House",
+      "building_type": "Unknown",
+      "condition": "Cosmetic / Good",
+      "area": 840.0,
+      "rooms": null,
+      "y_true_usd": 2200000.0,
+      "y_pred_usd": 544335.84,
+      "abs_error_usd": 1655664.16,
+      "rel_error_pct": 75.26
+    },
+    {
+      "district": "Shayxontohur",
+      "property_type": "Apartment",
+      "building_type": "Secondary",
+      "condition": "Euro / Modern",
+      "area": 55.0,
+      "rooms": 2,
+      "y_true_usd": 330000.0,
+      "y_pred_usd": 110978.28,
+      "abs_error_usd": 219021.72,
+      "rel_error_pct": 66.37
+    },
+    {
+      "district": "Mirabad",
+      "property_type": "Apartment",
+      "building_type": "Secondary",
+      "condition": "Unknown",
+      "area": 80.0,
+      "rooms": 3,
+      "y_true_usd": 385000.0,
+      "y_pred_usd": 167716.67,
+      "abs_error_usd": 217283.33,
+      "rel_error_pct": 56.44
+    },
+    {
+      "district": "Mirzo Ulugbek",
+      "property_type": "House",
+      "building_type": "Unknown",
+      "condition": "Unknown",
+      "area": 110.0,
+      "rooms": null,
+      "y_true_usd": 479300.0,
+      "y_pred_usd": 316785.04,
+      "abs_error_usd": 162514.96,
+      "rel_error_pct": 33.91
+    },
+    {
+      "district": "Uchtepa",
+      "property_type": "House",
+      "building_type": "Unknown",
+      "condition": "Unknown",
+      "area": 282.6,
+      "rooms": null,
+      "y_true_usd": 111000.0,
+      "y_pred_usd": 256729.21,
+      "abs_error_usd": 145729.21,
+      "rel_error_pct": 131.29
+    },
+    {
+      "district": "Yakkasaroy",
+      "property_type": "House",
+      "building_type": "Unknown",
+      "condition": "Euro / Modern",
+      "area": 180.0,
+      "rooms": null,
+      "y_true_usd": 495000.0,
+      "y_pred_usd": 363861.78,
+      "abs_error_usd": 131138.22,
+      "rel_error_pct": 26.49
+    },
+    {
+      "district": "Yashnobod",
+      "property_type": "House",
+      "building_type": "Unknown",
+      "condition": "Unknown",
+      "area": 412.0,
+      "rooms": null,
+      "y_true_usd": 185000.0,
+      "y_pred_usd": 309956.91,
+      "abs_error_usd": 124956.91,
+      "rel_error_pct": 67.54
+    },
+    {
+      "district": "Mirabad",
+      "property_type": "Apartment",
+      "building_type": "Secondary",
+      "condition": "Unknown",
+      "area": 170.0,
+      "rooms": 4,
+      "y_true_usd": 185000.0,
+      "y_pred_usd": 291820.69,
+      "abs_error_usd": 106820.69,
+      "rel_error_pct": 57.74
+    },
+    {
+      "district": "Mirabad",
+      "property_type": "Apartment",
+      "building_type": "Secondary",
+      "condition": "Unknown",
+      "area": 170.0,
+      "rooms": 4,
+      "y_true_usd": 185000.0,
+      "y_pred_usd": 290048.68,
+      "abs_error_usd": 105048.68,
+      "rel_error_pct": 56.78
+    },
+    {
+      "district": "Mirzo Ulugbek",
+      "property_type": "Apartment",
+      "building_type": "Secondary",
+      "condition": "Needs renovation",
+      "area": 80.0,
+      "rooms": 3,
+      "y_true_usd": 116000.0,
+      "y_pred_usd": 179771.52,
+      "abs_error_usd": 63771.52,
+      "rel_error_pct": 54.98
+    }
+  ]
+}

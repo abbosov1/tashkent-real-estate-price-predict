@@ -70,13 +70,13 @@ Status Legend: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `TESTING` | `PASSED` 
 - [x] Log all trials, best parameters, and overfitting diagnostics in `reports/hyperparameter_optimization.md`
 - [x] Run HPO verification tests and generate `PHASE_09_REPORT.md`
 
-## Phase 10: Model Evaluation and Error Analysis — `IN_PROGRESS`
-- [ ] Evaluate selected model once on locked test partition and compare against baselines
-- [ ] Compute subgroup metrics by district, price tier, area band, and building type
-- [ ] Inspect worst residuals, under/overprediction patterns, and author acceptance policy (`05_model_evaluation.ipynb` & `docs/MODEL_EVALUATION.md`)
-- [ ] Run evaluation integrity tests and generate `PHASE_10_REPORT.md`
+## Phase 10: Model Evaluation and Error Analysis — `PASSED`
+- [x] Evaluate selected model once on locked test partition and compare against baselines
+- [x] Compute subgroup metrics by district, price tier, area band, and building type
+- [x] Inspect worst residuals, under/overprediction patterns, and author acceptance policy (`05_model_evaluation.ipynb` & `docs/MODEL_EVALUATION.md`)
+- [x] Run evaluation integrity tests and generate `PHASE_10_REPORT.md`
 
-## Phase 11: Feature Importance and Model Explainability — `NOT_STARTED`
+## Phase 11: Feature Importance and Model Explainability — `IN_PROGRESS`
 - [ ] Compute native feature importance, permutation importance, and SHAP global & local explanations
 - [ ] Generate explainability visualizations and author `reports/model_explainability.md` distinguishing predictive association from causation
 - [ ] Run explainability tests and generate `PHASE_11_REPORT.md`

@@ -447,5 +447,50 @@
     },
     "test_metrics": null,
     "artifact_path": null
+  },
+  {
+    "experiment_id": "phase10_final_locked_test_champion",
+    "phase": "Phase 10 (Final Locked Test)",
+    "model_name": "CatBoost Regressor (Tuned Champion)",
+    "git_commit": "9f03fe7",
+    "dataset_version": "v1.0.0",
+    "dataset_sha256": "8b753bf70ac2677297e16d0e38936bcf2f0f61c8f83982de07bd3b6a0f705cea",
+    "feature_config": "27_engineered_spatial_structural_features",
+    "model_params": {
+      "iterations": 684,
+      "learning_rate": 0.07215964178207647,
+      "depth": 7,
+      "l2_leaf_reg": 7.293696705370003,
+      "subsample": 0.7051461235739506,
+      "random_strength": 2.7652378632447703
+    },
+    "random_seed": 42,
+    "training_date": "2026-12-06T12:41:44.483836+00:00",
+    "validation_methodology": "Single evaluation on locked test.parquet (n=301)",
+    "training_duration_sec": 4.1479,
+    "val_metrics": {
+      "mae_usd": 21987.32,
+      "rmse_usd": 86381.36,
+      "r2": 0.3749,
+      "medae_usd": 7999.9,
+      "mape_pct": 14.54,
+      "mdape_pct": 8.59,
+      "within_10pct": 55.67,
+      "within_15pct": 66.33,
+      "within_20pct": 78.33
+    },
+    "cv_metrics": null,
+    "test_metrics": {
+      "mae_usd": 20480.22,
+      "rmse_usd": 100171.29,
+      "r2": 0.4435,
+      "medae_usd": 7342.58,
+      "mape_pct": 13.62,
+      "mdape_pct": 8.28,
+      "within_10pct": 57.48,
+      "within_15pct": 70.43,
+      "within_20pct": 79.73
+    },
+    "artifact_path": null
   }
 ]
