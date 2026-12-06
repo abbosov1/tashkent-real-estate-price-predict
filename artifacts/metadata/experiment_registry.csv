@@ -7,3 +7,6 @@ phase08_random_forest_regressor,Phase 8 (Advanced),Random Forest Regressor,ba7c5
 phase08_histgradientboosting_regressor,Phase 8 (Advanced),HistGradientBoosting Regressor,ba7c5d3,v1.0.0,42,2.5261,22159.67,82093.02,0.4354,7478.82,15.1,68.0,,,
 phase08_xgboost_regressor,Phase 8 (Advanced),XGBoost Regressor,ba7c5d3,v1.0.0,42,1.1268,22736.09,87061.14,0.365,7560.1,14.87,68.33,,,
 phase08_catboost_regressor,Phase 8 (Advanced),CatBoost Regressor,ba7c5d3,v1.0.0,42,8.7243,21921.24,85927.26,0.3815,7811.95,14.49,68.67,,,
+phase09_tuned_catboost_regressor,Phase 9 (HPO Tuned),CatBoost Regressor (Tuned),0be7a1d,v1.0.0,42,9.5922,21987.32,86381.36,0.3749,7999.9,14.54,66.33,,,
+phase09_tuned_xgboost_regressor,Phase 9 (HPO Tuned),XGBoost Regressor (Tuned),0be7a1d,v1.0.0,42,0.9029,22575.91,89270.61,0.3324,6872.7,14.34,69.0,,,
+phase09_tuned_histgradientboosting_regressor,Phase 9 (HPO Tuned),HistGradientBoosting Regressor (Tuned),0be7a1d,v1.0.0,42,2.501,22832.94,81911.52,0.4379,8109.45,15.61,67.0,,,

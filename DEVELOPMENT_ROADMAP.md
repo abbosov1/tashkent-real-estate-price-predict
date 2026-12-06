@@ -65,12 +65,12 @@ Status Legend: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `TESTING` | `PASSED` 
 - [x] Author `reports/model_comparison.md` and `04_advanced_models.ipynb`
 - [x] Run advanced model tests and generate `PHASE_08_REPORT.md`
 
-## Phase 9: Hyperparameter Optimization — `IN_PROGRESS`
-- [ ] Run reproducible group-aware cross-validation HPO (Optuna / RandomizedSearchCV) on top candidate models without touching test set
-- [ ] Log all trials, best parameters, and overfitting diagnostics in `reports/hyperparameter_optimization.md`
-- [ ] Run HPO verification tests and generate `PHASE_09_REPORT.md`
+## Phase 9: Hyperparameter Optimization — `PASSED`
+- [x] Run reproducible group-aware cross-validation HPO (Optuna / RandomizedSearchCV) on top candidate models without touching test set
+- [x] Log all trials, best parameters, and overfitting diagnostics in `reports/hyperparameter_optimization.md`
+- [x] Run HPO verification tests and generate `PHASE_09_REPORT.md`
 
-## Phase 10: Model Evaluation and Error Analysis — `NOT_STARTED`
+## Phase 10: Model Evaluation and Error Analysis — `IN_PROGRESS`
 - [ ] Evaluate selected model once on locked test partition and compare against baselines
 - [ ] Compute subgroup metrics by district, price tier, area band, and building type
 - [ ] Inspect worst residuals, under/overprediction patterns, and author acceptance policy (`05_model_evaluation.ipynb` & `docs/MODEL_EVALUATION.md`)

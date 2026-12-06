@@ -311,5 +311,141 @@
     },
     "test_metrics": null,
     "artifact_path": null
+  },
+  {
+    "experiment_id": "phase09_tuned_catboost_regressor",
+    "phase": "Phase 9 (HPO Tuned)",
+    "model_name": "CatBoost Regressor (Tuned)",
+    "git_commit": "0be7a1d",
+    "dataset_version": "v1.0.0",
+    "dataset_sha256": "8b753bf70ac2677297e16d0e38936bcf2f0f61c8f83982de07bd3b6a0f705cea",
+    "feature_config": "27_engineered_spatial_structural_features",
+    "model_params": {
+      "iterations": 684,
+      "learning_rate": 0.07215964178207647,
+      "depth": 7,
+      "l2_leaf_reg": 7.293696705370003,
+      "subsample": 0.7051461235739506,
+      "random_strength": 2.7652378632447703
+    },
+    "random_seed": 42,
+    "training_date": "2026-12-06T12:40:21.321647+00:00",
+    "validation_methodology": "Optuna TPE on 5-fold StratifiedGroupKFold (train.parquet) + val.parquet check",
+    "training_duration_sec": 9.5922,
+    "val_metrics": {
+      "mae_usd": 21987.32,
+      "rmse_usd": 86381.36,
+      "r2": 0.3749,
+      "medae_usd": 7999.9,
+      "mape_pct": 14.54,
+      "mdape_pct": 8.59,
+      "within_10pct": 55.67,
+      "within_15pct": 66.33,
+      "within_20pct": 78.33
+    },
+    "cv_metrics": {
+      "mae_usd": 19137.55,
+      "rmse_usd": 66638.1,
+      "r2": 0.5345,
+      "medae_usd": 7011.21,
+      "mape_pct": 13.3,
+      "mdape_pct": 8.11,
+      "within_10pct": 56.38,
+      "within_15pct": 70.52,
+      "within_20pct": 80.99
+    },
+    "test_metrics": null,
+    "artifact_path": null
+  },
+  {
+    "experiment_id": "phase09_tuned_xgboost_regressor",
+    "phase": "Phase 9 (HPO Tuned)",
+    "model_name": "XGBoost Regressor (Tuned)",
+    "git_commit": "0be7a1d",
+    "dataset_version": "v1.0.0",
+    "dataset_sha256": "8b753bf70ac2677297e16d0e38936bcf2f0f61c8f83982de07bd3b6a0f705cea",
+    "feature_config": "27_engineered_spatial_structural_features",
+    "model_params": {
+      "n_estimators": 400,
+      "learning_rate": 0.041396616717285326,
+      "max_depth": 6,
+      "min_child_weight": 7,
+      "subsample": 0.8529632236805949,
+      "colsample_bytree": 0.6488228512282146,
+      "reg_alpha": 0.19198146499020852,
+      "reg_lambda": 2.485254280893948
+    },
+    "random_seed": 42,
+    "training_date": "2026-12-06T12:40:21.343244+00:00",
+    "validation_methodology": "Optuna TPE on 5-fold StratifiedGroupKFold (train.parquet) + val.parquet check",
+    "training_duration_sec": 0.9029,
+    "val_metrics": {
+      "mae_usd": 22575.91,
+      "rmse_usd": 89270.61,
+      "r2": 0.3324,
+      "medae_usd": 6872.7,
+      "mape_pct": 14.34,
+      "mdape_pct": 8.62,
+      "within_10pct": 55.0,
+      "within_15pct": 69.0,
+      "within_20pct": 76.33
+    },
+    "cv_metrics": {
+      "mae_usd": 19686.02,
+      "rmse_usd": 64707.03,
+      "r2": 0.5611,
+      "medae_usd": 7173.88,
+      "mape_pct": 13.56,
+      "mdape_pct": 8.51,
+      "within_10pct": 55.16,
+      "within_15pct": 71.16,
+      "within_20pct": 79.84
+    },
+    "test_metrics": null,
+    "artifact_path": null
+  },
+  {
+    "experiment_id": "phase09_tuned_histgradientboosting_regressor",
+    "phase": "Phase 9 (HPO Tuned)",
+    "model_name": "HistGradientBoosting Regressor (Tuned)",
+    "git_commit": "0be7a1d",
+    "dataset_version": "v1.0.0",
+    "dataset_sha256": "8b753bf70ac2677297e16d0e38936bcf2f0f61c8f83982de07bd3b6a0f705cea",
+    "feature_config": "27_engineered_spatial_structural_features",
+    "model_params": {
+      "max_iter": 650,
+      "learning_rate": 0.03050884446630929,
+      "max_leaf_nodes": 19,
+      "min_samples_leaf": 23,
+      "l2_regularization": 2.0252256736085053
+    },
+    "random_seed": 42,
+    "training_date": "2026-12-06T12:40:21.359527+00:00",
+    "validation_methodology": "Optuna TPE on 5-fold StratifiedGroupKFold (train.parquet) + val.parquet check",
+    "training_duration_sec": 2.501,
+    "val_metrics": {
+      "mae_usd": 22832.94,
+      "rmse_usd": 81911.52,
+      "r2": 0.4379,
+      "medae_usd": 8109.45,
+      "mape_pct": 15.61,
+      "mdape_pct": 9.21,
+      "within_10pct": 52.67,
+      "within_15pct": 67.0,
+      "within_20pct": 76.33
+    },
+    "cv_metrics": {
+      "mae_usd": 20039.84,
+      "rmse_usd": 65014.73,
+      "r2": 0.5569,
+      "medae_usd": 7481.11,
+      "mape_pct": 14.18,
+      "mdape_pct": 8.67,
+      "within_10pct": 55.02,
+      "within_15pct": 69.94,
+      "within_20pct": 78.77
+    },
+    "test_metrics": null,
+    "artifact_path": null
   }
 ]

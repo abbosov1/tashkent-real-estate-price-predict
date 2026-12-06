@@ -2,6 +2,12 @@
 
 All notable architectural, data, modeling, API, frontend, and QA changes to **Tashkent Real Estate Price Prediction** are documented in this file.
 
+## [0.10.0-phase9] - 2026-12-06
+### Added
+- Implemented `src/models/hpo.py` and `scripts/run_hpo.py` executing 32 deterministic Optuna TPE trials across `CatBoost`, `XGBoost`, and `HistGradientBoosting` using 5-fold `StratifiedGroupKFold` strictly inside `train.parquet` (`test_set_touched = False`).
+- Selected `CatBoost Regressor` (`depth=7, l2_leaf_reg=7.29, subsample=0.71, random_strength=2.77`, lowest overfitting gap and `78.33%` validation within `±20%`).
+- Generated `reports/hyperparameter_optimization.md`, `data/reports/hpo_trials.csv`, and `tests/test_phase09_hpo.py`.
+
 ## [0.9.0-phase8] - 2026-12-06
 ### Added
 - Implemented `src/features/engineering.py` (`TashkentFeatureEngineer` — 27 spatial/structural/interaction features fit strictly on training folds) and `src/models/advanced.py`.
