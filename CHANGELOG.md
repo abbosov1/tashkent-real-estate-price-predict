@@ -2,6 +2,11 @@
 
 All notable architectural, data, modeling, API, frontend, and QA changes to **Tashkent Real Estate Price Prediction** are documented in this file.
 
+## [0.12.0-phase11] - 2026-12-06
+### Added
+- Implemented `src/models/explainability.py` and `scripts/run_phase11_explainability.py` computing validation permutation importance, native CatBoost feature importance, exact global TreeSHAP rankings, and single-property local TreeSHAP contributions.
+- Generated 3 figures in `reports/figures/explainability/`, `reports/model_explainability.md`, and `tests/test_phase11_explainability.py`.
+
 ## [0.11.0-phase10] - 2026-12-06
 ### Added
 - Evaluated tuned `CatBoost Regressor` once on locked `test.parquet` (`n=301`): Test MAE `$20,480.22` (`-22.0%` vs Linear Regression `$26,263.00`, `-6.1%` vs Log-Ridge `$21,801.30`), MedAE `$7,342.58` (`-40.9%` vs Linear), MAPE `13.62%` (vs `21.12%` Linear), MdAPE `8.28%`, `70.43%` within `±15%`, and `79.73%` within `±20%`.

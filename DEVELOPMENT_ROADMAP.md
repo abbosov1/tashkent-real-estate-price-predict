@@ -76,12 +76,12 @@ Status Legend: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `TESTING` | `PASSED` 
 - [x] Inspect worst residuals, under/overprediction patterns, and author acceptance policy (`05_model_evaluation.ipynb` & `docs/MODEL_EVALUATION.md`)
 - [x] Run evaluation integrity tests and generate `PHASE_10_REPORT.md`
 
-## Phase 11: Feature Importance and Model Explainability — `IN_PROGRESS`
-- [ ] Compute native feature importance, permutation importance, and SHAP global & local explanations
-- [ ] Generate explainability visualizations and author `reports/model_explainability.md` distinguishing predictive association from causation
-- [ ] Run explainability tests and generate `PHASE_11_REPORT.md`
+## Phase 11: Feature Importance and Model Explainability — `PASSED`
+- [x] Compute native feature importance, permutation importance, and SHAP global & local explanations
+- [x] Generate explainability visualizations and author `reports/model_explainability.md` distinguishing predictive association from causation
+- [x] Run explainability tests and generate `PHASE_11_REPORT.md`
 
-## Phase 12: Model Uncertainty and Reliability — `NOT_STARTED`
+## Phase 12: Model Uncertainty and Reliability — `IN_PROGRESS`
 - [ ] Implement calibrated prediction intervals (80% and 90% conformalized quantile / residual intervals)
 - [ ] Measure empirical coverage and interval width overall, by district, and by price segment
 - [ ] Implement feature-completeness & training-density reliability scoring
