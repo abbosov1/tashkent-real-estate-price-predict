@@ -1,35 +1,35 @@
 {
-  "created_at": "2026-12-06T12:19:37.299618+00:00",
+  "created_at": "2026-12-06T17:03:11.604918+00:00",
   "random_seed": 42,
   "primary_strategy": "StratifiedGroupKFold (20 folds: 14 train / 3 val / 3 locked test) grouped on property_group_id, stratified on district",
   "zero_group_overlap_verified": true,
   "partitions": {
     "train": {
-      "rows": 1394,
-      "pct_of_total": 69.87,
-      "unique_groups": 1236,
+      "rows": 2192,
+      "pct_of_total": 69.96,
+      "unique_groups": 1846,
       "districts_covered": 12,
-      "median_price_usd": 89607.0,
-      "mean_price_usd": 109905.55,
-      "sha256": "e3e99776bb3da846be64cf61695074d1456a41a177d5edc60be282db15051a7c"
+      "median_price_usd": 89500.0,
+      "mean_price_usd": 112461.34,
+      "sha256": "9dafe9ae41462732af5a218ba4670fa3371a22fb726463de6d9e0d03b59e4260"
     },
     "val": {
-      "rows": 300,
-      "pct_of_total": 15.04,
-      "unique_groups": 264,
+      "rows": 469,
+      "pct_of_total": 14.97,
+      "unique_groups": 392,
       "districts_covered": 12,
-      "median_price_usd": 90235.0,
-      "mean_price_usd": 112976.4,
-      "sha256": "2bad5fefa0fd51a4d9eb0d94121cda4eb9f68ffa8ffd2ce19eeef9a3f92528d5"
+      "median_price_usd": 87311.0,
+      "mean_price_usd": 108415.31,
+      "sha256": "e92cf8bec298e8bf85eadc16cf6a57447caa8bdd9e5cc5ae68002d6519986b10"
     },
     "test": {
-      "rows": 301,
-      "pct_of_total": 15.09,
-      "unique_groups": 265,
+      "rows": 472,
+      "pct_of_total": 15.07,
+      "unique_groups": 394,
       "districts_covered": 12,
-      "median_price_usd": 89685.0,
-      "mean_price_usd": 109301.4,
-      "sha256": "c3b24907529d5009cc2725daed2e74757ed1c6a70f89d391e76acea754b73537"
+      "median_price_usd": 87957.5,
+      "mean_price_usd": 114040.55,
+      "sha256": "9c3f259577e3228aff5c7955fe4473f6eafd625995e96acd5063cbcdd36d1aec"
     }
   },
   "temporal_subset_evaluation": {
@@ -45,33 +45,38 @@
   "geographic_holdout_districts": [
     {
       "district": "Bektemir",
-      "train_rows": 1577,
-      "holdout_rows": 117
+      "train_rows": 2388,
+      "holdout_rows": 273
     },
     {
       "district": "Mirabad",
-      "train_rows": 1449,
-      "holdout_rows": 245
+      "train_rows": 2375,
+      "holdout_rows": 286
     },
     {
       "district": "Mirzo Ulugbek",
-      "train_rows": 1312,
-      "holdout_rows": 382
+      "train_rows": 1956,
+      "holdout_rows": 705
+    },
+    {
+      "district": "Olmazor",
+      "train_rows": 2559,
+      "holdout_rows": 102
     },
     {
       "district": "Yakkasaroy",
-      "train_rows": 1590,
-      "holdout_rows": 104
+      "train_rows": 2552,
+      "holdout_rows": 109
     },
     {
       "district": "Yashnobod",
-      "train_rows": 1222,
-      "holdout_rows": 472
+      "train_rows": 1845,
+      "holdout_rows": 816
     },
     {
       "district": "Yunusobod",
-      "train_rows": 1558,
-      "holdout_rows": 136
+      "train_rows": 2510,
+      "holdout_rows": 151
     }
   ]
 }

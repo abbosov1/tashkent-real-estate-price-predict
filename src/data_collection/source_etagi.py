@@ -14,8 +14,8 @@ from src.data_collection.parser import parse_etagi_catalog_html
 logger = logging.getLogger(__name__)
 
 ETAGI_CATALOGS: tuple[tuple[str, str, int], ...] = (
-    ("https://tashkent.etagi.com/realty/", "/realty/", 55),
-    ("https://tashkent.etagi.com/realty_out/", "/realty_out/", 4),
+    ("https://tashkent.etagi.com/realty/", "/realty/", 122),
+    ("https://tashkent.etagi.com/realty_out/", "/realty_out/", 5),
 )
 
 
@@ -27,7 +27,7 @@ class EtagiCollector(BaseCollector):
     def __init__(
         self,
         raw_dir: Path = RAW_DATA_DIR,
-        min_interval_seconds: float = 1.15,
+        min_interval_seconds: float = 1.05,
         timeout_seconds: float = 28.0,
     ) -> None:
         super().__init__(
@@ -36,7 +36,7 @@ class EtagiCollector(BaseCollector):
             timeout_seconds=timeout_seconds,
         )
 
-    def collect(self, max_listings: int = 1650, resume: bool = True) -> list[dict[str, Any]]:
+    def collect(self, max_listings: int = 4200, resume: bool = True) -> list[dict[str, Any]]:
         if not resume:
             self.raw_jsonl_path.unlink(missing_ok=True)
             self.checkpoint_path.unlink(missing_ok=True)

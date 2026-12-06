@@ -58,7 +58,7 @@ def export_production_artifacts(
     hpo_json: Path = DATA_REPORTS_DIR / "hpo_summary.json",
     eval_json: Path = DATA_REPORTS_DIR / "final_test_evaluation.json",
     unc_json: Path = DATA_REPORTS_DIR / "uncertainty_summary.json",
-    model_version: str = "1.0.0",
+    model_version: str = "1.1.0",
 ) -> dict[str, Any]:
     """Train & serialize versioned champion model, preprocessor, conformal calibrator, and SHA-256 manifest."""
     models_dir = artifacts_dir / "models"

@@ -1,14 +1,14 @@
 # Modeling Dataset Schema & Data Leakage Audit
 
-- **Dataset Version**: `v1.0.0`
-- **Created At**: `2026-12-06T12:19:02.256327+00:00`
+- **Dataset Version**: `v1.1.0`
+- **Created At**: `2026-12-06T17:03:02.639342+00:00`
 - **File**: `data/processed/modeling_dataset.parquet`
-- **SHA-256 Checksum**: `8b753bf70ac2677297e16d0e38936bcf2f0f61c8f83982de07bd3b6a0f705cea`
-- **Rows**: `1,995` (`1,765` unique `property_group_id` clusters)
+- **SHA-256 Checksum**: `ffbd3af887da4cd802766475eba56cb823c6177399311f4bb598692a4bd96fcb`
+- **Rows**: `3,133` (`2,632` unique `property_group_id` clusters)
 
 ## 1. Target Definition
 - **Target Variable**: `price_usd` (Residential property listing price normalized to USD via official Central Bank of Uzbekistan rate `1 USD = 12,084.47 UZS` as of `05.12.2026`).
-- **Range**: `$24,000.00` – `$2,200,000.00` (Median: `$89,870.00`).
+- **Range**: `$24,000.00` – `$2,200,000.00` (Median: `$89,000.00`).
 
 ## 2. Prediction-Time Feature Contract (`10 Primary Features`)
 

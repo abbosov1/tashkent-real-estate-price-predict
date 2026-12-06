@@ -45,11 +45,11 @@ An end-to-end, reproducible, legally compliant Machine Learning engineering syst
 
 ## 3. Dataset Provenance & Volume Metrics
 
-- **Raw Listings Retrieved**: **`2,274`** (`624` from `Realt24.uz`, `1,650` from `Tashkent Etagi`)
-- **Schema-Validated Tashkent Listings (`Phase 2`)**: **`2,160`** (`SHA-256: 32ae193e2f5e...`)
-- **Cleaned & Deduplicated Modeling Dataset (`Phase 3 / Phase 5`)**: **`1,995`** validated residential listings (`1,929` Apartments, `61` Houses, `5` Townhouses) across **`1,765` unique `property_group_id` clusters** (`SHA-256: 8b753bf70ac2677297e16d0e38936bcf2f0f61c8f83982de07bd3b6a0f705cea`)
+- **Raw Listings Retrieved**: **`3,742`** (`624` from `Realt24.uz`, `3,118` from `Tashkent Etagi`)
+- **Schema-Validated Tashkent Listings (`Phase 2`)**: **`3,447`** (`SHA-256: 06338cdef71ef9cb1cf13aa3caa56cb0332c847ecdb4e38b62210c258f630d8f`)
+- **Cleaned & Deduplicated Modeling Dataset (`Phase 3 / Phase 5, v1.1.0`)**: **`3,133`** validated residential listings across **`2,632` unique `property_group_id` clusters** (`SHA-256: ffbd3af887da4cd802766475eba56cb823c6177399311f4bb598692a4bd96fcb`)
 - **Official Exchange Rate**: `1 USD = 12,084.47 UZS` (`Central Bank of Uzbekistan`, `05.12.2026`)
-- **Splits**: Train `1,394` (`1,236` clusters) | Validation `300` (`264` clusters) | Locked Test `301` (`265` clusters) — `0` overlapping clusters across partitions.
+- **Splits**: Train `2,192` | Validation `469` | Locked Test `472` — `0` overlapping clusters across partitions.
 
 ---
 

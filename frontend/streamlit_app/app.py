@@ -1,4 +1,4 @@
-"""Multi-page Streamlit Web Application: Tashkent Real Estate Price Predictor."""
+"""Multilingual (UZ / RU / EN) PropTech Web Application: Tashkent Real Estate Price Predictor."""
 
 from __future__ import annotations
 
@@ -12,6 +12,20 @@ import streamlit as st
 
 from frontend.streamlit_app.api_client import BackendClientError, RealEstateAPIClient
 from frontend.streamlit_app.data_views import load_json_report
+from frontend.streamlit_app.i18n import (
+    BUILDING_TYPE_LABELS,
+    CONDITION_LABELS,
+    DISTRICT_COORDS,
+    DISTRICT_LABELS,
+    FEATURE_LABELS,
+    LANG_DISPLAY,
+    PROPERTY_TYPE_LABELS,
+    RELIABILITY_LABELS,
+    SUPPORTED_LANGS,
+    format_factor_label,
+    label_for,
+    tr,
+)
 from frontend.streamlit_app.styles import CUSTOM_CSS
 from src.config import TASHKENT_DISTRICTS, TASHKENT_LAT_BOUNDS, TASHKENT_LON_BOUNDS
 
@@ -44,12 +58,53 @@ def _validate_client_form(
     return errors
 
 
-def render_home_page(client: RealEstateAPIClient, eda: dict[str, Any], health: dict[str, Any]) -> None:
+def _init_predictor_state() -> None:
+    defaults: dict[str, Any] = {
+        "p_district": "Chilonzor",
+        "p_prop_type": "Apartment",
+        "p_bldg_type": "New building",
+        "p_condition": "Euro / Modern",
+        "p_area": 75.0,
+        "p_rooms": 3,
+        "p_floor": 4,
+        "p_total_floors": 9,
+    }
+    for k, v in defaults.items():
+        if k not in st.session_state:
+            st.session_state[k] = v
+
+
+def _apply_preset(
+    district: str,
+    bldg: str,
+    cond: str,
+    area: float,
+    rooms: int,
+    floor: int,
+    tfloors: int,
+) -> None:
+    st.session_state["p_district"] = district
+    st.session_state["p_prop_type"] = "Apartment"
+    st.session_state["p_bldg_type"] = bldg
+    st.session_state["p_condition"] = cond
+    st.session_state["p_area"] = area
+    st.session_state["p_rooms"] = rooms
+    st.session_state["p_floor"] = floor
+    st.session_state["p_total_floors"] = tfloors
+
+
+def render_home_page(
+    client: RealEstateAPIClient,
+    eda: dict[str, Any],
+    health: dict[str, Any],
+    lang: str,
+) -> None:
     st.markdown(
-        """
+        f"""
         <div class="hero-card">
-            <h1>Tashkent Real Estate Price Predictor</h1>
-            <p>Calibrated Machine Learning valuation, spatial market analytics, and TreeSHAP explainability for residential properties across all 12 districts of Tashkent, Uzbekistan.</p>
+            <div class="hero-pill">{tr(lang, 'hero_badge')}</div>
+            <h1>{tr(lang, 'hero_title')}</h1>
+            <p>{tr(lang, 'hero_sub')}</p>
         </div>
         """,
         unsafe_allow_html=True,
@@ -62,66 +117,65 @@ def render_home_page(client: RealEstateAPIClient, eda: dict[str, Any], health: d
 
     c1, c2, c3, c4 = st.columns(4)
     c1.markdown(
-        f'<div class="kpi-box"><div class="kpi-label">Validated Listings</div>'
+        f'<div class="kpi-box"><div class="kpi-label">{tr(lang, "kpi_listings")}</div>'
         f'<div class="kpi-value">{total_rec:,}</div>'
-        f'<div class="kpi-sub">{unique_grp:,} unique property clusters</div></div>',
+        f'<div class="kpi-sub">{unique_grp:,} {tr(lang, "kpi_clusters")}</div></div>',
         unsafe_allow_html=True,
     )
     c2.markdown(
-        '<div class="kpi-box"><div class="kpi-label">City Coverage</div>'
-        '<div class="kpi-value">12 / 12</div>'
-        '<div class="kpi-sub">All Tashkent tumanlar</div></div>',
+        f'<div class="kpi-box"><div class="kpi-label">{tr(lang, "kpi_districts")}</div>'
+        f'<div class="kpi-value">12 / 12</div>'
+        f'<div class="kpi-sub">{tr(lang, "kpi_districts_sub")}</div></div>',
         unsafe_allow_html=True,
     )
     c3.markdown(
-        f'<div class="kpi-box"><div class="kpi-label">Market Median Price</div>'
+        f'<div class="kpi-box"><div class="kpi-label">{tr(lang, "kpi_median")}</div>'
         f'<div class="kpi-value">${med_price:,.0f}</div>'
-        f'<div class="kpi-sub">Median ${med_ppsqm:,.0f} / m²</div></div>',
+        f'<div class="kpi-sub">{tr(lang, "kpi_median_sub")}: ${med_ppsqm:,.0f} / m²</div></div>',
         unsafe_allow_html=True,
     )
     api_label = "Online" if health.get("model_available") else "Offline"
-    ver_label = f"Model v{health.get('model_version')}" if health.get("model_version") else "Start FastAPI backend"
+    ver_label = f"CatBoost v{health.get('model_version')}" if health.get("model_version") else "FastAPI :8000"
     c4.markdown(
-        f'<div class="kpi-box"><div class="kpi-label">Backend API Status</div>'
+        f'<div class="kpi-box"><div class="kpi-label">{tr(lang, "kpi_api")}</div>'
         f'<div class="kpi-value">{api_label}</div>'
         f'<div class="kpi-sub">{ver_label}</div></div>',
         unsafe_allow_html=True,
     )
 
-    st.markdown("### How the Valuation Engine Works")
+    st.markdown(f"### {tr(lang, 'how_title')}")
     col_a, col_b, col_c = st.columns(3)
-    with col_a:
-        st.markdown(
-            "**1. Verified Tashkent Market Data**\n\n"
-            "Trained on 1,995 legally collected, deduplicated residential listings across Tashkent "
-            "with official Central Bank of Uzbekistan USD/UZS conversion and strict leakage controls."
-        )
-    with col_b:
-        st.markdown(
-            "**2. Spatial & Structural GBDT**\n\n"
-            "Combines 27 domain features — floorplate geometry, radial distance & directional bearing "
-            "from Amir Temur Square, building market type, and renovation condition."
-        )
-    with col_c:
-        st.markdown(
-            "**3. Conformal Intervals & TreeSHAP**\n\n"
-            "Delivers calibrated 80% and 90% split-conformal prediction intervals, $k$-NN feature-density "
-            "reliability scoring, and property-specific TreeSHAP drivers."
-        )
+    col_a.markdown(
+        f'<div class="feature-step"><h4>{tr(lang, "how_1_t")}</h4><p>{tr(lang, "how_1_b")}</p></div>',
+        unsafe_allow_html=True,
+    )
+    col_b.markdown(
+        f'<div class="feature-step"><h4>{tr(lang, "how_2_t")}</h4><p>{tr(lang, "how_2_b")}</p></div>',
+        unsafe_allow_html=True,
+    )
+    col_c.markdown(
+        f'<div class="feature-step"><h4>{tr(lang, "how_3_t")}</h4><p>{tr(lang, "how_3_b")}</p></div>',
+        unsafe_allow_html=True,
+    )
 
-    st.markdown("### Supported Tashkent Administrative Districts")
+    st.markdown(f"### {tr(lang, 'dist_table_title')}")
     if eda.get("district_summary"):
-        dist_df = pd.DataFrame(eda["district_summary"]).rename(
-            columns={
-                "district": "District",
-                "count": "Listings",
-                "median_price_usd": "Median Price ($ USD)",
-                "median_ppsqm_usd": "Median $/m²",
-                "median_area_sqm": "Median Area (m²)",
-            }
+        dist_df = pd.DataFrame(eda["district_summary"]).copy()
+        dist_df["district_localized"] = dist_df["district"].apply(
+            lambda d: label_for(DISTRICT_LABELS, str(d), lang)
         )
         st.dataframe(
-            dist_df[["District", "Listings", "Median Price ($ USD)", "Median $/m²", "Median Area (m²)"]],
+            dist_df[
+                ["district_localized", "count", "median_price_usd", "median_ppsqm_usd", "median_area_sqm"]
+            ].rename(
+                columns={
+                    "district_localized": label_for(FEATURE_LABELS, "district", lang),
+                    "count": "Listings",
+                    "median_price_usd": "Median ($ USD)",
+                    "median_ppsqm_usd": "Median $/m²",
+                    "median_area_sqm": "Median Area (m²)",
+                }
+            ),
             use_container_width=True,
             hide_index=True,
         )
@@ -129,12 +183,13 @@ def render_home_page(client: RealEstateAPIClient, eda: dict[str, Any], health: d
     if health.get("model_available"):
         try:
             info = client.get_model_info()
-            with st.expander("Active Production Model Specification", expanded=False):
+            with st.expander(tr(lang, "model_spec_expander"), expanded=False):
                 st.json(
                     {
                         "model_name": info["model_name"],
                         "model_version": info["model_version"],
                         "dataset_version": info["dataset_version"],
+                        "train_rows": info["evaluation_metadata"]["train_rows"],
                         "exchange_rate": info["exchange_rate"],
                         "locked_test_metrics": info["evaluation_metadata"]["test_metrics"],
                     }
@@ -143,113 +198,165 @@ def render_home_page(client: RealEstateAPIClient, eda: dict[str, Any], health: d
             pass
 
 
-def render_predictor_page(client: RealEstateAPIClient, eda: dict[str, Any]) -> None:
-    st.header("Residential Property Price Predictor")
-    st.caption(
-        "Enter property characteristics below to request a live valuation, calibrated conformal range, "
-        "and local TreeSHAP factor breakdown from the FastAPI inference service."
-    )
+def render_predictor_page(
+    client: RealEstateAPIClient,
+    eda: dict[str, Any],
+    lang: str,
+) -> None:
+    _init_predictor_state()
+    st.header(tr(lang, "pred_title"))
+    st.caption(tr(lang, "pred_caption"))
+
+    # Quick scenario preset bar
+    p_lbl, p_b1, p_b2, p_b3 = st.columns([0.9, 1.3, 1.3, 1.3])
+    p_lbl.markdown(f"**{tr(lang, 'preset_label')}**")
+    if p_b1.button(tr(lang, "preset_1"), key="preset_chil", use_container_width=True):
+        _apply_preset("Chilonzor", "New building", "Euro / Modern", 75.0, 3, 4, 9)
+    if p_b2.button(tr(lang, "preset_2"), key="preset_mira", use_container_width=True):
+        _apply_preset("Mirabad", "New building", "Euro / Modern", 125.0, 4, 7, 12)
+    if p_b3.button(tr(lang, "preset_3"), key="preset_serg", use_container_width=True):
+        _apply_preset("Sergeli", "Secondary", "Cosmetic / Good", 56.0, 2, 3, 9)
 
     try:
         districts = client.get_districts()
     except BackendClientError:
         districts = list(TASHKENT_DISTRICTS)
 
-    left, right = st.columns([1.05, 1.25], gap="large")
+    prop_options = ["Apartment", "House", "Townhouse"]
+    bldg_options = ["New building", "Secondary", "Unknown"]
+    cond_options = [
+        "Euro / Modern",
+        "Cosmetic / Good",
+        "Shell / Rough finish",
+        "Needs renovation",
+        "Unknown",
+    ]
+
+    left, right = st.columns([1.02, 1.28], gap="large")
 
     with left:
         with st.form("property_prediction_form"):
-            st.subheader("Property Specifications")
+            st.subheader(tr(lang, "form_header"))
             f1, f2 = st.columns(2)
             with f1:
+                cur_dist = st.session_state["p_district"]
                 district = st.selectbox(
-                    "District (Tuman)",
+                    tr(lang, "lbl_district"),
                     options=districts,
-                    index=districts.index("Chilonzor") if "Chilonzor" in districts else 0,
+                    index=districts.index(cur_dist) if cur_dist in districts else 0,
+                    format_func=lambda d: label_for(DISTRICT_LABELS, d, lang),
                 )
                 property_type = st.selectbox(
-                    "Property Type",
-                    options=["Apartment", "House", "Townhouse"],
-                    index=0,
+                    tr(lang, "lbl_prop_type"),
+                    options=prop_options,
+                    index=prop_options.index(st.session_state["p_prop_type"]),
+                    format_func=lambda p: label_for(PROPERTY_TYPE_LABELS, p, lang),
                 )
                 building_type = st.selectbox(
-                    "Building Market",
-                    options=["New building", "Secondary", "Unknown"],
-                    index=0,
+                    tr(lang, "lbl_bldg_type"),
+                    options=bldg_options,
+                    index=bldg_options.index(st.session_state["p_bldg_type"]),
+                    format_func=lambda b: label_for(BUILDING_TYPE_LABELS, b, lang),
                 )
                 condition = st.selectbox(
-                    "Renovation Condition",
-                    options=[
-                        "Euro / Modern",
-                        "Cosmetic / Good",
-                        "Shell / Rough finish",
-                        "Needs renovation",
-                        "Unknown",
-                    ],
-                    index=0,
+                    tr(lang, "lbl_condition"),
+                    options=cond_options,
+                    index=cond_options.index(st.session_state["p_condition"]),
+                    format_func=lambda c: label_for(CONDITION_LABELS, c, lang),
                 )
             with f2:
                 area = st.number_input(
-                    "Total Area (m²)",
+                    tr(lang, "lbl_area"),
                     min_value=10.0,
                     max_value=1500.0,
-                    value=75.0,
+                    value=float(st.session_state["p_area"]),
                     step=1.0,
                 )
                 rooms = st.number_input(
-                    "Number of Rooms",
+                    tr(lang, "lbl_rooms"),
                     min_value=1,
                     max_value=15,
-                    value=3,
+                    value=int(st.session_state["p_rooms"]),
                     step=1,
                 )
                 floor = st.number_input(
-                    "Floor Number",
+                    tr(lang, "lbl_floor"),
                     min_value=1,
                     max_value=55,
-                    value=4,
+                    value=int(st.session_state["p_floor"]),
                     step=1,
                 )
                 total_floors = st.number_input(
-                    "Total Building Floors",
+                    tr(lang, "lbl_total_floors"),
                     min_value=1,
                     max_value=55,
-                    value=9,
+                    value=int(st.session_state["p_total_floors"]),
                     step=1,
                 )
 
-            use_coords = st.checkbox("Provide exact GPS coordinates (optional)", value=False)
+            def_lat, def_lon = DISTRICT_COORDS.get(district, (41.3111, 69.2797))
+            use_coords = st.checkbox(tr(lang, "lbl_use_coords"), value=False)
             lat_col, lon_col = st.columns(2)
             with lat_col:
                 lat_val = st.number_input(
-                    "Latitude (°N)",
+                    tr(lang, "lbl_lat"),
                     min_value=41.15,
                     max_value=41.45,
-                    value=41.2850,
+                    value=float(def_lat),
                     step=0.001,
                     format="%.5f",
                     disabled=not use_coords,
                 )
             with lon_col:
                 lon_val = st.number_input(
-                    "Longitude (°E)",
+                    tr(lang, "lbl_lon"),
                     min_value=69.10,
                     max_value=69.48,
-                    value=69.2050,
+                    value=float(def_lon),
                     step=0.001,
                     format="%.5f",
                     disabled=not use_coords,
                 )
 
-            submitted = st.form_submit_button("Estimate Market Value", type="primary", use_container_width=True)
+            submitted = st.form_submit_button(
+                tr(lang, "btn_predict"),
+                key="submit_valuation",
+                type="primary",
+                use_container_width=True,
+            )
+
+        # Show interactive location pin map on left column below form
+        pin_lat = float(lat_val) if use_coords else DISTRICT_COORDS.get(district, (41.3111, 69.2797))[0]
+        pin_lon = float(lon_val) if use_coords else DISTRICT_COORDS.get(district, (41.3111, 69.2797))[1]
+        pin_df = pd.DataFrame(
+            [
+                {
+                    "lat": pin_lat,
+                    "lon": pin_lon,
+                    "label": label_for(DISTRICT_LABELS, district, lang),
+                }
+            ]
+        )
+        fig_pin = px.scatter_map(
+            pin_df,
+            lat="lat",
+            lon="lon",
+            hover_name="label",
+            zoom=11.2,
+            height=240,
+        )
+        fig_pin.update_traces(marker={"size": 15, "color": "#0f766e"})
+        fig_pin.update_layout(
+            map_style="open-street-map",
+            margin={"l": 0, "r": 0, "t": 28, "b": 0},
+            title={"text": tr(lang, "map_pin_title"), "font": {"size": 13}},
+        )
+        st.plotly_chart(fig_pin, use_container_width=True)
 
     with right:
-        st.subheader("Valuation Output")
+        st.subheader(tr(lang, "out_header"))
         if not submitted:
-            st.info(
-                "Configure property parameters on the left and click **Estimate Market Value** "
-                "to compute live USD & UZS estimates."
-            )
+            st.info(tr(lang, "out_placeholder"))
             return
 
         form_errors = _validate_client_form(
@@ -280,7 +387,7 @@ def render_predictor_page(client: RealEstateAPIClient, eda: dict[str, Any]) -> N
             "longitude": float(lon_val) if use_coords else None,
         }
 
-        with st.spinner("Querying FastAPI inference service..."):
+        with st.spinner(tr(lang, "spinner_text")):
             try:
                 result = client.predict(payload)
             except BackendClientError as exc:
@@ -298,142 +405,186 @@ def render_predictor_page(client: RealEstateAPIClient, eda: dict[str, Any]) -> N
         i90 = result["prediction_interval_90_usd"]
         rel = result["reliability"]
 
-        m1, m2 = st.columns(2)
+        dist_med_ppsqm = None
+        for d_row in eda.get("district_summary", []):
+            if d_row["district"] == district:
+                dist_med_ppsqm = float(d_row["median_ppsqm_usd"])
+                break
+
+        m1, m2, m3 = st.columns(3)
         m1.metric("Estimated Price (USD)", f"${usd_p:,.0f}", f"${pps_usd:,.0f} / m²", delta_color="off")
         uzs_short = f"{uzs_p / 1e9:.3f}B UZS" if uzs_p >= 1e9 else f"{uzs_p / 1e6:.1f}M UZS"
-        m2.metric("Estimated Price (UZS)", uzs_short, f"{pps_uzs / 1e6:.2f}M UZS / m²", delta_color="off")
+        m2.metric("Estimated Price (UZS)", uzs_short, f"{pps_uzs / 1e6:.2f}M / m²", delta_color="off")
+        if dist_med_ppsqm:
+            diff_pct = ((pps_usd - dist_med_ppsqm) / dist_med_ppsqm) * 100.0
+            m3.metric(
+                tr(lang, "metric_bench"),
+                f"${dist_med_ppsqm:,.0f} / m²",
+                f"{diff_pct:+.1f}% vs median",
+                delta_color="normal",
+            )
+
         st.caption(
-            f"Exact UZS equivalent: {uzs_p:,.0f} so'm | Official {fx['source']} rate: "
-            f"1 USD = {fx['usd_to_uzs']:,.2f} UZS ({fx['official_date']}) | Model: {result['model_name']} v{result['model_version']}"
+            f"UZS: {uzs_p:,.0f} so'm | {fx['source']}: 1 USD = {fx['usd_to_uzs']:,.2f} UZS ({fx['official_date']}) "
+            f"| {result['model_name']} v{result['model_version']}"
         )
 
         lvl = rel["reliability_level"]
+        lvl_loc = label_for(RELIABILITY_LABELS, lvl, lang)
         badge_cls = "badge-high" if lvl == "High" else ("badge-moderate" if lvl == "Moderate" else "badge-low")
         st.markdown(
-            f'<span class="{badge_cls}">Reliability: {lvl}</span> &nbsp; <small>{rel["explanation"]}</small>',
+            f'<div class="val-banner"><span class="{badge_cls}">{lvl_loc}</span> '
+            f'<div style="margin-top:0.45rem;font-size:0.86rem;color:#334155;">'
+            f'{tr(lang, "disclaimer_note")} (Train district listings: <b>{rel["district_training_count"]}</b>)</div></div>',
             unsafe_allow_html=True,
         )
 
-        # Conformal interval visual chart
+        # Conformal interval chart
+        st.markdown(f"##### {tr(lang, 'range_title')}")
         fig_int = go.Figure()
         fig_int.add_trace(
             go.Scatter(
                 x=[i90["lower"], i90["upper"]],
-                y=["Valuation Range", "Valuation Range"],
+                y=["Range", "Range"],
                 mode="lines",
-                line={"color": "#93c5fd", "width": 16},
-                name=f"90% Conformal (${i90['lower']:,.0f} – ${i90['upper']:,.0f})",
+                line={"color": "#99f6e4", "width": 18},
+                name=f"90% (${i90['lower']:,.0f} – ${i90['upper']:,.0f})",
             )
         )
         fig_int.add_trace(
             go.Scatter(
                 x=[i80["lower"], i80["upper"]],
-                y=["Valuation Range", "Valuation Range"],
+                y=["Range", "Range"],
                 mode="lines",
-                line={"color": "#1d4ed8", "width": 16},
-                name=f"80% Conformal (${i80['lower']:,.0f} – ${i80['upper']:,.0f})",
+                line={"color": "#0f766e", "width": 18},
+                name=f"80% (${i80['lower']:,.0f} – ${i80['upper']:,.0f})",
             )
         )
         fig_int.add_trace(
             go.Scatter(
                 x=[usd_p],
-                y=["Valuation Range"],
+                y=["Range"],
                 mode="markers",
-                marker={"color": "#dc2626", "size": 14, "symbol": "diamond"},
-                name=f"Point Estimate (${usd_p:,.0f})",
+                marker={"color": "#dc2626", "size": 15, "symbol": "diamond"},
+                name=f"Estimate (${usd_p:,.0f})",
             )
         )
         fig_int.update_layout(
-            height=190,
-            margin={"l": 10, "r": 10, "t": 30, "b": 25},
-            xaxis_title="Price ($ USD)",
-            legend={"orientation": "h", "y": 1.32},
+            height=175,
+            margin={"l": 10, "r": 10, "t": 25, "b": 20},
+            xaxis_title="USD ($)",
+            yaxis_visible=False,
+            legend={"orientation": "h", "y": 1.35},
         )
         st.plotly_chart(fig_int, use_container_width=True)
 
         factors = result.get("top_influencing_factors") or []
         if factors:
-            st.markdown("#### Key Factors Influencing This Estimate (Local TreeSHAP)")
-            fac_df = pd.DataFrame(factors).iloc[::-1]
-            fac_df["label"] = fac_df.apply(lambda r: f"{r['feature']} = {r['feature_value']}", axis=1)
+            st.markdown(f"##### {tr(lang, 'shap_title')}")
+            fac_df = pd.DataFrame(factors).iloc[::-1].copy()
+            fac_df["label"] = fac_df.apply(
+                lambda r: format_factor_label(str(r["feature"]), r["feature_value"], lang),
+                axis=1,
+            )
             fig_sh = px.bar(
                 fac_df,
                 x="approx_price_effect_pct",
                 y="label",
                 orientation="h",
-                color=fac_df["approx_price_effect_pct"].apply(lambda v: "Positive" if v >= 0 else "Negative"),
-                color_discrete_map={"Positive": "#16a34a", "Negative": "#dc2626"},
-                labels={"approx_price_effect_pct": "Approx. Multiplicative Impact (%)", "label": "Feature"},
+                color=fac_df["approx_price_effect_pct"].apply(lambda v: "Up" if v >= 0 else "Down"),
+                color_discrete_map={"Up": "#0f766e", "Down": "#dc2626"},
+                labels={"approx_price_effect_pct": "Impact (%)", "label": ""},
             )
-            fig_sh.update_layout(height=280, margin={"l": 10, "r": 10, "t": 15, "b": 20}, showlegend=False)
+            fig_sh.update_layout(height=275, margin={"l": 10, "r": 10, "t": 10, "b": 20}, showlegend=False)
             st.plotly_chart(fig_sh, use_container_width=True)
 
 
-def render_market_explorer_page(eda: dict[str, Any]) -> None:
-    st.header("Tashkent Residential Market Explorer")
-    st.caption(
-        "Aggregated market statistics derived exclusively from 1,995 validated Tashkent residential listings "
-        "(privacy-preserving district & segment summaries; zero fabricated records or exposed raw listings)."
-    )
+def render_market_explorer_page(eda: dict[str, Any], lang: str) -> None:
+    st.header(tr(lang, "exp_title"))
+    st.caption(tr(lang, "exp_caption"))
     if not eda:
         st.warning("Market summary report (`data/reports/eda_summary.json`) was not found.")
         return
 
-    dist_df = pd.DataFrame(eda["district_summary"])
+    dist_df = pd.DataFrame(eda["district_summary"]).copy()
+    dist_df["district_loc"] = dist_df["district"].apply(lambda d: label_for(DISTRICT_LABELS, str(d), lang))
+    dist_df["lat"] = dist_df["district"].apply(lambda d: DISTRICT_COORDS.get(str(d), (41.31, 69.28))[0])
+    dist_df["lon"] = dist_df["district"].apply(lambda d: DISTRICT_COORDS.get(str(d), (41.31, 69.28))[1])
+
+    fig_map = px.scatter_map(
+        dist_df,
+        lat="lat",
+        lon="lon",
+        size="count",
+        color="median_ppsqm_usd",
+        hover_name="district_loc",
+        hover_data={"median_price_usd": ":$,.0f", "median_ppsqm_usd": ":$,.0f", "count": True, "lat": False, "lon": False},
+        color_continuous_scale="Viridis",
+        size_max=34,
+        zoom=10.4,
+        height=440,
+        title=tr(lang, "exp_map_title"),
+    )
+    fig_map.update_layout(map_style="open-street-map", margin={"l": 0, "r": 0, "t": 40, "b": 0})
+    st.plotly_chart(fig_map, use_container_width=True)
+
     c1, c2 = st.columns(2)
     with c1:
         fig1 = px.bar(
             dist_df.sort_values("median_ppsqm_usd", ascending=True),
             x="median_ppsqm_usd",
-            y="district",
+            y="district_loc",
             orientation="h",
             color="median_ppsqm_usd",
-            color_continuous_scale="Blues",
-            title="Median Price per m² ($ USD) by Tashkent District",
-            labels={"median_ppsqm_usd": "Median $/m² (USD)", "district": "District"},
+            color_continuous_scale="Teal",
+            title="Median $/m² (USD)",
+            labels={"median_ppsqm_usd": "$/m² (USD)", "district_loc": ""},
         )
-        fig1.update_layout(coloraxis_showscale=False, height=430)
+        fig1.update_layout(coloraxis_showscale=False, height=420)
         st.plotly_chart(fig1, use_container_width=True)
 
     with c2:
         fig2 = px.bar(
             dist_df.sort_values("median_price_usd", ascending=True),
             x="median_price_usd",
-            y="district",
+            y="district_loc",
             orientation="h",
             color="count",
-            color_continuous_scale="Teal",
-            title="Median Total Property Price ($ USD) & Listing Volume",
-            labels={"median_price_usd": "Median Price ($ USD)", "district": "District", "count": "Listings"},
+            color_continuous_scale="Blues",
+            title="Median Total Price ($ USD) & Volume",
+            labels={"median_price_usd": "Median ($ USD)", "district_loc": "", "count": "Listings"},
         )
-        fig2.update_layout(height=430)
+        fig2.update_layout(height=420)
         st.plotly_chart(fig2, use_container_width=True)
 
     c3, c4 = st.columns(2)
     with c3:
-        cond_df = pd.DataFrame(eda["condition_summary"])
+        cond_df = pd.DataFrame(eda["condition_summary"]).copy()
+        cond_df["cond_loc"] = cond_df["condition"].apply(lambda c: label_for(CONDITION_LABELS, str(c), lang))
         fig3 = px.bar(
             cond_df,
-            x="condition",
+            x="cond_loc",
             y="median_ppsqm_usd",
-            color="condition",
-            title="Median Price per m² by Renovation Condition",
-            labels={"median_ppsqm_usd": "Median $/m² (USD)", "condition": "Condition"},
+            color="cond_loc",
+            title=f"{label_for(FEATURE_LABELS, 'condition', lang)} — Median $/m²",
+            labels={"median_ppsqm_usd": "$/m² (USD)", "cond_loc": ""},
         )
-        fig3.update_layout(showlegend=False, height=360)
+        fig3.update_layout(showlegend=False, height=350)
         st.plotly_chart(fig3, use_container_width=True)
 
     with c4:
-        bt_df = pd.DataFrame(eda["apartment_building_type_summary"])
+        bt_df = pd.DataFrame(eda["apartment_building_type_summary"]).copy()
+        bt_df["bt_loc"] = bt_df["building_type"].apply(lambda b: label_for(BUILDING_TYPE_LABELS, str(b), lang))
         fig4 = px.bar(
             bt_df,
-            x="building_type",
-            y=["median_ppsqm_usd"],
+            x="bt_loc",
+            y="median_ppsqm_usd",
             text_auto=True,
-            title="Apartments: New Buildings vs Secondary Market (Median $/m²)",
-            labels={"value": "Median $/m² (USD)", "building_type": "Building Type"},
+            color="bt_loc",
+            title=f"{label_for(FEATURE_LABELS, 'building_type', lang)} — Median $/m²",
+            labels={"median_ppsqm_usd": "$/m² (USD)", "bt_loc": ""},
         )
-        fig4.update_layout(showlegend=False, height=360)
+        fig4.update_layout(showlegend=False, height=350)
         st.plotly_chart(fig4, use_container_width=True)
 
 
@@ -441,25 +592,25 @@ def render_model_insights_page(
     ev: dict[str, Any],
     expl: dict[str, Any],
     unc: dict[str, Any],
+    lang: str,
 ) -> None:
-    st.header("Model Performance, Explainability & Uncertainty Insights")
+    st.header(tr(lang, "ins_title"))
     if not ev:
         st.warning("Evaluation report (`final_test_evaluation.json`) is not yet available.")
         return
 
     tm = ev["test_metrics"]
-    st.subheader(f"Selected Champion: {ev['champion_model']}")
+    st.subheader(f"Champion: {ev['champion_model']}")
     k1, k2, k3, k4 = st.columns(4)
     k1.metric("Locked Test MAE", f"${tm['mae_usd']:,.0f}")
     k2.metric("Locked Test MedAE", f"${tm['medae_usd']:,.0f}")
-    k3.metric("Locked Test MAPE / MdAPE", f"{tm['mape_pct']:.1f}% / {tm['mdape_pct']:.1f}%")
+    k3.metric("Test MAPE / MdAPE", f"{tm['mape_pct']:.1f}% / {tm['mdape_pct']:.1f}%")
     k4.metric("Within ±15% / ±20%", f"{tm['within_15pct']:.1f}% / {tm['within_20pct']:.1f}%")
 
-    # Champion vs Baselines on Locked Test
     comp_rows = [{"Model": ev["champion_model"], **tm}] + [
         {"Model": b["model_name"], **b["test_metrics"]} for b in ev["baseline_test_comparison"]
     ]
-    st.markdown("#### Locked Test Comparison Against Baselines (`n = 301` Unseen Listings)")
+    st.markdown(f"#### {tr(lang, 'ins_comp_title')}")
     st.dataframe(
         pd.DataFrame(comp_rows)[
             ["Model", "mae_usd", "medae_usd", "rmse_usd", "r2", "mape_pct", "mdape_pct", "within_15pct", "within_20pct"]
@@ -472,77 +623,49 @@ def render_model_insights_page(
     if expl and expl.get("permutation_importance_primary_features"):
         with col1:
             p_df = pd.DataFrame(expl["permutation_importance_primary_features"]).sort_values("mae_increase_usd")
+            p_df["feat_loc"] = p_df["feature"].apply(lambda f: label_for(FEATURE_LABELS, str(f), lang))
             fig_p = px.bar(
                 p_df,
                 x="mae_increase_usd",
-                y="feature",
+                y="feat_loc",
                 orientation="h",
-                title="Primary Input Permutation Importance (Val MAE Increase $)",
-                labels={"mae_increase_usd": "MAE Increase ($ USD)", "feature": "Input Feature"},
+                title="Permutation Importance (Val MAE Increase $)",
+                labels={"mae_increase_usd": "+MAE ($ USD)", "feat_loc": ""},
             )
             st.plotly_chart(fig_p, use_container_width=True)
 
     if expl and expl.get("global_shap_top15"):
         with col2:
-            s_df = pd.DataFrame(expl["global_shap_top15"][:12]).iloc[::-1]
+            s_df = pd.DataFrame(expl["global_shap_top15"][:12]).iloc[::-1].copy()
+            s_df["feat_loc"] = s_df["engineered_feature"].apply(lambda f: label_for(FEATURE_LABELS, str(f), lang))
             fig_s = px.bar(
                 s_df,
                 x="mean_abs_shap_log",
-                y="engineered_feature",
+                y="feat_loc",
                 orientation="h",
-                title="Global TreeSHAP Ranking (Top 12 Engineered Features)",
-                labels={"mean_abs_shap_log": "Mean |SHAP| (log USD)", "engineered_feature": "Engineered Feature"},
+                title="Global TreeSHAP (Top 12 Features)",
+                labels={"mean_abs_shap_log": "Mean |SHAP| (log USD)", "feat_loc": ""},
             )
             st.plotly_chart(fig_s, use_container_width=True)
 
     if unc:
-        st.markdown("#### Conformal Prediction Interval Calibration on Locked Test Set")
         u1, u2 = st.columns(2)
         u1.info(
-            f"**80% Nominal Interval** → Empirical Test Coverage: **{unc['test_marginal_coverage_80_pct']}%** "
+            f"**80% Interval** → Test Coverage: **{unc['test_marginal_coverage_80_pct']}%** "
             f"(Median Width: ${unc['median_width_80_usd']:,.0f})"
         )
         u2.info(
-            f"**90% Nominal Interval** → Empirical Test Coverage: **{unc['test_marginal_coverage_90_pct']}%** "
+            f"**90% Interval** → Test Coverage: **{unc['test_marginal_coverage_90_pct']}%** "
             f"(Median Width: ${unc['median_width_90_usd']:,.0f})"
         )
 
-    st.markdown("#### Documented Model Limitations")
-    st.markdown(
-        "- **Asking vs Closing Prices**: Trained on public residential listing asking prices; negotiated closing prices in Tashkent typically differ by 3–8%.\n"
-        "- **Detached Houses & Land Acreage (`сотки`)**: Detached houses (`>150 m²`) exhibit wider variance because land plot size is not captured in apartment-centric schemas.\n"
-        "- **Peripheral District Density**: `Yangihayot`, `Olmazor`, and `Uchtepa` have fewer than 40 listings each, triggering conservative reliability notices."
-    )
+    st.markdown(f"#### {tr(lang, 'ins_lim_title')}")
+    st.markdown(tr(lang, "ins_lim_body"))
 
 
-def render_about_page() -> None:
-    st.header("About This Project")
-    st.markdown(
-        """
-        ### Mission & Business Motivation
-        Residential property buyers, sellers, and analysts in Tashkent face fragmented listing portals,
-        mixed USD/UZS pricing conventions, and wide asking-price dispersion across administrative districts.
-        **Tashkent Real Estate Price Predictor** provides a transparent, reproducible ML estimation tool
-        that pairs point valuations with calibrated conformal intervals and local TreeSHAP explanations.
-
-        ### Legal Data Governance & Attribution
-        - **Source Audit**: Prior to writing collection code, `robots.txt` and verbatim Terms of Service were
-          audited across 9 Uzbek property platforms (`docs/DATA_SOURCE_RESEARCH.md`). Platforms prohibiting
-          automated access (`OLX.uz`, `Uybor.uz`, `Joymee.uz`, `Urbo.uz`, `Domtut.uz`) were strictly excluded.
-        - **Approved Sources**: Collected politely with rate limiting (`>= 1.0–1.15s`), resumable checkpoints,
-          and mandatory hyperlink attribution from [Realt24.uz](https://realt24.uz/) and
-          [Tashkent Etagi](https://tashkent.etagi.com/), normalized with official
-          [Central Bank of Uzbekistan](https://cbu.uz/) USD/UZS reference rates.
-        - **Zero PII Storage**: Seller phone numbers and account identifiers are scrubbed in memory before
-          any data touches disk.
-
-        ### Technology Stack
-        - **Data & ML**: Python 3.12, Pandas, PyArrow, Scikit-learn, CatBoost, XGBoost, Optuna, SHAP
-        - **Backend**: FastAPI, Pydantic v2, Uvicorn
-        - **Frontend**: Streamlit, Plotly, HTTPX
-        - **Quality Assurance**: Pytest, Ruff, MyPy
-        """
-    )
+def render_about_page(lang: str) -> None:
+    st.header(tr(lang, "about_title"))
+    st.markdown(tr(lang, "about_body"))
 
 
 def main() -> None:
@@ -553,6 +676,9 @@ def main() -> None:
     )
     st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
+    qp_lang = st.query_params.get("lang", "uz")
+    default_lang_idx = list(SUPPORTED_LANGS).index(qp_lang) if qp_lang in SUPPORTED_LANGS else 0
+
     client = RealEstateAPIClient(base_url=os.getenv("BACKEND_API_URL", "http://127.0.0.1:8000"))
     health = client.get_health()
     eda = load_json_report("eda_summary.json")
@@ -560,40 +686,50 @@ def main() -> None:
     expl = load_json_report("explainability_summary.json")
     unc = load_json_report("uncertainty_summary.json")
 
-    pages = [
-        "Home",
-        "Price Predictor",
-        "Market Explorer",
-        "Model Insights",
-        "About",
-    ]
+    canonical_pages = ["Home", "Price Predictor", "Market Explorer", "Model Insights", "About"]
+    page_key_map = {
+        "Home": "nav_home",
+        "Price Predictor": "nav_predictor",
+        "Market Explorer": "nav_explorer",
+        "Model Insights": "nav_insights",
+        "About": "nav_about",
+    }
     qp_page = st.query_params.get("page", "")
-    default_idx = pages.index(qp_page) if qp_page in pages else 0
+    default_page_idx = canonical_pages.index(qp_page) if qp_page in canonical_pages else 0
 
     with st.sidebar:
-        st.title("🏙️ Tashkent RE Valuation")
+        st.markdown("### 🏙️ Tashkent PropTech AI")
+        lang = st.selectbox(
+            "Til / Язык / Language",
+            options=list(SUPPORTED_LANGS),
+            index=default_lang_idx,
+            format_func=lambda code: LANG_DISPLAY.get(code, code),
+            key="ui_lang",
+        )
         page = st.radio(
-            "Navigation",
-            options=pages,
-            index=default_idx,
+            tr(lang, "nav_label"),
+            options=canonical_pages,
+            index=default_page_idx,
+            format_func=lambda p: tr(lang, page_key_map[p]),
+            key="ui_page",
         )
         st.divider()
         if health.get("model_available"):
-            st.success(f"API Connected • v{health.get('model_version')}")
+            st.success(f"{tr(lang, 'api_online')} • v{health.get('model_version')}")
         else:
-            st.warning("API Offline • Start FastAPI on :8000")
+            st.warning(tr(lang, "api_offline"))
         st.caption("Sources: Realt24.uz & Tashkent Etagi • FX: CBU.uz")
 
     if page == "Home":
-        render_home_page(client, eda, health)
+        render_home_page(client, eda, health, lang)
     elif page == "Price Predictor":
-        render_predictor_page(client, eda)
+        render_predictor_page(client, eda, lang)
     elif page == "Market Explorer":
-        render_market_explorer_page(eda)
+        render_market_explorer_page(eda, lang)
     elif page == "Model Insights":
-        render_model_insights_page(ev, expl, unc)
+        render_model_insights_page(ev, expl, unc, lang)
     elif page == "About":
-        render_about_page()
+        render_about_page(lang)
 
 
 if __name__ == "__main__":

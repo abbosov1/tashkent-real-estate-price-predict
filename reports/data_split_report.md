@@ -1,6 +1,6 @@
 # Data Splitting & Final Test Protection Report
 
-- **Generated At**: `2026-12-06T12:19:37.299618+00:00`
+- **Generated At**: `2026-12-06T17:03:11.604918+00:00`
 - **Deterministic Random Seed**: `42`
 - **Zero Duplicate-Group Leakage Verified**: `True`
 
@@ -10,26 +10,26 @@ Real estate portals contain relisted and multi-agency near-duplicate apartments.
 
 | Partition | Rows | Share | Unique Property Clusters | Districts Present | Median Price (USD) | Mean Price (USD) | SHA-256 |
 |---|---:|---:|---:|---:|---:|---:|---|
-| **Train** | 1394 | 69.87% | 1236 | 12 | $89,607 | $109,906 | `e3e99776bb3d...` |
-| **Validation** | 300 | 15.04% | 264 | 12 | $90,235 | $112,976 | `2bad5fefa0fd...` |
-| **Locked Test** | 301 | 15.09% | 265 | 12 | $89,685 | $109,301 | `c3b24907529d...` |
+| **Train** | 2192 | 69.96% | 1846 | 12 | $89,500 | $112,461 | `9dafe9ae4146...` |
+| **Validation** | 469 | 14.97% | 392 | 12 | $87,311 | $108,415 | `e92cf8bec298...` |
+| **Locked Test** | 472 | 15.07% | 394 | 12 | $87,958 | $114,041 | `9c3f259577e3...` |
 
 ### District Balance Across Primary Splits
 
 | District | Train | Validation | Locked Test |
 |---|---:|---:|---:|
-| Bektemir | 96 | 21 | 20 |
-| Chilonzor | 55 | 12 | 12 |
-| Mirabad | 201 | 44 | 42 |
-| Mirzo Ulugbek | 314 | 68 | 67 |
-| Olmazor | 27 | 4 | 5 |
-| Sergeli | 37 | 9 | 9 |
-| Shayxontohur | 33 | 8 | 8 |
-| Uchtepa | 26 | 6 | 5 |
-| Yakkasaroy | 86 | 18 | 19 |
-| Yangihayot | 18 | 3 | 6 |
-| Yashnobod | 389 | 83 | 84 |
-| Yunusobod | 112 | 24 | 24 |
+| Bektemir | 225 | 48 | 48 |
+| Chilonzor | 57 | 12 | 13 |
+| Mirabad | 235 | 51 | 51 |
+| Mirzo Ulugbek | 581 | 124 | 125 |
+| Olmazor | 84 | 18 | 18 |
+| Sergeli | 41 | 8 | 8 |
+| Shayxontohur | 36 | 8 | 7 |
+| Uchtepa | 27 | 6 | 5 |
+| Yakkasaroy | 90 | 19 | 21 |
+| Yangihayot | 20 | 4 | 5 |
+| Yashnobod | 672 | 144 | 144 |
+| Yunusobod | 124 | 27 | 27 |
 
 ---
 
@@ -43,12 +43,13 @@ To test how spatial coordinate features (`latitude`, `longitude`, radial distanc
 
 | Held-Out District | In-Sample Train Rows | Held-Out District Rows |
 |---|---:|---:|
-| Bektemir | 1577 | 117 |
-| Mirabad | 1449 | 245 |
-| Mirzo Ulugbek | 1312 | 382 |
-| Yakkasaroy | 1590 | 104 |
-| Yashnobod | 1222 | 472 |
-| Yunusobod | 1558 | 136 |
+| Bektemir | 2388 | 273 |
+| Mirabad | 2375 | 286 |
+| Mirzo Ulugbek | 1956 | 705 |
+| Olmazor | 2559 | 102 |
+| Yakkasaroy | 2552 | 109 |
+| Yashnobod | 1845 | 816 |
+| Yunusobod | 2510 | 151 |
 
 > *Limitation Note*: Peripheral districts with `< 50` total listings (`Yangihayot`, `Olmazor`, `Uchtepa`) are too small for standalone district-holdout claims and are evaluated via subgroup error analysis instead.
 

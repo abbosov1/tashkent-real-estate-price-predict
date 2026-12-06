@@ -1,22 +1,22 @@
 {
-  "model_version": "1.0.0",
+  "model_version": "1.1.0",
   "model_name": "CatBoost Regressor (Tuned)",
   "model_family": "CatBoost Regressor",
   "hyperparameters": {
-    "iterations": 684,
+    "iterations": 697,
     "learning_rate": 0.07215964178207647,
     "depth": 7,
     "l2_leaf_reg": 7.293696705370003,
     "subsample": 0.7051461235739506,
     "random_strength": 2.7652378632447703
   },
-  "exported_at": "2026-12-06T16:15:22.602605+00:00",
-  "git_commit": "fbef829",
+  "exported_at": "2026-12-06T17:15:06.035774+00:00",
+  "git_commit": "d1e0ea0",
   "random_seed": 42,
-  "dataset_version": "v1.0.0",
-  "training_dataset_sha256": "8b753bf70ac2677297e16d0e38936bcf2f0f61c8f83982de07bd3b6a0f705cea",
-  "train_rows": 1394,
-  "calibration_rows": 300,
+  "dataset_version": "v1.1.0",
+  "training_dataset_sha256": "ffbd3af887da4cd802766475eba56cb823c6177399311f4bb598692a4bd96fcb",
+  "train_rows": 2192,
+  "calibration_rows": 469,
   "feature_order": [
     "area",
     "rooms",
@@ -66,40 +66,40 @@
     "source": "Central Bank of Uzbekistan"
   },
   "validation_metrics": {
-    "mae_usd": 21987.32,
-    "rmse_usd": 86381.36,
-    "r2": 0.3749,
-    "medae_usd": 7999.9,
-    "mape_pct": 14.54,
-    "mdape_pct": 8.59,
-    "within_10pct": 55.67,
-    "within_15pct": 66.33,
-    "within_20pct": 78.33
+    "mae_usd": 14256.07,
+    "rmse_usd": 46895.26,
+    "r2": 0.7607,
+    "medae_usd": 5358.87,
+    "mape_pct": 9.96,
+    "mdape_pct": 6.36,
+    "within_10pct": 62.69,
+    "within_15pct": 77.4,
+    "within_20pct": 85.71
   },
   "test_metrics": {
-    "mae_usd": 20480.22,
-    "rmse_usd": 100171.29,
-    "r2": 0.4435,
-    "medae_usd": 7342.58,
-    "mape_pct": 13.62,
-    "mdape_pct": 8.28,
-    "within_10pct": 57.48,
-    "within_15pct": 70.43,
-    "within_20pct": 79.73
+    "mae_usd": 20329.03,
+    "rmse_usd": 77822.01,
+    "r2": 0.6329,
+    "medae_usd": 6097.26,
+    "mape_pct": 12.18,
+    "mdape_pct": 7.28,
+    "within_10pct": 63.35,
+    "within_15pct": 76.69,
+    "within_20pct": 84.11
   },
   "uncertainty_calibration": {
     "methodology": "Locally-Adaptive Split Conformal Prediction in log-price space calibrated on val.parquet (n=300)",
-    "test_coverage_80_pct": 82.06,
-    "test_coverage_90_pct": 90.37,
-    "median_width_80_usd": 28074.69,
-    "median_width_90_usd": 40693.2
+    "test_coverage_80_pct": 77.33,
+    "test_coverage_90_pct": 88.98,
+    "median_width_80_usd": 21730.93,
+    "median_width_90_usd": 30790.17
   },
   "artifacts": {
-    "model_relpath": "models/champion_model_v1.0.0.joblib",
-    "model_sha256": "c97ad842f8e7c3371786890fec46d0c8e5f9488c34e529c573044bf521f5f12c",
-    "uncertainty_relpath": "models/uncertainty_calibrator_v1.0.0.joblib",
-    "uncertainty_sha256": "58d3f7775e2247176fe51c4d54d5946a8a7328dd7fb93b67a5a2d1c005fdfdba",
-    "preprocessor_relpath": "preprocessing/feature_engineer_v1.0.0.joblib",
-    "preprocessor_sha256": "f970b8b31570430fbc5a84c32a1884376cb681f0ffbee74bb49ef3ece2a0e5df"
+    "model_relpath": "models/champion_model_v1.1.0.joblib",
+    "model_sha256": "9f5a2fed042d04acef986aace1dc3cb5796ce671543f99b66c0bb5043b72e2c7",
+    "uncertainty_relpath": "models/uncertainty_calibrator_v1.1.0.joblib",
+    "uncertainty_sha256": "59b957d01014d12675ad46eac5e5bb9290dd1235970ceec9903af44b86d66f5c",
+    "preprocessor_relpath": "preprocessing/feature_engineer_v1.1.0.joblib",
+    "preprocessor_sha256": "a1453ccd6ee28ffc40b422d4367e5186ede68268aacf0bf4cf7bbba29568a68b"
   }
 }

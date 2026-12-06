@@ -20,6 +20,7 @@
 | 8 | **Realt24.uz** | `https://realt24.uz/` | ~624 active Tashkent residential sale listings | Rate-limited SSR HTML (`__NEXT_DATA__`) on `Allow` routes | `robots.txt` explicitly `Allow: /listing` & `Allow: /*?page=*$`; official reproduction notice explicitly permits copying and other use with link attribution | **APPROVED** |
 | 9 | **Tashkent Etagi** | `https://tashkent.etagi.com/` | ~3,545 flats + ~118 houses in Tashkent | Rate-limited SSR HTML (`var data`) on public `/realty/` & `/realty_out/` pages | `robots.txt` permits public catalog routes; official copyright & `/juridical-information/` permit material use with mandatory hyperlink attribution | **APPROVED** |
 | 10 | **Central Bank of Uzbekistan (CBU)** | `https://cbu.uz/ru/arkhiv-kursov-valyut/json/USD/` | Official USD/UZS rate | Official public JSON endpoint | Public government statistical/monetary API | **APPROVED** *(FX Reference)* |
+| 11 | **Ayvon** | `https://ayvon.uz/` | High (MLS Tashkent) | N/A (Prohibited by ToS) | `robots.txt` allows `/`, but `/ru/terms/` Section 5 (*Правила сообщества: нулевая терпимость*) explicitly bans parsing, mass copying of listings, bots, and bypassing restrictions | **REJECTED** |
 
 ---
 
@@ -70,6 +71,7 @@
 - **Uysot.uz (`https://uysot.uz/`)**: Protected by Vercel Security Checkpoint (`HTTP 429` JS challenge on `/robots.txt`). **Decision**: **`REJECTED`**.
 - **Domtut.uz (`https://domtut.uz/`)**: `/rules` restricts copying and usage of portal content without written consent of the Administration. **Decision**: **`REJECTED`**.
 - **Immo.uz (`https://immo.uz/`)**: `/polzovatelskoe-soglashenie` prohibits copying or distributing site content without prior written authorization. **Decision**: **`REJECTED`**.
+- **Ayvon (`https://ayvon.uz/`)**: Although `robots.txt` sets `Allow: /` (disallowing `/api/`), `/ru/terms/` Section 5 (*Правила сообщества: нулевая терпимость*) explicitly states: *"Запрещается ... парсинг, массовое копирование объявлений или контактов, использование ботов, обход ограничений или вмешательство в работу сервиса"*. Bypassing anti-bot controls or violating explicit Terms of Service is strictly prohibited. **Decision**: **`REJECTED`**.
 
 ---
 

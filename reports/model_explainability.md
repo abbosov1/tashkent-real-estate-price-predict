@@ -13,16 +13,16 @@
 
 | Primary Input Feature | Mean MAE Increase When Permuted (USD) | Std Across Repeats (USD) |
 |---|---:|---:|
-| `area` | +$20,124.00 | ±$1,354.93 |
-| `longitude` | +$5,485.24 | ±$660.24 |
-| `latitude` | +$4,572.90 | ±$844.04 |
-| `rooms` | +$3,291.90 | ±$603.49 |
-| `total_floors` | +$1,413.13 | ±$633.23 |
-| `condition` | +$593.63 | ±$510.19 |
-| `district` | +$281.40 | ±$250.25 |
-| `property_type` | +$174.19 | ±$84.79 |
-| `floor` | +$-166.00 | ±$399.04 |
-| `building_type` | +$-328.35 | ±$200.69 |
+| `area` | +$26,064.58 | ±$710.46 |
+| `rooms` | +$7,351.85 | ±$314.41 |
+| `latitude` | +$7,005.16 | ±$396.73 |
+| `longitude` | +$5,949.71 | ±$351.04 |
+| `condition` | +$3,507.86 | ±$442.82 |
+| `total_floors` | +$2,776.02 | ±$360.13 |
+| `district` | +$1,993.97 | ±$742.07 |
+| `building_type` | +$1,379.55 | ±$197.24 |
+| `floor` | +$1,144.66 | ±$231.17 |
+| `property_type` | +$972.98 | ±$74.88 |
 
 ---
 
@@ -30,18 +30,18 @@
 
 | Engineered Feature | Mean `|SHAP|` (`log USD`) | Typical Multiplicative Swing |
 |---|---:|---:|
-| `area` | 0.1067 | ~11.3% |
-| `dist_to_center_km` | 0.0988 | ~10.4% |
-| `area_vs_district_median` | 0.0517 | ~5.3% |
-| `rooms` | 0.0401 | ~4.1% |
-| `district` | 0.0338 | ~3.4% |
-| `condition` | 0.0332 | ~3.4% |
-| `log_area` | 0.0325 | ~3.3% |
-| `latitude` | 0.0289 | ~2.9% |
-| `property_type` | 0.0226 | ~2.3% |
-| `area_per_room` | 0.0167 | ~1.7% |
-| `is_high_rise` | 0.0165 | ~1.7% |
-| `building_type` | 0.0163 | ~1.6% |
+| `area_vs_district_median` | 0.1000 | ~10.5% |
+| `log_area` | 0.0873 | ~9.1% |
+| `dist_to_center_km` | 0.0829 | ~8.7% |
+| `district` | 0.0540 | ~5.5% |
+| `area` | 0.0537 | ~5.5% |
+| `rooms` | 0.0370 | ~3.8% |
+| `latitude` | 0.0326 | ~3.3% |
+| `condition` | 0.0294 | ~3.0% |
+| `btype_x_condition` | 0.0237 | ~2.4% |
+| `property_type` | 0.0216 | ~2.2% |
+| `total_floors` | 0.0206 | ~2.1% |
+| `area_per_room` | 0.0205 | ~2.1% |
 
 ---
 

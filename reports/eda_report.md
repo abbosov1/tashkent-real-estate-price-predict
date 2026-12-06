@@ -1,8 +1,8 @@
 # Exploratory Data Analysis Report — Tashkent Residential Real Estate
 
 ## 1. Dataset Overview
-- **Cleaned Listing Count**: `1,995` validated residential sale listings in Tashkent city.
-- **Unique Property Clusters (`property_group_id`)**: `1,765` (`230` near-duplicate/relisted records grouped to prevent split leakage).
+- **Cleaned Listing Count**: `3,133` validated residential sale listings in Tashkent city.
+- **Unique Property Clusters (`property_group_id`)**: `2,632` (`501` near-duplicate/relisted records grouped to prevent split leakage).
 - **Sources**: `2` legally permitted platforms (`Tashkent Etagi`: 1,464 listings; `Realt24.uz`: 531 listings).
 - **Administrative Districts Covered**: All `12` official districts of Tashkent.
 - **Coordinate Completeness**: `100.0%` of cleaned records carry verified WGS84 latitude/longitude inside Tashkent bounds.
@@ -10,37 +10,37 @@
 ---
 
 ## 2. Price Analysis
-- **Median Property Price**: **`$89,870.00`** USD.
-- **Average (Mean) Property Price**: **`$110,276.18`** USD (standard deviation `$105,775.24` USD).
+- **Median Property Price**: **`$89,000.00`** USD.
+- **Average (Mean) Property Price**: **`$112,093.58`** USD (standard deviation `$104,116.47` USD).
 - **Why Mean > Median**: As shown in `01_price_histogram.png` and `02_price_boxplot.png`, residential property prices exhibit classic right-skewness driven by large multi-room central apartments and detached houses/cottages reaching up to `$2,200,000`. A log-scale transformation (`log1p(price_usd)`) produces a near-symmetric bell curve, suggesting log-target or tree-based nonlinear modeling will handle upper-tail variance substantially better than unregularized linear models.
-- **Price per Square Meter (`$/m²`)**: Median **`$1,471.70/m²`**, mean **`$1,561.44/m²`** (`03_price_per_sqm_distribution.png`).
+- **Price per Square Meter (`$/m²`)**: Median **`$1,511.30/m²`**, mean **`$1,589.72/m²`** (`03_price_per_sqm_distribution.png`).
 
 ### District Price Comparison (Ordered by Median `$/m²`)
 
 | District | Listings | Median Price (USD) | Mean Price (USD) | Median Price / m² (USD) | Median Area (m²) |
 |---|---:|---:|---:|---:|---:|
-| Yakkasaroy | 123 | $135,000 | $159,598 | $1,812 | 71.3 |
-| Mirabad | 287 | $115,000 | $134,286 | $1,667 | 67.2 |
-| Shayxontohur | 49 | $115,000 | $162,203 | $1,564 | 70.0 |
-| Mirzo Ulugbek | 449 | $91,000 | $119,167 | $1,514 | 60.0 |
-| Yunusobod | 160 | $105,000 | $128,772 | $1,443 | 72.0 |
-| Yashnobod | 556 | $77,500 | $89,165 | $1,379 | 58.0 |
-| Chilonzor | 79 | $72,500 | $84,435 | $1,375 | 54.3 |
-| Uchtepa | 37 | $69,000 | $84,465 | $1,308 | 54.0 |
-| Bektemir | 137 | $80,231 | $76,020 | $1,296 | 67.8 |
-| Olmazor | 36 | $93,500 | $107,304 | $1,269 | 72.0 |
-| Sergeli | 55 | $67,500 | $75,264 | $1,069 | 60.0 |
-| Yangihayot | 27 | $67,900 | $73,481 | $1,036 | 66.0 |
+| Yakkasaroy | 130 | $136,500 | $183,104 | $1,812 | 72.5 |
+| Mirabad | 337 | $115,000 | $135,606 | $1,674 | 68.0 |
+| Mirzo Ulugbek | 830 | $93,000 | $129,334 | $1,650 | 58.7 |
+| Yashnobod | 960 | $82,814 | $92,904 | $1,492 | 58.0 |
+| Shayxontohur | 51 | $115,000 | $163,392 | $1,486 | 72.0 |
+| Olmazor | 120 | $86,951 | $97,419 | $1,459 | 64.5 |
+| Yunusobod | 178 | $110,000 | $140,800 | $1,417 | 75.0 |
+| Chilonzor | 82 | $74,000 | $88,962 | $1,371 | 55.0 |
+| Uchtepa | 38 | $69,000 | $86,584 | $1,304 | 54.5 |
+| Bektemir | 321 | $66,622 | $70,770 | $1,155 | 60.6 |
+| Sergeli | 57 | $68,000 | $77,202 | $1,069 | 60.0 |
+| Yangihayot | 29 | $72,000 | $81,479 | $1,049 | 66.0 |
 
 - **Highest-Priced Districts**: Central business and diplomatic districts lead the market — **`Yakkasaroy`** commands the highest median price per square meter, while **`Yakkasaroy`** has the highest median total listing price (`04_district_price_comparison.png`).
-- **Most Affordable Districts**: Peripheral southern/eastern districts — **`Yangihayot`** and **`Sergeli`** — exhibit the lowest median `$/m²` and total prices, reflecting greater distance from the central metro core and high-supply peripheral developments.
+- **Most Affordable Districts**: Peripheral southern/eastern districts — **`Yangihayot`** and **`Bektemir`** — exhibit the lowest median `$/m²` and total prices, reflecting greater distance from the central metro core and high-supply peripheral developments.
 
 ---
 
 ## 3. Area and Room Count Analysis
-- **Median Area**: `64.0 m²` (mean `72.1 m²`).
-- **Area vs Total Price**: Total floor area is the single strongest continuous predictor of total price, with a Spearman rank correlation of **`0.7759`** (`05_area_vs_price_scatter.png` and `08_correlation_heatmap.png`). Variance widens heteroscedastically as area increases (`fan shape`), reinforcing the importance of quantile/conformal prediction intervals in Phase 12.
-- **Rooms vs Area and Price**: Room count correlates strongly with both area and price (Spearman `r = 0.6918` with `price_usd`, `06_rooms_vs_price.png`), stepping up systematically from 1-room units to 4+ room family apartments and houses.
+- **Median Area**: `61.0 m²` (mean `72.3 m²`).
+- **Area vs Total Price**: Total floor area is the single strongest continuous predictor of total price, with a Spearman rank correlation of **`0.8059`** (`05_area_vs_price_scatter.png` and `08_correlation_heatmap.png`). Variance widens heteroscedastically as area increases (`fan shape`), reinforcing the importance of quantile/conformal prediction intervals in Phase 12.
+- **Rooms vs Area and Price**: Room count correlates strongly with both area and price (Spearman `r = 0.746` with `price_usd`, `06_rooms_vs_price.png`), stepping up systematically from 1-room units to 4+ room family apartments and houses.
 
 ---
 
@@ -50,7 +50,7 @@
 
 | Building Type | Listings | Median Price (USD) | Median Price / m² (USD) | Median Area (m²) |
 |---|---:|---:|---:|---:|
-| New building | 1471 | $87,459 | $1,467 | 61.0 |
+| New building | 2539 | $86,762 | $1,519 | 59.5 |
 | Secondary | 458 | $100,000 | $1,513 | 67.0 |
 
 ### Renovation Condition Comparison
@@ -58,9 +58,9 @@
 | Condition | Listings | Median Price (USD) | Median Price / m² (USD) |
 |---|---:|---:|---:|
 | Euro / Modern | 651 | $99,000 | $1,623 |
-| Shell / Rough finish | 527 | $91,430 | $1,511 |
-| Unknown | 238 | $90,000 | $1,382 |
-| Cosmetic / Good | 490 | $76,973 | $1,374 |
+| Shell / Rough finish | 883 | $86,762 | $1,509 |
+| Unknown | 380 | $121,118 | $1,500 |
+| Cosmetic / Good | 1130 | $82,902 | $1,497 |
 | Needs renovation | 89 | $79,000 | $1,277 |
 
 - **New Building vs Secondary Market (`07_building_type_comparison.png`)**: New-build apartments tend to have larger median floorplates (`area`), whereas secondary-market apartments are more frequently sold move-in ready (`Euro / Modern` or `Cosmetic / Good`), whereas a substantial share of new buildings are listed in `Shell / Rough finish` (`коробка` / `черновая отделка`), which discounts `$/m²` relative to turnkey designer renovations! Interaction between `building_type` and `condition` is therefore critical for tree models.

@@ -2,16 +2,16 @@
 
 ## 1. Methodology & Leakage Prevention
 - All baselines are implemented as Scikit-learn `Pipeline` objects combining a `ColumnTransformer` (`SimpleImputer(strategy="median", add_indicator=True)` + `StandardScaler` on numeric columns; `SimpleImputer(strategy="most_frequent")` + `OneHotEncoder(handle_unknown="ignore")` on categorical columns) with the estimator.
-- All imputers, scalers, and encoders were fit **exclusively** on `train.parquet` (`n = 1394`) and evaluated on `val.parquet` (`n = 300`). `test.parquet` remained untouched.
+- All imputers, scalers, and encoders were fit **exclusively** on `train.parquet` (`n = 2192`) and evaluated on `val.parquet` (`n = 469`). `test.parquet` remained untouched.
 
 ## 2. Validation Metrics Comparison
 
 | Model | MAE (USD) | RMSE (USD) | $R^2$ | MedAE (USD) | MAPE (%) | Within ±15% | Within ±20% |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Log-Target Ridge Regression | $25,082.98 | $80,939.14 | 0.4512 | $11,992.44 | 19.66% | 54.7% | 66.7% |
-| Linear Regression | $28,292.13 | $88,126.13 | 0.3494 | $11,905.53 | 22.22% | 52.3% | 60.0% |
-| Median Dummy Regressor | $44,929.21 | $111,728.81 | -0.0458 | $23,068.50 | 35.94% | 24.3% | 36.0% |
-| Mean Dummy Regressor | $48,122.87 | $109,300.63 | -0.0008 | $34,976.55 | 47.40% | 21.7% | 27.3% |
+| Linear Regression | $23,358.78 | $49,518.49 | 0.7332 | $13,823.96 | 19.57% | 49.7% | 61.4% |
+| Log-Target Ridge Regression | $24,203.46 | $77,688.61 | 0.3432 | $9,719.83 | 16.71% | 59.3% | 73.3% |
+| Median Dummy Regressor | $39,331.77 | $97,709.97 | -0.0389 | $20,500.00 | 30.92% | 30.5% | 41.6% |
+| Mean Dummy Regressor | $45,658.94 | $95,946.97 | -0.0018 | $35,461.34 | 45.54% | 22.2% | 27.3% |
 
 ## 3. Metric Definitions & Mathematical Interpretation
 - **MAE (Mean Absolute Error)**: Average dollar deviation $|y - \hat{y}|$ in USD; directly interpretable as typical dollar error across all price segments.

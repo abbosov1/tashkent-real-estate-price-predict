@@ -11,8 +11,8 @@ from src.data_collection.pipeline import run_collection_pipeline
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run Tashkent real estate data collection.")
-    parser.add_argument("--max-realt24", type=int, default=700)
-    parser.add_argument("--max-etagi", type=int, default=1650)
+    parser.add_argument("--max-realt24", type=int, default=800)
+    parser.add_argument("--max-etagi", type=int, default=4200)
     parser.add_argument("--no-resume", action="store_true")
     args = parser.parse_args()
 

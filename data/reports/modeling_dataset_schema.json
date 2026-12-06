@@ -1,18 +1,18 @@
 {
-  "dataset_version": "v1.0.0",
-  "created_at": "2026-12-06T12:19:02.256327+00:00",
+  "dataset_version": "v1.1.0",
+  "created_at": "2026-12-06T17:03:02.639342+00:00",
   "source_cleaned_parquet": "cleaned_listings.parquet",
   "output_parquet": "data/processed/modeling_dataset.parquet",
-  "sha256": "8b753bf70ac2677297e16d0e38936bcf2f0f61c8f83982de07bd3b6a0f705cea",
-  "row_count": 1995,
-  "unique_property_groups": 1765,
+  "sha256": "ffbd3af887da4cd802766475eba56cb823c6177399311f4bb598692a4bd96fcb",
+  "row_count": 3133,
+  "unique_property_groups": 2632,
   "target": {
     "name": "price_usd",
     "unit": "USD",
     "dtype": "float64",
     "min": 24000.0,
-    "median": 89870.0,
-    "mean": 110276.18,
+    "median": 89000.0,
+    "mean": 112093.58,
     "max": 2200000.0
   },
   "features": {

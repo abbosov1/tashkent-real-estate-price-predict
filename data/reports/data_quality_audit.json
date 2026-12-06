@@ -1,62 +1,63 @@
 {
-  "generated_at": "2026-12-06T12:15:51.621658+00:00",
+  "generated_at": "2026-12-06T17:02:43.921698+00:00",
   "exchange_rate_usd_to_uzs": 12084.47,
   "before_cleaning": {
-    "row_count": 2160,
+    "row_count": 3447,
     "price_usd_min": 6000.0,
-    "price_usd_median": 88000.0,
-    "price_usd_max": 2200000.0,
-    "area_min": 16.0,
-    "area_median": 62.5,
-    "area_max": 1200.0
+    "price_usd_median": 87311.0,
+    "price_usd_max": 3000000.0,
+    "area_min": 15.0,
+    "area_median": 60.0,
+    "area_max": 2400.0
   },
   "after_cleaning": {
-    "row_count": 1995,
-    "unique_property_groups": 1765,
-    "clustered_near_duplicates": 230,
+    "row_count": 3133,
+    "unique_property_groups": 2632,
+    "clustered_near_duplicates": 501,
     "source_counts": {
-      "etagi": 1464,
+      "etagi": 2602,
       "realt24": 531
     },
     "district_counts": {
-      "Yashnobod": 556,
-      "Mirzo Ulugbek": 449,
-      "Mirabad": 287,
-      "Yunusobod": 160,
-      "Bektemir": 137,
-      "Yakkasaroy": 123,
-      "Chilonzor": 79,
-      "Sergeli": 55,
-      "Shayxontohur": 49,
-      "Uchtepa": 37,
-      "Olmazor": 36,
-      "Yangihayot": 27
+      "Yashnobod": 960,
+      "Mirzo Ulugbek": 830,
+      "Mirabad": 337,
+      "Bektemir": 321,
+      "Yunusobod": 178,
+      "Yakkasaroy": 130,
+      "Olmazor": 120,
+      "Chilonzor": 82,
+      "Sergeli": 57,
+      "Shayxontohur": 51,
+      "Uchtepa": 38,
+      "Yangihayot": 29
     },
     "price_usd_min": 24000.0,
-    "price_usd_p01": 33094.31,
-    "price_usd_median": 89870.0,
-    "price_usd_mean": 110276.18,
-    "price_usd_p99": 440600.0,
+    "price_usd_p01": 36780.72,
+    "price_usd_median": 89000.0,
+    "price_usd_mean": 112093.58,
+    "price_usd_p99": 495000.0,
     "price_usd_max": 2200000.0,
     "area_min": 17.48,
-    "area_median": 64.0,
+    "area_median": 61.03,
     "area_max": 1200.0
   },
   "duplicate_audit": {
     "exact_id_or_url": 0,
-    "exact_field_combo": 161,
+    "exact_field_combo": 305,
     "cross_source_identical": 0
   },
   "rule_rejection_counts": {
     "implausible_total_sale_price_usd": 1,
-    "implausible_price_per_sqm_error": 3
+    "missing_or_implausible_area_sqm": 1,
+    "implausible_price_per_sqm_error": 7
   },
-  "total_rejected_or_deduplicated": 165,
+  "total_rejected_or_deduplicated": 314,
   "outlier_diagnostics_retained_luxury": {
-    "price_iqr_upper_fence_usd": 195819.0,
-    "retained_above_price_iqr_fence": 124,
-    "area_iqr_upper_fence_sqm": 123.13,
-    "retained_above_area_iqr_fence": 106,
+    "price_iqr_upper_fence_usd": 195835.5,
+    "retained_above_price_iqr_fence": 233,
+    "area_iqr_upper_fence_sqm": 125.21,
+    "retained_above_area_iqr_fence": 167,
     "policy": "Only clear data-entry errors (<$8k, >$5M, <$250/m², >$8,500/m², <12m², >1,500m²) were excluded; legitimate luxury apartments and houses above the 1.5*IQR fence were preserved."
   },
   "missingness_overall": {
@@ -70,31 +71,31 @@
     },
     "rooms": {
       "missing_or_unknown_count": 46,
-      "missing_or_unknown_pct": 2.31
+      "missing_or_unknown_pct": 1.47
     },
     "district": {
       "missing_or_unknown_count": 0,
       "missing_or_unknown_pct": 0.0
     },
     "floor": {
-      "missing_or_unknown_count": 66,
-      "missing_or_unknown_pct": 3.31
+      "missing_or_unknown_count": 136,
+      "missing_or_unknown_pct": 4.34
     },
     "total_floors": {
       "missing_or_unknown_count": 76,
-      "missing_or_unknown_pct": 3.81
+      "missing_or_unknown_pct": 2.43
     },
     "building_type": {
-      "missing_or_unknown_count": 66,
-      "missing_or_unknown_pct": 3.31
+      "missing_or_unknown_count": 136,
+      "missing_or_unknown_pct": 4.34
     },
     "property_type": {
       "missing_or_unknown_count": 0,
       "missing_or_unknown_pct": 0.0
     },
     "condition": {
-      "missing_or_unknown_count": 238,
-      "missing_or_unknown_pct": 11.93
+      "missing_or_unknown_count": 380,
+      "missing_or_unknown_pct": 12.13
     },
     "latitude": {
       "missing_or_unknown_count": 0,
@@ -105,8 +106,8 @@
       "missing_or_unknown_pct": 0.0
     },
     "published_at": {
-      "missing_or_unknown_count": 1464,
-      "missing_or_unknown_pct": 73.38
+      "missing_or_unknown_count": 2602,
+      "missing_or_unknown_pct": 83.05
     }
   },
   "missingness_pct_by_source": {
@@ -115,11 +116,11 @@
       "area": 0.0,
       "rooms": 0.0,
       "district": 0.0,
-      "floor": 0.0,
-      "total_floors": 5.19,
-      "building_type": 0.0,
+      "floor": 2.69,
+      "total_floors": 2.92,
+      "building_type": 2.69,
       "property_type": 0.0,
-      "condition": 0.0,
+      "condition": 5.46,
       "latitude": 0.0,
       "longitude": 0.0,
       "published_at": 100.0
@@ -144,6 +145,6 @@
     "categorical_features": "Explicit 'Unknown' category assigned when condition or building_type is unavailable.",
     "coordinates": "Never invented; missing coordinates handled via district-centroid fallback fit strictly on training data or missingness indicator."
   },
-  "cleaned_parquet_sha256": "3b4cab90a3c506f9a1de7b15f4b2190932f3b66893a13739db303c643ce4b35b",
+  "cleaned_parquet_sha256": "7b9b9423d133bdcbdcc606f04dd2c7bc78fdb39261de0381d9857e2d646d9e27",
   "exchange_rate_official_date": "05.12.2026"
 }

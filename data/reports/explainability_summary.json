@@ -1,256 +1,256 @@
 {
   "champion_model": "CatBoost Regressor",
-  "base_value_log_price": 11.456,
+  "base_value_log_price": 11.4689,
   "permutation_importance_primary_features": [
     {
       "feature": "area",
-      "mae_increase_usd": 20124.0,
-      "mae_increase_std_usd": 1354.93
-    },
-    {
-      "feature": "longitude",
-      "mae_increase_usd": 5485.24,
-      "mae_increase_std_usd": 660.24
-    },
-    {
-      "feature": "latitude",
-      "mae_increase_usd": 4572.9,
-      "mae_increase_std_usd": 844.04
+      "mae_increase_usd": 26064.58,
+      "mae_increase_std_usd": 710.46
     },
     {
       "feature": "rooms",
-      "mae_increase_usd": 3291.9,
-      "mae_increase_std_usd": 603.49
+      "mae_increase_usd": 7351.85,
+      "mae_increase_std_usd": 314.41
     },
     {
-      "feature": "total_floors",
-      "mae_increase_usd": 1413.13,
-      "mae_increase_std_usd": 633.23
+      "feature": "latitude",
+      "mae_increase_usd": 7005.16,
+      "mae_increase_std_usd": 396.73
+    },
+    {
+      "feature": "longitude",
+      "mae_increase_usd": 5949.71,
+      "mae_increase_std_usd": 351.04
     },
     {
       "feature": "condition",
-      "mae_increase_usd": 593.63,
-      "mae_increase_std_usd": 510.19
+      "mae_increase_usd": 3507.86,
+      "mae_increase_std_usd": 442.82
+    },
+    {
+      "feature": "total_floors",
+      "mae_increase_usd": 2776.02,
+      "mae_increase_std_usd": 360.13
     },
     {
       "feature": "district",
-      "mae_increase_usd": 281.4,
-      "mae_increase_std_usd": 250.25
-    },
-    {
-      "feature": "property_type",
-      "mae_increase_usd": 174.19,
-      "mae_increase_std_usd": 84.79
-    },
-    {
-      "feature": "floor",
-      "mae_increase_usd": -166.0,
-      "mae_increase_std_usd": 399.04
+      "mae_increase_usd": 1993.97,
+      "mae_increase_std_usd": 742.07
     },
     {
       "feature": "building_type",
-      "mae_increase_usd": -328.35,
-      "mae_increase_std_usd": 200.69
+      "mae_increase_usd": 1379.55,
+      "mae_increase_std_usd": 197.24
+    },
+    {
+      "feature": "floor",
+      "mae_increase_usd": 1144.66,
+      "mae_increase_std_usd": 231.17
+    },
+    {
+      "feature": "property_type",
+      "mae_increase_usd": 972.98,
+      "mae_increase_std_usd": 74.88
     }
   ],
   "global_shap_top15": [
     {
-      "engineered_feature": "area",
-      "mean_abs_shap_log": 0.10675,
-      "approx_multiplicative_swing_pct": 11.27
-    },
-    {
-      "engineered_feature": "dist_to_center_km",
-      "mean_abs_shap_log": 0.09883,
-      "approx_multiplicative_swing_pct": 10.39
-    },
-    {
       "engineered_feature": "area_vs_district_median",
-      "mean_abs_shap_log": 0.05169,
-      "approx_multiplicative_swing_pct": 5.31
-    },
-    {
-      "engineered_feature": "rooms",
-      "mean_abs_shap_log": 0.04006,
-      "approx_multiplicative_swing_pct": 4.09
-    },
-    {
-      "engineered_feature": "district",
-      "mean_abs_shap_log": 0.03376,
-      "approx_multiplicative_swing_pct": 3.43
-    },
-    {
-      "engineered_feature": "condition",
-      "mean_abs_shap_log": 0.03316,
-      "approx_multiplicative_swing_pct": 3.37
+      "mean_abs_shap_log": 0.10001,
+      "approx_multiplicative_swing_pct": 10.52
     },
     {
       "engineered_feature": "log_area",
-      "mean_abs_shap_log": 0.03246,
-      "approx_multiplicative_swing_pct": 3.3
+      "mean_abs_shap_log": 0.08726,
+      "approx_multiplicative_swing_pct": 9.12
+    },
+    {
+      "engineered_feature": "dist_to_center_km",
+      "mean_abs_shap_log": 0.08295,
+      "approx_multiplicative_swing_pct": 8.65
+    },
+    {
+      "engineered_feature": "district",
+      "mean_abs_shap_log": 0.05404,
+      "approx_multiplicative_swing_pct": 5.55
+    },
+    {
+      "engineered_feature": "area",
+      "mean_abs_shap_log": 0.05368,
+      "approx_multiplicative_swing_pct": 5.51
+    },
+    {
+      "engineered_feature": "rooms",
+      "mean_abs_shap_log": 0.03705,
+      "approx_multiplicative_swing_pct": 3.77
     },
     {
       "engineered_feature": "latitude",
-      "mean_abs_shap_log": 0.02889,
-      "approx_multiplicative_swing_pct": 2.93
+      "mean_abs_shap_log": 0.03258,
+      "approx_multiplicative_swing_pct": 3.31
     },
     {
-      "engineered_feature": "property_type",
-      "mean_abs_shap_log": 0.02265,
-      "approx_multiplicative_swing_pct": 2.29
-    },
-    {
-      "engineered_feature": "area_per_room",
-      "mean_abs_shap_log": 0.01669,
-      "approx_multiplicative_swing_pct": 1.68
-    },
-    {
-      "engineered_feature": "is_high_rise",
-      "mean_abs_shap_log": 0.01649,
-      "approx_multiplicative_swing_pct": 1.66
-    },
-    {
-      "engineered_feature": "building_type",
-      "mean_abs_shap_log": 0.01629,
-      "approx_multiplicative_swing_pct": 1.64
-    },
-    {
-      "engineered_feature": "floor_ratio",
-      "mean_abs_shap_log": 0.01532,
-      "approx_multiplicative_swing_pct": 1.54
-    },
-    {
-      "engineered_feature": "longitude",
-      "mean_abs_shap_log": 0.01456,
-      "approx_multiplicative_swing_pct": 1.47
+      "engineered_feature": "condition",
+      "mean_abs_shap_log": 0.02936,
+      "approx_multiplicative_swing_pct": 2.98
     },
     {
       "engineered_feature": "btype_x_condition",
-      "mean_abs_shap_log": 0.01314,
-      "approx_multiplicative_swing_pct": 1.32
+      "mean_abs_shap_log": 0.02367,
+      "approx_multiplicative_swing_pct": 2.4
+    },
+    {
+      "engineered_feature": "property_type",
+      "mean_abs_shap_log": 0.02162,
+      "approx_multiplicative_swing_pct": 2.19
+    },
+    {
+      "engineered_feature": "total_floors",
+      "mean_abs_shap_log": 0.02056,
+      "approx_multiplicative_swing_pct": 2.08
+    },
+    {
+      "engineered_feature": "area_per_room",
+      "mean_abs_shap_log": 0.02054,
+      "approx_multiplicative_swing_pct": 2.08
+    },
+    {
+      "engineered_feature": "bearing_cos",
+      "mean_abs_shap_log": 0.01665,
+      "approx_multiplicative_swing_pct": 1.68
+    },
+    {
+      "engineered_feature": "building_type",
+      "mean_abs_shap_log": 0.0142,
+      "approx_multiplicative_swing_pct": 1.43
+    },
+    {
+      "engineered_feature": "longitude",
+      "mean_abs_shap_log": 0.01332,
+      "approx_multiplicative_swing_pct": 1.34
     }
   ],
   "native_importance_top15": [
     {
-      "engineered_feature": "area",
-      "native_importance": 22.702
-    },
-    {
-      "engineered_feature": "dist_to_center_km",
-      "native_importance": 14.001
-    },
-    {
       "engineered_feature": "area_vs_district_median",
-      "native_importance": 12.063
-    },
-    {
-      "engineered_feature": "rooms",
-      "native_importance": 6.164
-    },
-    {
-      "engineered_feature": "district",
-      "native_importance": 5.136
+      "native_importance": 17.026
     },
     {
       "engineered_feature": "log_area",
-      "native_importance": 4.707
+      "native_importance": 12.471
+    },
+    {
+      "engineered_feature": "dist_to_center_km",
+      "native_importance": 10.784
+    },
+    {
+      "engineered_feature": "area",
+      "native_importance": 7.682
+    },
+    {
+      "engineered_feature": "district",
+      "native_importance": 6.781
+    },
+    {
+      "engineered_feature": "rooms",
+      "native_importance": 6.123
     },
     {
       "engineered_feature": "area_per_room",
-      "native_importance": 4.192
-    },
-    {
-      "engineered_feature": "condition",
-      "native_importance": 3.36
-    },
-    {
-      "engineered_feature": "latitude",
-      "native_importance": 3.115
-    },
-    {
-      "engineered_feature": "bearing_sin",
-      "native_importance": 3.058
-    },
-    {
-      "engineered_feature": "property_type",
-      "native_importance": 2.767
-    },
-    {
-      "engineered_feature": "total_floors",
-      "native_importance": 2.443
+      "native_importance": 5.232
     },
     {
       "engineered_feature": "btype_x_condition",
-      "native_importance": 2.39
+      "native_importance": 4.545
     },
     {
-      "engineered_feature": "building_type",
-      "native_importance": 2.364
+      "engineered_feature": "bearing_cos",
+      "native_importance": 4.354
+    },
+    {
+      "engineered_feature": "latitude",
+      "native_importance": 4.222
+    },
+    {
+      "engineered_feature": "condition",
+      "native_importance": 3.614
+    },
+    {
+      "engineered_feature": "total_floors",
+      "native_importance": 2.825
+    },
+    {
+      "engineered_feature": "bearing_sin",
+      "native_importance": 2.58
     },
     {
       "engineered_feature": "longitude",
-      "native_importance": 2.33
+      "native_importance": 2.529
+    },
+    {
+      "engineered_feature": "property_type",
+      "native_importance": 2.0
     }
   ],
   "sample_individual_explanation": {
     "actual_price_usd": 90000.0,
-    "predicted_price_usd": 77496.84,
+    "predicted_price_usd": 70214.94,
     "top_factors": [
       {
-        "feature": "area",
-        "feature_value": 46.0,
-        "direction": "decreases_price",
-        "approx_price_effect_pct": -10.4,
-        "shap_log_value": -0.1101
-      },
-      {
         "feature": "area_vs_district_median",
-        "feature_value": 0.6418,
+        "feature_value": 0.6259,
         "direction": "decreases_price",
-        "approx_price_effect_pct": -8.5,
-        "shap_log_value": -0.0893
-      },
-      {
-        "feature": "dist_to_center_km",
-        "feature_value": 6.6737,
-        "direction": "decreases_price",
-        "approx_price_effect_pct": -7.7,
-        "shap_log_value": -0.0799
+        "approx_price_effect_pct": -13.9,
+        "shap_log_value": -0.1502
       },
       {
         "feature": "district",
         "feature_value": "Yakkasaroy",
         "direction": "increases_price",
-        "approx_price_effect_pct": 8.0,
-        "shap_log_value": 0.0774
+        "approx_price_effect_pct": 9.0,
+        "shap_log_value": 0.0862
       },
       {
-        "feature": "condition",
-        "feature_value": "Euro / Modern",
-        "direction": "increases_price",
-        "approx_price_effect_pct": 4.8,
-        "shap_log_value": 0.0465
+        "feature": "dist_to_center_km",
+        "feature_value": 6.6737,
+        "direction": "decreases_price",
+        "approx_price_effect_pct": -8.0,
+        "shap_log_value": -0.0836
       },
       {
-        "feature": "district_x_btype",
-        "feature_value": "Yakkasaroy__New building",
-        "direction": "increases_price",
-        "approx_price_effect_pct": 4.2,
-        "shap_log_value": 0.0413
+        "feature": "log_area",
+        "feature_value": 3.8501,
+        "direction": "decreases_price",
+        "approx_price_effect_pct": -7.3,
+        "shap_log_value": -0.0763
+      },
+      {
+        "feature": "latitude",
+        "feature_value": 41.2643,
+        "direction": "decreases_price",
+        "approx_price_effect_pct": -4.2,
+        "shap_log_value": -0.0429
       },
       {
         "feature": "longitude",
         "feature_value": 69.2297,
         "direction": "increases_price",
-        "approx_price_effect_pct": 4.0,
-        "shap_log_value": 0.0395
+        "approx_price_effect_pct": 4.2,
+        "shap_log_value": 0.0411
       },
       {
-        "feature": "floor_ratio",
-        "feature_value": 1.0,
+        "feature": "condition",
+        "feature_value": "Euro / Modern",
+        "direction": "increases_price",
+        "approx_price_effect_pct": 3.8,
+        "shap_log_value": 0.0371
+      },
+      {
+        "feature": "area",
+        "feature_value": 46.0,
         "direction": "decreases_price",
-        "approx_price_effect_pct": -2.8,
-        "shap_log_value": -0.0283
+        "approx_price_effect_pct": -3.0,
+        "shap_log_value": -0.0304
       }
     ]
   }

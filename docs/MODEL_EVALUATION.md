@@ -1,18 +1,18 @@
 # Final Model Evaluation and Error Analysis (Phase 10)
 
-## 1. Locked Test Set Results (`n = 301` Unseen Properties)
+## 1. Locked Test Set Results (`n = 472` Unseen Properties)
 
 | Model | Test MAE (USD) | Test RMSE (USD) | Test $R^2$ | Test MedAE (USD) | Test MAPE | Within ±15% | Within ±20% |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **`CatBoost Regressor (Tuned Champion)`** | **$20,480.22** | **$100,171.29** | **0.4435** | **$7,342.58** | **13.62%** | **70.4%** | **79.7%** |
-| Log-Target Ridge Regression | $21,801.30 | $58,744.21 | 0.8086 | $11,004.11 | 17.18% | 59.8% | 67.4% |
-| Linear Regression | $26,263.00 | $72,826.17 | 0.7059 | $12,432.37 | 21.12% | 51.2% | 65.8% |
-| Median Dummy Regressor | $41,720.12 | $135,718.14 | -0.0215 | $21,607.00 | 33.50% | 28.6% | 37.9% |
-| Mean Dummy Regressor | $46,019.72 | $134,282.95 | -0.0000 | $32,905.55 | 45.58% | 23.6% | 33.2% |
+| **`CatBoost Regressor (Tuned Champion)`** | **$20,329.03** | **$77,822.01** | **0.6329** | **$6,097.26** | **12.18%** | **76.7%** | **84.1%** |
+| Linear Regression | $26,588.36 | $60,494.23 | 0.7782 | $11,776.17 | 21.00% | 54.5% | 66.3% |
+| Log-Target Ridge Regression | $28,883.69 | $108,653.48 | 0.2844 | $10,751.62 | 19.06% | 57.2% | 67.8% |
+| Median Dummy Regressor | $49,374.21 | $130,769.89 | -0.0365 | $25,704.50 | 38.72% | 23.9% | 32.6% |
+| Mean Dummy Regressor | $54,334.76 | $128,456.30 | -0.0002 | $37,500.00 | 53.91% | 19.9% | 27.8% |
 
-- **Median Percentage Error (`MdAPE`)**: **`8.28%`** (Within ±10%: `57.5%`).
-- **Improvement over Strongest Linear Baseline**: **`6.06%` reduction in Test MAE**.
-- **Underprediction vs Overprediction Split**: `47.2%` underpredicted vs `52.8%` overpredicted (well-balanced around zero median residual).
+- **Median Percentage Error (`MdAPE`)**: **`7.28%`** (Within ±10%: `63.4%`).
+- **Improvement over Strongest Linear Baseline**: **`23.54%` reduction in Test MAE**.
+- **Underprediction vs Overprediction Split**: `47.5%` underpredicted vs `52.5%` overpredicted (well-balanced around zero median residual).
 
 ---
 
@@ -22,59 +22,60 @@
 
 | District | Test Count | MAE (USD) | MedAE (USD) | MAPE (%) | Within ±15% | Mean Signed Bias |
 |---|---:|---:|---:|---:|---:|---:|
-| Yashnobod | 84 | $11,245 | $6,998 | 12.55% | 72.6% | $+2,341 |
-| Mirzo Ulugbek | 67 | $39,946 | $7,731 | 14.17% | 67.2% | $-25,481 |
-| Mirabad | 42 | $19,789 | $4,109 | 12.71% | 73.8% | $+1,081 |
-| Yunusobod | 24 | $15,821 | $10,816 | 17.97% | 66.7% | $-2,115 |
-| Bektemir | 20 | $6,459 | $2,395 | 7.61% | 85.0% | $-4,071 |
-| Yakkasaroy | 19 | $20,181 | $10,247 | 11.10% | 73.7% | $-11,811 |
-| Chilonzor | 12 | $4,996 | $3,933 | 7.65% | 83.3% | $+728 |
-| Sergeli | 9 | $9,946 | $8,072 | 17.00% | 44.4% | $+4,138 |
-| Shayxontohur | 8 | $47,990 | $25,340 | 26.92% | 25.0% | $-6,817 |
-| Yangihayot | 6 | $8,695 | $7,019 | 12.58% | 83.3% | $+8,695 |
-| Olmazor | 5 | $14,285 | $3,264 | 14.22% | 60.0% | $+13,944 |
-| Uchtepa | 5 | $32,632 | $5,617 | 32.10% | 80.0% | $+30,792 |
+| Yashnobod | 144 | $9,482 | $5,472 | 9.17% | 81.9% | $-1,330 |
+| Mirzo Ulugbek | 125 | $28,808 | $7,038 | 13.06% | 76.8% | $-5,617 |
+| Mirabad | 51 | $35,752 | $5,103 | 15.42% | 72.5% | $-7,580 |
+| Bektemir | 48 | $4,859 | $3,996 | 7.66% | 93.8% | $+155 |
+| Yunusobod | 27 | $26,223 | $14,716 | 19.16% | 59.3% | $+4,491 |
+| Yakkasaroy | 21 | $31,510 | $17,189 | 17.68% | 47.6% | $-8,011 |
+| Olmazor | 18 | $4,020 | $2,400 | 4.97% | 88.9% | $-841 |
+| Chilonzor | 13 | $13,022 | $8,786 | 12.76% | 76.9% | $+3,280 |
+| Sergeli | 8 | $8,858 | $3,686 | 10.48% | 75.0% | $-2,525 |
+| Shayxontohur | 7 | $101,970 | $50,615 | 33.90% | 14.3% | $-80,783 |
+| Uchtepa | 5 | $29,723 | $7,081 | 27.50% | 60.0% | $+9,540 |
+| Yangihayot | 5 | $5,552 | $3,988 | 7.81% | 80.0% | $+4,819 |
 
 ### 2.2 By Price Segment
 
 | Price Segment | Test Count | MAE (USD) | MedAE (USD) | MAPE (%) | Within ±15% | Mean Signed Bias |
 |---|---:|---:|---:|---:|---:|---:|
-| Economy (<$65k) | 56 | $8,472 | $5,725 | 17.40% | 66.1% | $+5,473 |
-| Mid-Market ($65k-$110k) | 158 | $8,345 | $5,341 | 9.65% | 79.8% | $+2,402 |
-| Upper-Mid ($110k-$200k) | 73 | $23,513 | $16,895 | 16.95% | 58.9% | $+4,174 |
-| Luxury (>$200k) | 14 | $189,659 | $42,729 | 25.81% | 42.9% | $-181,797 |
+| Economy (<$65k) | 109 | $6,069 | $4,207 | 11.34% | 76.2% | $+3,681 |
+| Mid-Market ($65k-$110k) | 206 | $6,445 | $4,770 | 7.69% | 88.3% | $+1,693 |
+| Upper-Mid ($110k-$200k) | 121 | $23,308 | $13,446 | 16.05% | 66.9% | $+4,844 |
+| Luxury (>$200k) | 36 | $132,943 | $52,741 | 27.41% | 44.4% | $-87,285 |
 
 ### 2.3 By Property Area Band
 
 | Area Segment | Test Count | MAE (USD) | MedAE (USD) | MAPE (%) | Within ±15% |
 |---|---:|---:|---:|---:|---:|
-| Compact (<50 m²) | 80 | $8,227 | $5,555 | 12.35% | 75.0% |
-| Standard (50-80 m²) | 151 | $12,497 | $5,865 | 11.66% | 75.5% |
-| Large (80-120 m²) | 55 | $20,099 | $14,286 | 15.16% | 58.2% |
-| XL / House (>120 m²) | 15 | $167,594 | $50,739 | 34.40% | 40.0% |
+| Compact (<50 m²) | 170 | $5,647 | $4,025 | 8.82% | 84.1% |
+| Standard (50-80 m²) | 197 | $10,871 | $6,092 | 9.59% | 80.2% |
+| Large (80-120 m²) | 68 | $19,962 | $12,216 | 13.92% | 72.1% |
+| XL / House (>120 m²) | 37 | $138,822 | $64,010 | 38.22% | 32.4% |
 
 ### 2.4 By Building Type
 
 | Building Type | Test Count | MAE (USD) | MedAE (USD) | MAPE (%) | Within ±15% |
 |---|---:|---:|---:|---:|---:|
-| New building | 211 | $9,734 | $5,694 | 10.31% | 77.2% |
-| Secondary | 82 | $22,436 | $10,129 | 19.13% | 56.1% |
-| Unknown | 8 | $283,877 | $128,048 | 44.22% | 37.5% |
+| New building | 374 | $8,461 | $4,878 | 8.75% | 84.8% |
+| Secondary | 79 | $36,388 | $13,893 | 20.69% | 48.1% |
+| Unknown | 19 | $187,177 | $65,495 | 44.33% | 36.8% |
 
 ---
 
 ## 3. Temporal & Geographic Stress Tests
-- **Chronological Temporal Holdout (`Realt24` Timestamped Subset, `n = 81`)**: MAE `$78,905`, MAPE `26.76%`, $R^2 = 0.3270$ (higher MAE than apartment-heavy split because `Realt24` contains all detached houses/cottages up to `$2.2M`).
+- **Chronological Temporal Holdout (`Realt24` Timestamped Subset, `n = 81`)**: MAE `$78,886`, MAPE `26.74%`, $R^2 = 0.3271$ (higher MAE than apartment-heavy split because `Realt24` contains all detached houses/cottages up to `$2.2M`).
 - **Leave-One-District-Out Spatial Generalization** (evaluating pure coordinate + structural interpolation when an entire administrative district is removed from training):
 
 | Held-Out District | Test Rows | LODO MAE (USD) | LODO MAPE (%) | Within ±20% |
 |---|---:|---:|---:|---:|
-| Bektemir | 117 | $11,658 | 13.88% | 74.4% |
-| Mirabad | 245 | $28,622 | 17.33% | 76.3% |
-| Mirzo Ulugbek | 382 | $29,212 | 17.58% | 68.6% |
-| Yakkasaroy | 104 | $45,041 | 19.46% | 56.7% |
-| Yashnobod | 472 | $12,945 | 13.63% | 78.8% |
-| Yunusobod | 136 | $30,639 | 17.74% | 64.0% |
+| Bektemir | 273 | $10,545 | 12.65% | 84.2% |
+| Mirabad | 286 | $27,075 | 17.35% | 78.3% |
+| Mirzo Ulugbek | 705 | $43,624 | 22.39% | 50.2% |
+| Olmazor | 102 | $17,678 | 17.81% | 71.6% |
+| Yakkasaroy | 109 | $64,527 | 21.13% | 55.0% |
+| Yashnobod | 816 | $13,240 | 14.15% | 82.3% |
+| Yunusobod | 151 | $37,714 | 20.79% | 61.6% |
 
 ---
 
@@ -82,16 +83,16 @@
 
 | District | Property (Building) | Condition | Area (m²) | Actual USD | Predicted USD | Abs Error USD | Rel Error % |
 |---|---|---|---:|---:|---:|---:|---:|
-| Mirzo Ulugbek | House (Unknown) | Cosmetic / Good | 840.0 | $2,200,000 | $544,336 | $1,655,664 | 75.3% |
-| Shayxontohur | Apartment (Secondary) | Euro / Modern | 55.0 | $330,000 | $110,978 | $219,022 | 66.4% |
-| Mirabad | Apartment (Secondary) | Unknown | 80.0 | $385,000 | $167,717 | $217,283 | 56.4% |
-| Mirzo Ulugbek | House (Unknown) | Unknown | 110.0 | $479,300 | $316,785 | $162,515 | 33.9% |
-| Uchtepa | House (Unknown) | Unknown | 282.6 | $111,000 | $256,729 | $145,729 | 131.3% |
-| Yakkasaroy | House (Unknown) | Euro / Modern | 180.0 | $495,000 | $363,862 | $131,138 | 26.5% |
-| Yashnobod | House (Unknown) | Unknown | 412.0 | $185,000 | $309,957 | $124,957 | 67.5% |
-| Mirabad | Apartment (Secondary) | Unknown | 170.0 | $185,000 | $291,821 | $106,821 | 57.7% |
-| Mirabad | Apartment (Secondary) | Unknown | 170.0 | $185,000 | $290,049 | $105,049 | 56.8% |
-| Mirzo Ulugbek | Apartment (Secondary) | Needs renovation | 80.0 | $116,000 | $179,772 | $63,772 | 55.0% |
+| Mirzo Ulugbek | House (Unknown) | Euro / Modern | 1200.0 | $2,200,000 | $860,961 | $1,339,039 | 60.9% |
+| Mirabad | House (Unknown) | Euro / Modern | 520.0 | $1,050,000 | $570,394 | $479,606 | 45.7% |
+| Mirzo Ulugbek | House (Unknown) | Euro / Modern | 350.0 | $270,000 | $664,147 | $394,147 | 146.0% |
+| Mirzo Ulugbek | House (Unknown) | Euro / Modern | 368.0 | $360,000 | $685,185 | $325,185 | 90.3% |
+| Mirabad | Apartment (Secondary) | Euro / Modern | 137.0 | $550,000 | $245,597 | $304,403 | 55.4% |
+| Shayxontohur | Apartment (Secondary) | Euro / Modern | 126.0 | $570,000 | $312,783 | $257,217 | 45.1% |
+| Shayxontohur | Apartment (Secondary) | Euro / Modern | 55.0 | $330,000 | $111,199 | $218,801 | 66.3% |
+| Yashnobod | Apartment (Secondary) | Unknown | 104.0 | $360,000 | $152,443 | $207,557 | 57.6% |
+| Mirzo Ulugbek | House (Unknown) | Unknown | 174.0 | $200,000 | $395,348 | $195,348 | 97.7% |
+| Mirabad | Apartment (Secondary) | Unknown | 170.0 | $185,000 | $352,508 | $167,508 | 90.5% |
 
 ### Root-Cause Findings from Worst Errors
 1. **Unobserved Land Plot Size (`сотки`) on Detached Houses**: In Tashkent, a `200 m²` house on `2 сотки` in Sergeli vs `8 сотки` of prime land in Mirzo Ulugbek or Shayxontohur can differ by `$300,000+`. Because our unified schema models floor `area` (`m²`) without land-lot acreage (`сотки`), detached houses (`>150 m²`) dominate the largest dollar errors and exhibit regression-to-the-mean underprediction above `$300,000`.
@@ -105,4 +106,4 @@
   1. Meaningful outperformance (`>= 15%` MAE reduction) over the strongest linear baseline on locked test data.
   2. Median relative error (`MdAPE`) `<= 15%` and `>= 65%` of test properties within `±20%` for standard residential valuation guidance.
   3. Explicit uncertainty intervals and reliability warnings for sparse districts and houses/luxury properties (`>$200k`).
-- **Decision**: **`CONDITIONAL_ACCEPTANCE`** for **informational residential market estimation** (strictly not a certified legal/bank appraisal).
+- **Decision**: **`ACCEPTED`** for **informational residential market estimation** (strictly not a certified legal/bank appraisal).

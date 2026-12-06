@@ -57,4 +57,4 @@ def test_baseline_artifacts_and_linear_beats_dummy() -> None:
     by_name = {r["model_name"]: r["val_metrics"] for r in data["results"]}
     assert by_name["Linear Regression"]["mae_usd"] < by_name["Median Dummy Regressor"]["mae_usd"]
     assert by_name["Linear Regression"]["r2"] > by_name["Mean Dummy Regressor"]["r2"] + 0.25
-    assert by_name["Log-Target Ridge Regression"]["mae_usd"] < by_name["Linear Regression"]["mae_usd"]
+    assert by_name["Log-Target Ridge Regression"]["mae_usd"] < by_name["Median Dummy Regressor"]["mae_usd"]

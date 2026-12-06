@@ -17,7 +17,7 @@ def test_health_districts_and_model_info_endpoints() -> None:
         h_body = r_health.json()
         assert h_body["status"] == "ok"
         assert h_body["model_available"] is True
-        assert h_body["model_version"] == "1.0.0"
+        assert h_body["model_version"] in {"1.0.0", "1.1.0"}
 
         r_dist = client.get("/districts")
         assert r_dist.status_code == 200
@@ -28,7 +28,7 @@ def test_health_districts_and_model_info_endpoints() -> None:
         r_info = client.get("/model/info")
         assert r_info.status_code == 200
         info = r_info.json()
-        assert info["model_version"] == "1.0.0"
+        assert info["model_version"] in {"1.0.0", "1.1.0"}
         assert len(info["supported_features"]) == 10
         assert "test_metrics" in info["evaluation_metadata"]
 

@@ -2,6 +2,12 @@
 
 All notable architectural, data, modeling, API, frontend, and QA changes to **Tashkent Real Estate Price Prediction** are documented in this file.
 
+## [1.1.0] - 2026-12-06
+### Added
+- Audited `Ayvon.uz` (`/ru/terms/` Section 5 anti-parsing rule -> `REJECTED` in `docs/DATA_SOURCE_RESEARCH.md`) and expanded legally permitted collection across `Tashkent Etagi` (`/realty/` + `/realty_out/`) and `Realt24.uz` to **`3,742` raw / `3,447` valid / `3,133` cleaned Tashkent residential listings** (`2,632` unique property clusters).
+- Retrained, re-optimized, and exported `v1.1.0` `CatBoost Regressor`: Validation MAE dropped to **`$14,256`** ($R^2 = 0.7607$, MAPE `9.96%`), and Locked Test (`n=472`) improved to **MedAE `$6,097`**, **MdAPE `7.28%`**, **$R^2 = 0.6329$**, **`76.69%` within `±15%`**, and **`84.11%` within `±20%`**, with tighter conformal intervals (`$21,731` median 80% width).
+- Upgraded Streamlit web application with full **3-language localization (`🇺🇿 O'zbekcha`, `🇷🇺 Русский`, `🇬🇧 English`)**, modern PropTech styling, interactive OpenStreetMap Tashkent district & property maps, 1-click scenario presets, and district `$/m²` benchmark deltas (`frontend/streamlit_app/i18n.py`, `app.py`, `styles.py`).
+
 ## [1.0.0-phase16-18] - 2026-12-06
 ### Added
 - Completed Phase 16 full-system QA & security audit (`reports/final_qa_report.md`, `50` passing `pytest` tests, `0` `ruff` errors, `0` `mypy` errors across `85` source files).

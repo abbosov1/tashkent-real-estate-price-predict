@@ -137,7 +137,7 @@ def build_modeling_dataset(
     sha256 = hashlib.sha256(output_parquet.read_bytes()).hexdigest()
 
     manifest: dict[str, Any] = {
-        "dataset_version": "v1.0.0",
+        "dataset_version": "v1.1.0",
         "created_at": datetime.now(UTC).isoformat(),
         "source_cleaned_parquet": str(cleaned_parquet.name),
         "output_parquet": str(output_parquet.relative_to(output_parquet.parents[2])),

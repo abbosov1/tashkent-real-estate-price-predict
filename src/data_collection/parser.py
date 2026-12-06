@@ -234,9 +234,10 @@ def parse_etagi_catalog_html(
         return []
 
     keep_map: dict[str, str] = {}
-    for entry in lists_dict.get("flatsKeepList") or []:
-        if isinstance(entry, dict) and "value" in entry and "label" in entry:
-            keep_map[str(entry["value"])] = str(entry["label"])
+    for keep_list_key in ("flatsKeepList", "cottagesKeepList"):
+        for entry in lists_dict.get(keep_list_key) or []:
+            if isinstance(entry, dict) and "value" in entry and "label" in entry:
+                keep_map[str(entry["value"])] = str(entry["label"])
 
     raw_list: list[Any] = []
     for list_key in ("flats", "cottages", "nh_flats"):

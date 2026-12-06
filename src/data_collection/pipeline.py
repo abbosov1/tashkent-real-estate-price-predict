@@ -34,8 +34,8 @@ def run_collection_pipeline(
     raw_dir: Path = RAW_DATA_DIR,
     interim_dir: Path = INTERIM_DATA_DIR,
     reports_dir: Path = DATA_REPORTS_DIR,
-    max_realt24: int = 700,
-    max_etagi: int = 1650,
+    max_realt24: int = 800,
+    max_etagi: int = 4200,
     resume: bool = True,
 ) -> dict[str, Any]:
     """Run polite resumable collection, normalize, validate, deduplicate, and persist Parquet."""

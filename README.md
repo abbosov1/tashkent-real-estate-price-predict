@@ -17,20 +17,20 @@ Real estate listings in Uzbekistan span fragmented portals, mix USD (`у.е.`) a
 Prior to writing collection code, 9 Uzbek real estate portals and 1 government monetary API were audited for `robots.txt`, anti-bot gates, and verbatim Terms of Service ([docs/DATA_SOURCE_RESEARCH.md](./docs/DATA_SOURCE_RESEARCH.md)):
 - **Approved Primary Sources**:
   1. **[Realt24.uz](https://realt24.uz/)** (`Allow: /listing`, `Allow: /*?page=*$`, explicit reproduction-with-link license) — `624` raw / `531` cleaned Tashkent listings with exact UTC publication timestamps.
-  2. **[Tashkent Etagi](https://tashkent.etagi.com/)** (public SSR `/realty/` catalog permitted with hyperlink attribution) — `1,650` raw / `1,464` cleaned Tashkent listings with structured renovation tiers.
+  2. **[Tashkent Etagi](https://tashkent.etagi.com/)** (public SSR `/realty/` & `/realty_out/` catalogs permitted with hyperlink attribution) — `3,118` raw / `2,602` cleaned Tashkent listings with structured renovation tiers.
   3. **[Central Bank of Uzbekistan (CBU)](https://cbu.uz/ru/arkhiv-kursov-valyut/json/USD/)** — official daily USD/UZS reference rate (`1 USD = 12,084.47 UZS`, `05.12.2026`).
-- **Excluded Sources**: `OLX.uz` (`HTTP 403`), `Uybor.uz` (Rules Clause 1.4.1 scraping ban), `Joymee.uz` (User Agreement Clause 14.1.з consent requirement), `Urbo.uz` (`robots.txt` AI training ban), `Uysot.uz` (`HTTP 429`), `Domtut.uz`, and `Immo.uz`.
+- **Excluded Sources**: `OLX.uz` (`HTTP 403`), `Uybor.uz` (Rules Clause 1.4.1 scraping ban), `Joymee.uz` (User Agreement Clause 14.1.з consent requirement), `Ayvon.uz` (Terms Section 5 zero-tolerance anti-parsing/bot ban), `Urbo.uz` (`robots.txt` AI training ban), `Uysot.uz` (`HTTP 429`), `Domtut.uz`, and `Immo.uz`.
 
 ## 5. Data Collection Methodology
 Implemented in [`src/data_collection/`](./src/data_collection) ([docs/DATA_COLLECTION.md](./docs/DATA_COLLECTION.md)):
-- Polite rate limiting (`>= 1.0–1.15s` request intervals), exponential retry backoff, immediate halt on `HTTP 401/403/429`, and resumable JSON checkpoints.
+- Polite rate limiting (`>= 1.0–1.05s` request intervals), exponential retry backoff, immediate halt on `HTTP 401/403/429`, and resumable JSON checkpoints.
 - **Zero PII Storage**: Seller phone numbers, user objects, and free-text phone digits are stripped **in memory** prior to writing raw JSONL snapshots.
-- **Funnel**: `2,274` raw retrieved $\rightarrow$ `2,160` schema-valid Tashkent records (`data/interim/collected_listings.parquet`).
+- **Funnel**: `3,742` raw retrieved $\rightarrow$ `3,447` schema-valid Tashkent records (`data/interim/collected_listings.parquet`).
 
 ## 6. Data Cleaning Process
 Implemented in [`src/data/cleaner.py`](./src/data/cleaner.py) ([reports/data_quality_report.md](./reports/data_quality_report.md)):
-- **Two-Stage Deduplication & Connected-Component Grouping**: Removed `161` identical `<35m` GPS + `<0.5 m²` + `<1.5%` price duplicate listings while grouping `230` near-duplicate/relisted units into `1,765` unique `property_group_id` clusters without merging distinct apartments in the same building.
-- **Domain Validation & Luxury Preservation**: Removed `4` clear price/rate data-entry errors (`<$8k` or `<$250/m²`), verified `1 <= floor <= total_floors`, retained `124` legitimate upper-tier/luxury properties above the `1.5 × IQR` fence (`$195,819`), and preserved numeric missingness as nullable `Int64` `<NA>` so imputers fit strictly on training folds (`1,995` final rows).
+- **Two-Stage Deduplication & Connected-Component Grouping**: Removed `305` identical `<35m` GPS + `<0.5 m²` + `<1.5%` price duplicate listings while grouping `501` near-duplicate/relisted units into `2,632` unique `property_group_id` clusters without merging distinct apartments in the same building.
+- **Domain Validation & Luxury Preservation**: Removed `9` clear price/rate/area data-entry errors, verified `1 <= floor <= total_floors`, retained `233` legitimate upper-tier/luxury properties above the `1.5 × IQR` fence (`$195,836`), and preserved numeric missingness as nullable `Int64` `<NA>` so imputers fit strictly on training folds (`3,133` final rows).
 
 ## 7. Exploratory Analysis
 Executed in [`notebooks/01_exploratory_data_analysis.ipynb`](./notebooks/01_exploratory_data_analysis.ipynb) and [`reports/eda_report.md`](./reports/eda_report.md):
@@ -64,7 +64,7 @@ Implemented in [`src/data/splitter.py`](./src/data/splitter.py) ([reports/data_s
 | **`CatBoost Regressor (Tuned Champion)`** | **9 / 10** | **$21,987** | **$8,000** | **14.54%** | **66.3%** | **$20,480** | **$7,343** | **13.62%** | **70.4%** |
 
 ## 12. Best Model Selection
-**`CatBoost Regressor (Tuned)`** (`iterations=684, lr=0.0722, depth=7, l2_leaf_reg=7.29, subsample=0.705, random_strength=2.765` on `log1p(price_usd)`) achieved the best combined 5-fold Group-CV + Validation MAE and smallest overfitting gap during Phase 9 Optuna HPO, then generalized cleanly to the untouched locked test set (`n=301`): **MedAE `$7,342.58`** (`-40.9%` vs Linear Regression), **MdAPE `8.28%`**, **`70.43%` within `±15%`**, and **`79.73%` within `±20%`**.
+**`CatBoost Regressor (Tuned, v1.1.0)`** (`iterations=697, lr=0.0722, depth=7, l2_leaf_reg=7.29, subsample=0.705, random_strength=2.765` on `log1p(price_usd)`) achieved **Validation MAE `$14,256.07`**, **$R^2 = 0.7607$**, and **MAPE `9.96%`** (`n=469`), and generalized to the untouched locked test set (`n=472`) with **MAE `$20,329.03`**, **$R^2 = 0.6329$**, **MedAE `$6,097.26`**, **MAPE `12.18%`**, **MdAPE `7.28%`**, **`76.69%` within `±15%`**, and **`84.11%` within `±20%`**.
 
 ![Model Comparison](./reports/figures/advanced/01_model_comparison_mae_r2.png)
 

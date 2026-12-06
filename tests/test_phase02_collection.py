@@ -249,7 +249,7 @@ def test_collected_parquet_artifact_and_summary_integrity() -> None:
     df = pd.read_parquet(parquet_path)
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
     assert len(df) == summary["valid_records"]
-    assert 1000 <= len(df) <= 3500
+    assert 1000 <= len(df) <= 6000
     assert set(df["district"].unique()) == set(TASHKENT_DISTRICTS)
     assert set(df["source"].unique()) == {"realt24", "etagi"}
     assert "phone" not in df.columns
