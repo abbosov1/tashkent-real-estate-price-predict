@@ -15,13 +15,13 @@ Status Legend: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `TESTING` | `PASSED` 
 - [x] Verify installed ML/API/UI/QA dependencies and pass Phase 0 automated environment tests
 - [x] Generate `reports/phase_reports/PHASE_00_REPORT.md` and commit Phase 0
 
-## Phase 1: Data Source Research and Collection Strategy — `IN_PROGRESS`
-- [ ] Inspect `robots.txt`, Terms of Service, API endpoints, and rate-limit policies for Joymee, OLX.uz, Uybor.uz, and other Tashkent real estate platforms
-- [ ] Assess PII exposure, legal permissions, and scraping restrictions for each candidate source
-- [ ] Document source-by-source decisions (`APPROVED` / `REJECTED` / `NEEDS_AUTHORIZATION`) in `docs/DATA_SOURCE_RESEARCH.md`
-- [ ] Run Phase 1 verification checks and generate `PHASE_01_REPORT.md`
+## Phase 1: Data Source Research and Collection Strategy — `PASSED`
+- [x] Inspect `robots.txt`, Terms of Service, API endpoints, and rate-limit policies for Joymee, OLX.uz, Uybor.uz, and other Tashkent real estate platforms
+- [x] Assess PII exposure, legal permissions, and scraping restrictions for each candidate source
+- [x] Document source-by-source decisions (`APPROVED` / `REJECTED` / `NEEDS_AUTHORIZATION`) in `docs/DATA_SOURCE_RESEARCH.md`
+- [x] Run Phase 1 verification checks and generate `PHASE_01_REPORT.md`
 
-## Phase 2: Data Collection Pipeline — `NOT_STARTED`
+## Phase 2: Data Collection Pipeline — `IN_PROGRESS`
 - [ ] Implement `src/data_collection/base_collector.py` with rate limiting, retries, and resumable state
 - [ ] Implement approved source collector(s), `parser.py`, `validators.py`, `normalizer.py`, `deduplicator.py`, and `pipeline.py`
 - [ ] Collect 1,000–3,000 genuine residential property listings from Tashkent with full provenance
