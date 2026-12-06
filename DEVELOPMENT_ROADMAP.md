@@ -93,13 +93,13 @@ Status Legend: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `TESTING` | `PASSED` 
 - [x] Verify training-inference parity and strict input rejection on invalid payloads
 - [x] Run inference pipeline tests and generate `PHASE_13_REPORT.md`
 
-## Phase 14: FastAPI Backend Development — `IN_PROGRESS`
-- [ ] Implement `backend/app/` with `GET /health`, `GET /model/info`, `POST /predict`, `POST /predict/batch`, and `GET /districts`
-- [ ] Configure Pydantic v2 schemas, restricted CORS, structured logging, and sanitized error handling
-- [ ] Write comprehensive `backend/tests/` suite using `httpx` / `TestClient`
-- [ ] Verify live FastAPI server and OpenAPI schema, then generate `PHASE_14_REPORT.md`
+## Phase 14: FastAPI Backend Development — `PASSED`
+- [x] Implement `backend/app/` with `GET /health`, `GET /model/info`, `POST /predict`, `POST /predict/batch`, and `GET /districts`
+- [x] Configure Pydantic v2 schemas, restricted CORS, structured logging, and sanitized error handling
+- [x] Write comprehensive `backend/tests/` suite using `httpx` / `TestClient`
+- [x] Verify live FastAPI server and OpenAPI schema, then generate `PHASE_14_REPORT.md`
 
-## Phase 15: Streamlit Frontend Development — `NOT_STARTED`
+## Phase 15: Streamlit Frontend Development — `IN_PROGRESS`
 - [ ] Build 5-page `frontend/streamlit_app/` (Home, Price Predictor, Market Explorer, Model Insights, About)
 - [ ] Integrate with FastAPI backend with graceful fallback/error states, client-side validation, and Plotly visual analytics from real dataset summaries
 - [ ] Capture application verification tests and screenshots, then generate `PHASE_15_REPORT.md`

@@ -2,6 +2,11 @@
 
 All notable architectural, data, modeling, API, frontend, and QA changes to **Tashkent Real Estate Price Prediction** are documented in this file.
 
+## [0.15.0-phase14] - 2026-12-06
+### Added
+- Implemented production-style FastAPI backend in `backend/app/` (`GET /health`, `GET /districts`, `GET /model/info`, `POST /predict`, `POST /predict/batch`), Pydantic v2 strict `extra="forbid"` schemas, restricted CORS, lifespan artifact loading, and sanitized error handlers.
+- Added `backend/tests/test_api.py` (4 passing endpoint, batch, missing-artifact, and exception tests).
+
 ## [0.14.0-phase13] - 2026-12-06
 ### Added
 - Implemented `src/inference/{validation.py,model_loader.py,output_formatter.py,predictor.py}` and `scripts/run_phase13_export_artifacts.py`.
