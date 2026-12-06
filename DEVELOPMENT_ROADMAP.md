@@ -47,13 +47,13 @@ Status Legend: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `TESTING` | `PASSED` 
 - [x] Create reproducible dataset builder, `docs/DATA_DICTIONARY.md`, and modeling Parquet dataset with SHA-256 checksum
 - [x] Run schema & leakage unit tests and generate `PHASE_05_REPORT.md`
 
-## Phase 6: Train / Validation / Test Splitting — `IN_PROGRESS`
-- [ ] Implement `src/data/splitter.py` supporting group-aware duplicate cluster isolation, temporal split analysis, and geographic holdout analysis
-- [ ] Lock untouched final test partition for Phase 10
-- [ ] Author `reports/data_split_report.md`
-- [ ] Run zero-group-leakage & split reproducibility tests and generate `PHASE_06_REPORT.md`
+## Phase 6: Train / Validation / Test Splitting — `PASSED`
+- [x] Implement `src/data/splitter.py` supporting group-aware duplicate cluster isolation, temporal split analysis, and geographic holdout analysis
+- [x] Lock untouched final test partition for Phase 10
+- [x] Author `reports/data_split_report.md`
+- [x] Run zero-group-leakage & split reproducibility tests and generate `PHASE_06_REPORT.md`
 
-## Phase 7: Baseline Machine Learning Model — `NOT_STARTED`
+## Phase 7: Baseline Machine Learning Model — `IN_PROGRESS`
 - [ ] Implement Scikit-learn pipelines for Mean Dummy, Median Dummy, and Ridge/Linear Regression
 - [ ] Fit preprocessing strictly on training split and evaluate MAE, RMSE, R², MedAE, MAPE, and threshold accuracy on validation split
 - [ ] Generate baseline diagnostic plots, notebook `03_baseline_models.ipynb`, and experiment registry entries

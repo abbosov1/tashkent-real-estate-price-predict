@@ -1,0 +1,77 @@
+{
+  "created_at": "2026-12-06T12:19:37.299618+00:00",
+  "random_seed": 42,
+  "primary_strategy": "StratifiedGroupKFold (20 folds: 14 train / 3 val / 3 locked test) grouped on property_group_id, stratified on district",
+  "zero_group_overlap_verified": true,
+  "partitions": {
+    "train": {
+      "rows": 1394,
+      "pct_of_total": 69.87,
+      "unique_groups": 1236,
+      "districts_covered": 12,
+      "median_price_usd": 89607.0,
+      "mean_price_usd": 109905.55,
+      "sha256": "e3e99776bb3da846be64cf61695074d1456a41a177d5edc60be282db15051a7c"
+    },
+    "val": {
+      "rows": 300,
+      "pct_of_total": 15.04,
+      "unique_groups": 264,
+      "districts_covered": 12,
+      "median_price_usd": 90235.0,
+      "mean_price_usd": 112976.4,
+      "sha256": "2bad5fefa0fd51a4d9eb0d94121cda4eb9f68ffa8ffd2ce19eeef9a3f92528d5"
+    },
+    "test": {
+      "rows": 301,
+      "pct_of_total": 15.09,
+      "unique_groups": 265,
+      "districts_covered": 12,
+      "median_price_usd": 89685.0,
+      "mean_price_usd": 109301.4,
+      "sha256": "c3b24907529d5009cc2725daed2e74757ed1c6a70f89d391e76acea754b73537"
+    }
+  },
+  "temporal_subset_evaluation": {
+    "description": "Chronological split on Realt24 subset carrying verified ISO-8601 published_at timestamps",
+    "total_timestamped_rows": 531,
+    "train_rows": 372,
+    "val_rows": 78,
+    "test_rows": 81,
+    "train_max_published_at": "2026-11-27T14:12:39.529358+00:00",
+    "val_max_published_at": "2026-12-01T09:32:57.934728+00:00",
+    "test_max_published_at": "2026-12-06T03:56:21.688565+00:00"
+  },
+  "geographic_holdout_districts": [
+    {
+      "district": "Bektemir",
+      "train_rows": 1577,
+      "holdout_rows": 117
+    },
+    {
+      "district": "Mirabad",
+      "train_rows": 1449,
+      "holdout_rows": 245
+    },
+    {
+      "district": "Mirzo Ulugbek",
+      "train_rows": 1312,
+      "holdout_rows": 382
+    },
+    {
+      "district": "Yakkasaroy",
+      "train_rows": 1590,
+      "holdout_rows": 104
+    },
+    {
+      "district": "Yashnobod",
+      "train_rows": 1222,
+      "holdout_rows": 472
+    },
+    {
+      "district": "Yunusobod",
+      "train_rows": 1558,
+      "holdout_rows": 136
+    }
+  ]
+}

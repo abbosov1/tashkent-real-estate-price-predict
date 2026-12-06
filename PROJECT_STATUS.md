@@ -1,18 +1,18 @@
 # Project Status — Tashkent Real Estate Price Prediction
 
 - **Last Updated**: 2026-12-06
-- **Current Phase**: Phase 5 — Dataset Design and Modeling Readiness (`IN_PROGRESS`)
-- **Current Task**: Building leakage-audited `data/processed/modeling_dataset.parquet` and `docs/DATA_DICTIONARY.md`
-- **Completed Phases**: Phase 0 (`PASSED`), Phase 1 (`PASSED`), Phase 2 (`PASSED`), Phase 3 (`PASSED`), Phase 4 (`PASSED`)
+- **Current Phase**: Phase 7 — Baseline Machine Learning Model (`IN_PROGRESS`)
+- **Current Task**: Training Mean Dummy, Median Dummy, Linear Regression, and Log-Target Ridge Scikit-learn Pipelines on `train.parquet` (`n=1,394`) and evaluating on `val.parquet` (`n=300`)
+- **Completed Phases**: Phase 0–Phase 6 (`PASSED`)
 - **Blocked Phases**: None
-- **Current Dataset Size**: `1,995` cleaned residential listings (`1,929` Apartments, `61` Houses, `5` Townhouses; `1,765` unique property clusters across all `12` Tashkent districts)
-- **Current Dataset Quality**: Verified via 10 EDA charts & crosstab audit; median price `$89,870`, mean `$110,276`, median `$/m²` `$1,471.70` (`Yakkasaroy` highest at `$1,812.50/m²`, `Yangihayot` lowest at `$1,036.04/m²`)
-- **Current Best Model**: None (Modeling starts in Phase 7)
-- **Latest Validation Metrics**: N/A
-- **Latest Test Metrics**: N/A (Test set locked until Phase 10)
+- **Current Dataset Size**: `1,995` modeling records (`train`: 1,394, `val`: 300, `locked test`: 301; zero duplicate-group overlap across partitions)
+- **Current Dataset Quality**: Leakage-audited & split-verified (`split_manifest.json`)
+- **Current Best Model**: Training Phase 7 baselines
+- **Latest Validation Metrics**: Computing in Phase 7
+- **Latest Test Metrics**: Locked until Phase 10
 - **API Status**: Not yet built (Scheduled for Phase 14)
 - **Frontend Status**: Not yet built (Scheduled for Phase 15)
 - **Deployment Status**: Not yet configured (Scheduled for Phase 17)
 - **Known Limitations**:
-  - Portal listings reflect asking prices rather than final notarized sale prices.
-- **Next Action**: Run `scripts/run_dataset_builder.py`, verify Phase 5 leakage & schema tests, then execute Phase 6 group-aware splitting.
+  - Peripheral districts (`Yangihayot`, `Olmazor`, `Uchtepa`) have `< 50` total listings; standalone LODO geographic holdout is restricted to the 6 districts with `>= 100` Train+Val listings.
+- **Next Action**: Run `scripts/run_baselines.py` & `03_baseline_models.ipynb`, verify Phase 7 tests, and proceed to Phase 8 (Advanced Models).

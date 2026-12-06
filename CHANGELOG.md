@@ -2,6 +2,11 @@
 
 All notable architectural, data, modeling, API, frontend, and QA changes to **Tashkent Real Estate Price Prediction** are documented in this file.
 
+## [0.7.0-phase6] - 2026-12-06
+### Added
+- Implemented `src/data/splitter.py` and `scripts/run_splitter.py` with `StratifiedGroupKFold` (`property_group_id` isolation + `district` balance: `1,394` train / `300` val / `301` locked test), chronological temporal split on timestamped `realt24` subset (`531` rows), and Leave-One-District-Out geographic holdouts.
+- Generated `reports/data_split_report.md`, `data/reports/split_manifest.json`, and `tests/test_phase06_splitter.py`.
+
 ## [0.6.0-phase5] - 2026-12-06
 ### Added
 - Implemented `src/data/dataset_builder.py`, `scripts/run_dataset_builder.py`, `docs/DATA_DICTIONARY.md`, `reports/leakage_audit_report.md`, and `data/processed/modeling_dataset.parquet` (`v1.0.0`, `SHA-256: 8b753bf70ac2...`).
