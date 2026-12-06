@@ -53,13 +53,13 @@ Status Legend: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `TESTING` | `PASSED` 
 - [x] Author `reports/data_split_report.md`
 - [x] Run zero-group-leakage & split reproducibility tests and generate `PHASE_06_REPORT.md`
 
-## Phase 7: Baseline Machine Learning Model — `IN_PROGRESS`
-- [ ] Implement Scikit-learn pipelines for Mean Dummy, Median Dummy, and Ridge/Linear Regression
-- [ ] Fit preprocessing strictly on training split and evaluate MAE, RMSE, R², MedAE, MAPE, and threshold accuracy on validation split
-- [ ] Generate baseline diagnostic plots, notebook `03_baseline_models.ipynb`, and experiment registry entries
-- [ ] Run baseline pipeline tests and generate `PHASE_07_REPORT.md`
+## Phase 7: Baseline Machine Learning Model — `PASSED`
+- [x] Implement Scikit-learn pipelines for Mean Dummy, Median Dummy, and Ridge/Linear Regression
+- [x] Fit preprocessing strictly on training split and evaluate MAE, RMSE, R², MedAE, MAPE, and threshold accuracy on validation split
+- [x] Generate baseline diagnostic plots, notebook `03_baseline_models.ipynb`, and experiment registry entries
+- [x] Run baseline pipeline tests and generate `PHASE_07_REPORT.md`
 
-## Phase 8: Advanced Model Training — `NOT_STARTED`
+## Phase 8: Advanced Model Training — `IN_PROGRESS`
 - [ ] Implement feature engineering (`02_feature_engineering.ipynb` & `src/features/`) fit strictly on training folds
 - [ ] Train and compare Random Forest, XGBoost, CatBoost (native categoricals + early stopping), and HistGradientBoosting on identical splits
 - [ ] Author `reports/model_comparison.md` and `04_advanced_models.ipynb`

@@ -2,6 +2,12 @@
 
 All notable architectural, data, modeling, API, frontend, and QA changes to **Tashkent Real Estate Price Prediction** are documented in this file.
 
+## [0.8.0-phase7] - 2026-12-06
+### Added
+- Implemented `src/models/metrics.py`, `src/models/registry.py`, `src/models/baselines.py`, and `scripts/run_baselines.py`.
+- Trained and evaluated `Mean Dummy Regressor`, `Median Dummy Regressor`, `Linear Regression` (Val MAE `$28,292`, $R^2=0.3494$), and `Log-Target Ridge Regression` (Val MAE `$25,083`, $R^2=0.4512$, `54.7%` within `±15%`), generating 4 diagnostic plots, `reports/baseline_models_report.md`, and executed `notebooks/03_baseline_models.ipynb`.
+- Added `tests/test_phase07_baselines.py`.
+
 ## [0.7.0-phase6] - 2026-12-06
 ### Added
 - Implemented `src/data/splitter.py` and `scripts/run_splitter.py` with `StratifiedGroupKFold` (`property_group_id` isolation + `district` balance: `1,394` train / `300` val / `301` locked test), chronological temporal split on timestamped `realt24` subset (`531` rows), and Leave-One-District-Out geographic holdouts.

@@ -1,0 +1,134 @@
+[
+  {
+    "experiment_id": "phase07_mean_dummy_regressor",
+    "phase": "Phase 7 (Baseline)",
+    "model_name": "Mean Dummy Regressor",
+    "git_commit": "c9cb653",
+    "dataset_version": "v1.0.0",
+    "dataset_sha256": "8b753bf70ac2677297e16d0e38936bcf2f0f61c8f83982de07bd3b6a0f705cea",
+    "feature_config": "10_raw_primary_features_ohe_scaled",
+    "model_params": {
+      "pipeline_steps": [
+        "preprocess",
+        "model"
+      ]
+    },
+    "random_seed": 42,
+    "training_date": "2026-12-06T12:22:02.041636+00:00",
+    "validation_methodology": "Group-stratified validation split (val.parquet, n=300)",
+    "training_duration_sec": 0.2472,
+    "val_metrics": {
+      "mae_usd": 48122.87,
+      "rmse_usd": 109300.63,
+      "r2": -0.0008,
+      "medae_usd": 34976.55,
+      "mape_pct": 47.4,
+      "mdape_pct": 37.38,
+      "within_10pct": 14.33,
+      "within_15pct": 21.67,
+      "within_20pct": 27.33
+    },
+    "cv_metrics": null,
+    "test_metrics": null,
+    "artifact_path": null
+  },
+  {
+    "experiment_id": "phase07_median_dummy_regressor",
+    "phase": "Phase 7 (Baseline)",
+    "model_name": "Median Dummy Regressor",
+    "git_commit": "c9cb653",
+    "dataset_version": "v1.0.0",
+    "dataset_sha256": "8b753bf70ac2677297e16d0e38936bcf2f0f61c8f83982de07bd3b6a0f705cea",
+    "feature_config": "10_raw_primary_features_ohe_scaled",
+    "model_params": {
+      "pipeline_steps": [
+        "preprocess",
+        "model"
+      ]
+    },
+    "random_seed": 42,
+    "training_date": "2026-12-06T12:22:02.108312+00:00",
+    "validation_methodology": "Group-stratified validation split (val.parquet, n=300)",
+    "training_duration_sec": 0.0275,
+    "val_metrics": {
+      "mae_usd": 44929.21,
+      "rmse_usd": 111728.81,
+      "r2": -0.0458,
+      "medae_usd": 23068.5,
+      "mape_pct": 35.94,
+      "mdape_pct": 28.16,
+      "within_10pct": 15.67,
+      "within_15pct": 24.33,
+      "within_20pct": 36.0
+    },
+    "cv_metrics": null,
+    "test_metrics": null,
+    "artifact_path": null
+  },
+  {
+    "experiment_id": "phase07_linear_regression",
+    "phase": "Phase 7 (Baseline)",
+    "model_name": "Linear Regression",
+    "git_commit": "c9cb653",
+    "dataset_version": "v1.0.0",
+    "dataset_sha256": "8b753bf70ac2677297e16d0e38936bcf2f0f61c8f83982de07bd3b6a0f705cea",
+    "feature_config": "10_raw_primary_features_ohe_scaled",
+    "model_params": {
+      "pipeline_steps": [
+        "preprocess",
+        "model"
+      ]
+    },
+    "random_seed": 42,
+    "training_date": "2026-12-06T12:22:02.173552+00:00",
+    "validation_methodology": "Group-stratified validation split (val.parquet, n=300)",
+    "training_duration_sec": 0.0385,
+    "val_metrics": {
+      "mae_usd": 28292.13,
+      "rmse_usd": 88126.13,
+      "r2": 0.3494,
+      "medae_usd": 11905.53,
+      "mape_pct": 22.22,
+      "mdape_pct": 13.18,
+      "within_10pct": 42.33,
+      "within_15pct": 52.33,
+      "within_20pct": 60.0
+    },
+    "cv_metrics": null,
+    "test_metrics": null,
+    "artifact_path": null
+  },
+  {
+    "experiment_id": "phase07_log_target_ridge_regression",
+    "phase": "Phase 7 (Baseline)",
+    "model_name": "Log-Target Ridge Regression",
+    "git_commit": "c9cb653",
+    "dataset_version": "v1.0.0",
+    "dataset_sha256": "8b753bf70ac2677297e16d0e38936bcf2f0f61c8f83982de07bd3b6a0f705cea",
+    "feature_config": "10_raw_primary_features_ohe_scaled",
+    "model_params": {
+      "pipeline_steps": [
+        "preprocess",
+        "model"
+      ]
+    },
+    "random_seed": 42,
+    "training_date": "2026-12-06T12:22:02.236495+00:00",
+    "validation_methodology": "Group-stratified validation split (val.parquet, n=300)",
+    "training_duration_sec": 0.0322,
+    "val_metrics": {
+      "mae_usd": 25082.98,
+      "rmse_usd": 80939.14,
+      "r2": 0.4512,
+      "medae_usd": 11992.44,
+      "mape_pct": 19.66,
+      "mdape_pct": 12.64,
+      "within_10pct": 40.67,
+      "within_15pct": 54.67,
+      "within_20pct": 66.67
+    },
+    "cv_metrics": null,
+    "test_metrics": null,
+    "artifact_path": null
+  }
+]
