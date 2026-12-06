@@ -1,12 +1,12 @@
 # Project Status — Tashkent Real Estate Price Prediction
 
 - **Last Updated**: 2026-12-06
-- **Current Phase**: Phase 3 — Data Quality Audit and Data Cleaning (`IN_PROGRESS`)
-- **Current Task**: Running multi-stage duplicate/relisted-cluster detection, currency/area/floor/coordinate auditing, and outlier diagnostics on collected listings
-- **Completed Phases**: Phase 0 (`PASSED`), Phase 1 (`PASSED`), Phase 2 (`PASSED`)
+- **Current Phase**: Phase 4 — Exploratory Data Analysis (`IN_PROGRESS`)
+- **Current Task**: Executing comprehensive EDA notebook (`notebooks/01_exploratory_data_analysis.ipynb`), generating >=10 charts in `reports/figures/`, and writing `reports/eda_report.md`
+- **Completed Phases**: Phase 0 (`PASSED`), Phase 1 (`PASSED`), Phase 2 (`PASSED`), Phase 3 (`PASSED`)
 - **Blocked Phases**: None
-- **Current Dataset Size**: `2,274` raw retrieved (`624` Realt24.uz + `1,650` Tashkent Etagi) -> `2,160` schema-valid Tashkent residential records in `data/interim/collected_listings.parquet`
-- **Current Dataset Quality**: Schema-validated across all 12 Tashkent districts; undergoing Phase 3 deep quality audit & cross-source deduplication
+- **Current Dataset Size**: `1,995` cleaned residential listings (`1,765` unique property clusters across `12` Tashkent districts; `1,464` Etagi + `531` Realt24)
+- **Current Dataset Quality**: Audited & schema-validated (`SHA-256: 1036525dd7fa1bd7d01246cf4e09dffb56da189ae1f22f11e112ed5bf001dea7`); median price `$89,870`, mean price `$110,276`, median area `64.0 m²`
 - **Current Best Model**: None (Modeling starts in Phase 7)
 - **Latest Validation Metrics**: N/A
 - **Latest Test Metrics**: N/A (Test set locked until Phase 10)
@@ -14,5 +14,5 @@
 - **Frontend Status**: Not yet built (Scheduled for Phase 15)
 - **Deployment Status**: Not yet configured (Scheduled for Phase 17)
 - **Known Limitations**:
-  - `tashkent.etagi.com` listings do not publish creation timestamps (`published_at` is `null` for `etagi` and populated for `realt24`).
-- **Next Action**: Execute Phase 3 cleaning pipeline (`scripts/run_cleaning.py`), verify `data_quality_report.md`, run Phase 3 tests, and advance to Phase 4 (EDA).
+  - District sample counts vary organically across Tashkent (`Yashnobod`: 556, `Mirzo Ulugbek`: 449, `Mirabad`: 287 vs `Yangihayot`: 27, `Olmazor`: 36, `Uchtepa`: 37); district representation will be explicitly evaluated in error & uncertainty analysis.
+- **Next Action**: Generate executed `01_exploratory_data_analysis.ipynb`, save publication-quality charts, author `reports/eda_report.md`, and run Phase 4 verification tests.

@@ -28,14 +28,14 @@ Status Legend: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `TESTING` | `PASSED` 
 - [x] Store raw and normalized datasets separately and produce collection summary report
 - [x] Run unit/pipeline tests and generate `PHASE_02_REPORT.md`
 
-## Phase 3: Data Quality Audit and Data Cleaning — `IN_PROGRESS`
-- [ ] Implement multi-stage duplicate and relisted-property cluster detection
-- [ ] Validate and normalize USD/UZS prices using documented exchange rate & timestamp
-- [ ] Audit and clean area, room count, floor/total_floors, district names, building types, and coordinates
-- [ ] Produce missingness, outlier, before/after comparison, and rejected-records reports
-- [ ] Run data cleaning tests and generate `PHASE_03_REPORT.md`
+## Phase 3: Data Quality Audit and Data Cleaning — `PASSED`
+- [x] Implement multi-stage duplicate and relisted-property cluster detection
+- [x] Validate and normalize USD/UZS prices using documented exchange rate & timestamp
+- [x] Audit and clean area, room count, floor/total_floors, district names, building types, and coordinates
+- [x] Produce missingness, outlier, before/after comparison, and rejected-records reports
+- [x] Run data cleaning tests and generate `PHASE_03_REPORT.md`
 
-## Phase 4: Exploratory Data Analysis — `NOT_STARTED`
+## Phase 4: Exploratory Data Analysis — `IN_PROGRESS`
 - [ ] Build and execute `notebooks/01_exploratory_data_analysis.ipynb` on real cleaned data
 - [ ] Generate >=10 publication-grade charts covering price, area, districts, rooms, building types, correlations, missingness, and geography
 - [ ] Author plain-English findings and leakage/bias notes in `reports/eda_report.md`

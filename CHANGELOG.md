@@ -2,6 +2,12 @@
 
 All notable architectural, data, modeling, API, frontend, and QA changes to **Tashkent Real Estate Price Prediction** are documented in this file.
 
+## [0.4.0-phase3] - 2026-12-06
+### Added
+- Implemented `src/data/cleaner.py` and `scripts/run_cleaning.py` with multi-stage spatial/field deduplication, Union-Find `property_group_id` clustering for relisted properties, CBU currency verification, domain validation, source-stratified missingness audit, and luxury-preserving outlier diagnostics.
+- Cleaned dataset (`data/interim/cleaned_listings.parquet`): `1,995` validated Tashkent listings across `1,765` unique property clusters (`161` duplicates + `4` price/rate data errors removed and archived in `cleaning_rejected_listings.parquet`).
+- Generated `reports/data_quality_report.md`, `data/reports/data_quality_audit.json`, and `tests/test_phase03_cleaning.py`.
+
 ## [0.3.0-phase2] - 2026-12-06
 ### Added
 - Implemented modular, resumable, rate-limited data collection pipeline in `src/data_collection/` (`base_collector.py`, `fx_rates.py`, `source_realt24.py`, `source_etagi.py`, `parser.py`, `normalizer.py`, `validators.py`, `deduplicator.py`, `pipeline.py`) and CLI `scripts/run_collection.py`.
