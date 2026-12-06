@@ -99,12 +99,12 @@ Status Legend: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `TESTING` | `PASSED` 
 - [x] Write comprehensive `backend/tests/` suite using `httpx` / `TestClient`
 - [x] Verify live FastAPI server and OpenAPI schema, then generate `PHASE_14_REPORT.md`
 
-## Phase 15: Streamlit Frontend Development — `IN_PROGRESS`
-- [ ] Build 5-page `frontend/streamlit_app/` (Home, Price Predictor, Market Explorer, Model Insights, About)
-- [ ] Integrate with FastAPI backend with graceful fallback/error states, client-side validation, and Plotly visual analytics from real dataset summaries
-- [ ] Capture application verification tests and screenshots, then generate `PHASE_15_REPORT.md`
+## Phase 15: Streamlit Frontend Development — `PASSED`
+- [x] Build 5-page `frontend/streamlit_app/` (Home, Price Predictor, Market Explorer, Model Insights, About)
+- [x] Integrate with FastAPI backend with graceful fallback/error states, client-side validation, and Plotly visual analytics from real dataset summaries
+- [x] Capture application verification tests and screenshots, then generate `PHASE_15_REPORT.md`
 
-## Phase 16: Complete Testing and Quality Assurance — `NOT_STARTED`
+## Phase 16: Complete Testing and Quality Assurance — `IN_PROGRESS`
 - [ ] Expand and run full data, ML, API, frontend, end-to-end integration, and security test suites
 - [ ] Run `pytest`, `ruff`, and `mypy` checks; resolve any defects
 - [ ] Author `reports/final_qa_report.md` and generate `PHASE_16_REPORT.md`

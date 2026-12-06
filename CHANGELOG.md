@@ -2,6 +2,10 @@
 
 All notable architectural, data, modeling, API, frontend, and QA changes to **Tashkent Real Estate Price Prediction** are documented in this file.
 
+## [0.16.0-phase15] - 2026-12-06
+### Added
+- Built 5-page Streamlit product application (`frontend/streamlit_app/app.py`, `api_client.py`, `styles.py`, `data_views.py`), captured live headless Chrome screenshots (`docs/screenshots/`), and verified headless `AppTest` navigation & live FastAPI integration (`tests/test_phase15_frontend.py`).
+
 ## [0.15.0-phase14] - 2026-12-06
 ### Added
 - Implemented production-style FastAPI backend in `backend/app/` (`GET /health`, `GET /districts`, `GET /model/info`, `POST /predict`, `POST /predict/batch`), Pydantic v2 strict `extra="forbid"` schemas, restricted CORS, lifespan artifact loading, and sanitized error handlers.
