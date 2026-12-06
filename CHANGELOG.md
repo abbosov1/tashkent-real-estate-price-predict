@@ -2,6 +2,12 @@
 
 All notable architectural, data, modeling, API, frontend, and QA changes to **Tashkent Real Estate Price Prediction** are documented in this file.
 
+## [0.3.0-phase2] - 2026-12-06
+### Added
+- Implemented modular, resumable, rate-limited data collection pipeline in `src/data_collection/` (`base_collector.py`, `fx_rates.py`, `source_realt24.py`, `source_etagi.py`, `parser.py`, `normalizer.py`, `validators.py`, `deduplicator.py`, `pipeline.py`) and CLI `scripts/run_collection.py`.
+- Collected 2,274 raw residential listings from approved Tashkent sources (`Realt24.uz` and `Tashkent Etagi`) with in-memory PII stripping and official CBU USD/UZS rate (`12,084.47` UZS/USD, `05.12.2026`), yielding 2,160 schema-validated Tashkent listings across all 12 districts.
+- Added `tests/test_phase02_collection.py` (8 passing tests).
+
 ## [0.2.0-phase1] - 2026-12-06
 ### Added
 - Completed empirical legal and technical audit of 10 candidate data & FX sources in `docs/DATA_SOURCE_RESEARCH.md`.

@@ -21,14 +21,14 @@ Status Legend: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `TESTING` | `PASSED` 
 - [x] Document source-by-source decisions (`APPROVED` / `REJECTED` / `NEEDS_AUTHORIZATION`) in `docs/DATA_SOURCE_RESEARCH.md`
 - [x] Run Phase 1 verification checks and generate `PHASE_01_REPORT.md`
 
-## Phase 2: Data Collection Pipeline — `IN_PROGRESS`
-- [ ] Implement `src/data_collection/base_collector.py` with rate limiting, retries, and resumable state
-- [ ] Implement approved source collector(s), `parser.py`, `validators.py`, `normalizer.py`, `deduplicator.py`, and `pipeline.py`
-- [ ] Collect 1,000–3,000 genuine residential property listings from Tashkent with full provenance
-- [ ] Store raw and normalized datasets separately and produce collection summary report
-- [ ] Run unit/pipeline tests and generate `PHASE_02_REPORT.md`
+## Phase 2: Data Collection Pipeline — `PASSED`
+- [x] Implement `src/data_collection/base_collector.py` with rate limiting, retries, and resumable state
+- [x] Implement approved source collector(s), `parser.py`, `validators.py`, `normalizer.py`, `deduplicator.py`, and `pipeline.py`
+- [x] Collect 1,000–3,000 genuine residential property listings from Tashkent with full provenance
+- [x] Store raw and normalized datasets separately and produce collection summary report
+- [x] Run unit/pipeline tests and generate `PHASE_02_REPORT.md`
 
-## Phase 3: Data Quality Audit and Data Cleaning — `NOT_STARTED`
+## Phase 3: Data Quality Audit and Data Cleaning — `IN_PROGRESS`
 - [ ] Implement multi-stage duplicate and relisted-property cluster detection
 - [ ] Validate and normalize USD/UZS prices using documented exchange rate & timestamp
 - [ ] Audit and clean area, room count, floor/total_floors, district names, building types, and coordinates

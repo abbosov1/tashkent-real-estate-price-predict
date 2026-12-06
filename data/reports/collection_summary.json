@@ -1,0 +1,135 @@
+{
+  "collection_started_at": "2026-12-06T12:06:06.478143+00:00",
+  "collection_finished_at": "2026-12-06T12:08:39.178011+00:00",
+  "exchange_rate": {
+    "usd_to_uzs": 12084.47,
+    "official_date": "05.12.2026",
+    "source_url": "https://cbu.uz/ru/arkhiv-kursov-valyut/json/USD/",
+    "fetched_at": "2026-12-06T12:06:06.478496+00:00"
+  },
+  "total_raw_retrieved": 2274,
+  "raw_by_source": {
+    "realt24": 624,
+    "etagi": 1650
+  },
+  "exact_duplicates_removed": 0,
+  "valid_records": 2160,
+  "rejected_records": 114,
+  "rejection_reason_counts": {
+    "non_tashkent_or_missing_district": 76,
+    "missing_or_nonpositive_price_usd": 4,
+    "implausible_collection_area": 4,
+    "floor_exceeds_total_floors": 29,
+    "implausible_collection_price_usd": 1
+  },
+  "source_distribution_valid": {
+    "etagi": 1608,
+    "realt24": 552
+  },
+  "district_distribution_valid": {
+    "Yashnobod": 665,
+    "Mirzo Ulugbek": 460,
+    "Mirabad": 302,
+    "Yunusobod": 167,
+    "Bektemir": 157,
+    "Yakkasaroy": 123,
+    "Chilonzor": 79,
+    "Sergeli": 56,
+    "Shayxontohur": 49,
+    "Uchtepa": 37,
+    "Olmazor": 37,
+    "Yangihayot": 28
+  },
+  "missing_field_statistics": {
+    "listing_id": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "source": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "listing_url": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "title": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "price": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "currency": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "price_usd": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "price_uzs": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "area": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "rooms": {
+      "missing_count": 47,
+      "missing_pct": 2.18
+    },
+    "district": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "floor": {
+      "missing_count": 68,
+      "missing_pct": 3.15
+    },
+    "total_floors": {
+      "missing_count": 77,
+      "missing_pct": 3.56
+    },
+    "building_type": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "property_type": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "condition": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "latitude": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "longitude": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "published_at": {
+      "missing_count": 1608,
+      "missing_pct": 74.44
+    },
+    "collected_at": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "description": {
+      "missing_count": 394,
+      "missing_pct": 18.24
+    },
+    "source_hash": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    }
+  },
+  "output_parquet": "data/interim/collected_listings.parquet",
+  "output_sha256": "32ae193e2f5eaee539ad5deaca184d99127d8c2c6c9e62e67107a32cc9af5530"
+}
