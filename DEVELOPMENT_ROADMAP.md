@@ -59,13 +59,13 @@ Status Legend: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `TESTING` | `PASSED` 
 - [x] Generate baseline diagnostic plots, notebook `03_baseline_models.ipynb`, and experiment registry entries
 - [x] Run baseline pipeline tests and generate `PHASE_07_REPORT.md`
 
-## Phase 8: Advanced Model Training — `IN_PROGRESS`
-- [ ] Implement feature engineering (`02_feature_engineering.ipynb` & `src/features/`) fit strictly on training folds
-- [ ] Train and compare Random Forest, XGBoost, CatBoost (native categoricals + early stopping), and HistGradientBoosting on identical splits
-- [ ] Author `reports/model_comparison.md` and `04_advanced_models.ipynb`
-- [ ] Run advanced model tests and generate `PHASE_08_REPORT.md`
+## Phase 8: Advanced Model Training — `PASSED`
+- [x] Implement feature engineering (`02_feature_engineering.ipynb` & `src/features/`) fit strictly on training folds
+- [x] Train and compare Random Forest, XGBoost, CatBoost (native categoricals + early stopping), and HistGradientBoosting on identical splits
+- [x] Author `reports/model_comparison.md` and `04_advanced_models.ipynb`
+- [x] Run advanced model tests and generate `PHASE_08_REPORT.md`
 
-## Phase 9: Hyperparameter Optimization — `NOT_STARTED`
+## Phase 9: Hyperparameter Optimization — `IN_PROGRESS`
 - [ ] Run reproducible group-aware cross-validation HPO (Optuna / RandomizedSearchCV) on top candidate models without touching test set
 - [ ] Log all trials, best parameters, and overfitting diagnostics in `reports/hyperparameter_optimization.md`
 - [ ] Run HPO verification tests and generate `PHASE_09_REPORT.md`

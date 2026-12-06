@@ -2,6 +2,12 @@
 
 All notable architectural, data, modeling, API, frontend, and QA changes to **Tashkent Real Estate Price Prediction** are documented in this file.
 
+## [0.9.0-phase8] - 2026-12-06
+### Added
+- Implemented `src/features/engineering.py` (`TashkentFeatureEngineer` — 27 spatial/structural/interaction features fit strictly on training folds) and `src/models/advanced.py`.
+- Trained and compared `CatBoost Regressor` (CV MAE `$18,960`, Val MAE `$21,921`, Val MAPE `14.49%`, Val MdAPE `8.42%`, `68.7%` within `±15%`), `HistGradientBoosting Regressor` (`$22,160`), `XGBoost Regressor` (`$22,736`), and `Random Forest Regressor` (`$23,751`).
+- Generated `reports/model_comparison.md`, `notebooks/02_feature_engineering.ipynb`, `notebooks/04_advanced_models.ipynb`, and `tests/test_phase08_advanced.py`.
+
 ## [0.8.0-phase7] - 2026-12-06
 ### Added
 - Implemented `src/models/metrics.py`, `src/models/registry.py`, `src/models/baselines.py`, and `scripts/run_baselines.py`.

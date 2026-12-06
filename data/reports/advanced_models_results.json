@@ -1,0 +1,146 @@
+{
+  "best_untuned_model": "CatBoost Regressor",
+  "results": [
+    {
+      "model_name": "CatBoost Regressor",
+      "params": {
+        "iterations": 1200,
+        "learning_rate": 0.045,
+        "depth": 6,
+        "l2_leaf_reg": 4.0,
+        "early_stopping_rounds": 75,
+        "native_categoricals": true,
+        "target": "log1p",
+        "selected_iterations_via_inner_es": 998
+      },
+      "fit_duration_sec": 8.7243,
+      "cv_duration_sec": 19.9744,
+      "cv_metrics": {
+        "mae_usd": 18960.4,
+        "rmse_usd": 64507.18,
+        "r2": 0.5638,
+        "medae_usd": 7166.21,
+        "mape_pct": 13.17,
+        "mdape_pct": 8.4,
+        "within_10pct": 57.6,
+        "within_15pct": 72.09,
+        "within_20pct": 80.34
+      },
+      "val_metrics": {
+        "mae_usd": 21921.24,
+        "rmse_usd": 85927.26,
+        "r2": 0.3815,
+        "medae_usd": 7811.95,
+        "mape_pct": 14.49,
+        "mdape_pct": 8.42,
+        "within_10pct": 56.67,
+        "within_15pct": 68.67,
+        "within_20pct": 76.67
+      }
+    },
+    {
+      "model_name": "HistGradientBoosting Regressor",
+      "params": {
+        "max_iter": 400,
+        "learning_rate": 0.045,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 2.0,
+        "target": "log1p"
+      },
+      "fit_duration_sec": 2.5261,
+      "cv_duration_sec": 12.4928,
+      "cv_metrics": {
+        "mae_usd": 20238.42,
+        "rmse_usd": 64486.12,
+        "r2": 0.5641,
+        "medae_usd": 7385.32,
+        "mape_pct": 13.99,
+        "mdape_pct": 8.68,
+        "within_10pct": 54.59,
+        "within_15pct": 69.37,
+        "within_20pct": 78.84
+      },
+      "val_metrics": {
+        "mae_usd": 22159.67,
+        "rmse_usd": 82093.02,
+        "r2": 0.4354,
+        "medae_usd": 7478.82,
+        "mape_pct": 15.1,
+        "mdape_pct": 8.26,
+        "within_10pct": 57.33,
+        "within_15pct": 68.0,
+        "within_20pct": 76.33
+      }
+    },
+    {
+      "model_name": "XGBoost Regressor",
+      "params": {
+        "n_estimators": 550,
+        "learning_rate": 0.04,
+        "max_depth": 6,
+        "subsample": 0.85,
+        "colsample_bytree": 0.8,
+        "enable_categorical": true,
+        "target": "log1p"
+      },
+      "fit_duration_sec": 1.1268,
+      "cv_duration_sec": 5.7838,
+      "cv_metrics": {
+        "mae_usd": 19512.71,
+        "rmse_usd": 65433.65,
+        "r2": 0.5512,
+        "medae_usd": 7186.64,
+        "mape_pct": 13.49,
+        "mdape_pct": 8.17,
+        "within_10pct": 56.46,
+        "within_15pct": 70.95,
+        "within_20pct": 79.77
+      },
+      "val_metrics": {
+        "mae_usd": 22736.09,
+        "rmse_usd": 87061.14,
+        "r2": 0.365,
+        "medae_usd": 7560.1,
+        "mape_pct": 14.87,
+        "mdape_pct": 8.88,
+        "within_10pct": 53.33,
+        "within_15pct": 68.33,
+        "within_20pct": 77.0
+      }
+    },
+    {
+      "model_name": "Random Forest Regressor",
+      "params": {
+        "n_estimators": 350,
+        "max_depth": 18,
+        "min_samples_leaf": 2,
+        "max_features": 0.7,
+        "target": "log1p"
+      },
+      "fit_duration_sec": 1.3518,
+      "cv_duration_sec": 6.2445,
+      "cv_metrics": {
+        "mae_usd": 21197.68,
+        "rmse_usd": 66341.57,
+        "r2": 0.5386,
+        "medae_usd": 7849.78,
+        "mape_pct": 14.93,
+        "mdape_pct": 9.52,
+        "within_10pct": 51.72,
+        "within_15pct": 66.14,
+        "within_20pct": 75.75
+      },
+      "val_metrics": {
+        "mae_usd": 23751.39,
+        "rmse_usd": 94088.49,
+        "r2": 0.2584,
+        "medae_usd": 7092.7,
+        "mape_pct": 15.5,
+        "mdape_pct": 8.5,
+        "within_10pct": 55.33,
+        "within_15pct": 69.0,
+        "within_20pct": 76.67
+      }
+    }
+  ]
+}
