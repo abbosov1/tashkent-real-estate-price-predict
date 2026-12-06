@@ -104,18 +104,18 @@ Status Legend: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `TESTING` | `PASSED` 
 - [x] Integrate with FastAPI backend with graceful fallback/error states, client-side validation, and Plotly visual analytics from real dataset summaries
 - [x] Capture application verification tests and screenshots, then generate `PHASE_15_REPORT.md`
 
-## Phase 16: Complete Testing and Quality Assurance — `IN_PROGRESS`
-- [ ] Expand and run full data, ML, API, frontend, end-to-end integration, and security test suites
-- [ ] Run `pytest`, `ruff`, and `mypy` checks; resolve any defects
-- [ ] Author `reports/final_qa_report.md` and generate `PHASE_16_REPORT.md`
+## Phase 16: Complete Testing and Quality Assurance — `PASSED`
+- [x] Expand and run full data, ML, API, frontend, end-to-end integration, and security test suites
+- [x] Run `pytest`, `ruff`, and `mypy` checks; resolve any defects
+- [x] Author `reports/final_qa_report.md` and generate `PHASE_16_REPORT.md`
 
-## Phase 17: Deployment and Production Preparation — `NOT_STARTED`
-- [ ] Audit current free-tier hosting options (Hugging Face Spaces Docker / Streamlit Community Cloud)
-- [ ] Create production `Dockerfile`, startup scripts, healthchecks, and deployment configs
-- [ ] Verify clean production-like container/local startup end-to-end and document authorization boundaries in `docs/DEPLOYMENT.md`
-- [ ] Generate `PHASE_17_REPORT.md`
+## Phase 17: Deployment and Production Preparation — `PASSED`
+- [x] Audit current free-tier hosting options (Hugging Face Spaces Docker / Streamlit Community Cloud)
+- [x] Create production `Dockerfile`, startup scripts, healthchecks, and deployment configs
+- [x] Verify clean production-like container/local startup end-to-end and document authorization boundaries in `docs/DEPLOYMENT.md`
+- [x] Generate `PHASE_17_REPORT.md`
 
-## Phase 18: Documentation, Portfolio Presentation and Final Audit — `NOT_STARTED`
-- [ ] Author comprehensive portfolio `README.md` and complete `docs/` suite (`DATA_COLLECTION.md`, `MODEL_METHODOLOGY.md`, `API_DOCUMENTATION.md`, `LIMITATIONS.md`, etc.)
-- [ ] Conduct 10-point final project audit across provenance, leakage, metrics, API, UI, tests, and git history
-- [ ] Author `FINAL_PROJECT_REPORT.md` and `PHASE_18_REPORT.md`
+## Phase 18: Documentation, Portfolio Presentation and Final Audit — `PASSED`
+- [x] Author comprehensive portfolio `README.md` and complete `docs/` suite (`DATA_COLLECTION.md`, `MODEL_METHODOLOGY.md`, `API_DOCUMENTATION.md`, `LIMITATIONS.md`, etc.)
+- [x] Conduct 10-point final project audit across provenance, leakage, metrics, API, UI, tests, and git history
+- [x] Author `FINAL_PROJECT_REPORT.md` and `PHASE_18_REPORT.md`

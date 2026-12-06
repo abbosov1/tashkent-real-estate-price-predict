@@ -2,6 +2,12 @@
 
 All notable architectural, data, modeling, API, frontend, and QA changes to **Tashkent Real Estate Price Prediction** are documented in this file.
 
+## [1.0.0-phase16-18] - 2026-12-06
+### Added
+- Completed Phase 16 full-system QA & security audit (`reports/final_qa_report.md`, `50` passing `pytest` tests, `0` `ruff` errors, `0` `mypy` errors across `85` source files).
+- Completed Phase 17 production containerization & supervisor startup (`Dockerfile`, `.dockerignore`, `scripts/start_production.sh`, `docs/DEPLOYMENT.md`).
+- Completed Phase 18 portfolio documentation (`README.md`, `docs/{DATA_COLLECTION.md,MODEL_METHODOLOGY.md,LIMITATIONS.md}`, `FINAL_PROJECT_REPORT.md`, and all 19 phase reports `PHASE_00_REPORT.md`..`PHASE_18_REPORT.md`).
+
 ## [0.16.0-phase15] - 2026-12-06
 ### Added
 - Built 5-page Streamlit product application (`frontend/streamlit_app/app.py`, `api_client.py`, `styles.py`, `data_views.py`), captured live headless Chrome screenshots (`docs/screenshots/`), and verified headless `AppTest` navigation & live FastAPI integration (`tests/test_phase15_frontend.py`).
