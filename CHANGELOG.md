@@ -2,6 +2,11 @@
 
 All notable architectural, data, modeling, API, frontend, and QA changes to **Tashkent Real Estate Price Prediction** are documented in this file.
 
+## [0.6.0-phase5] - 2026-12-06
+### Added
+- Implemented `src/data/dataset_builder.py`, `scripts/run_dataset_builder.py`, `docs/DATA_DICTIONARY.md`, `reports/leakage_audit_report.md`, and `data/processed/modeling_dataset.parquet` (`v1.0.0`, `SHA-256: 8b753bf70ac2...`).
+- Verified formal zero-leakage audit (`tests/test_phase05_dataset.py`).
+
 ## [0.5.0-phase4] - 2026-12-06
 ### Added
 - Implemented `src/data/eda.py` and `scripts/build_eda_notebook.py`; generated 10 publication-grade charts in `reports/figures/eda/`, `data/reports/eda_summary.json`, `reports/eda_report.md`, and executed `notebooks/01_exploratory_data_analysis.ipynb`.

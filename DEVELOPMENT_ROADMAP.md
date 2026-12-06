@@ -41,13 +41,13 @@ Status Legend: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `TESTING` | `PASSED` 
 - [x] Author plain-English findings and leakage/bias notes in `reports/eda_report.md`
 - [x] Verify notebook execution & chart artifacts and generate `PHASE_04_REPORT.md`
 
-## Phase 5: Dataset Design and Modeling Readiness — `IN_PROGRESS`
-- [ ] Define target (`price_usd`) and inference-time-available feature schema
-- [ ] Perform formal data leakage audit excluding IDs, URLs, timestamps, and price-derived fields
-- [ ] Create reproducible dataset builder, `docs/DATA_DICTIONARY.md`, and modeling Parquet dataset with SHA-256 checksum
-- [ ] Run schema & leakage unit tests and generate `PHASE_05_REPORT.md`
+## Phase 5: Dataset Design and Modeling Readiness — `PASSED`
+- [x] Define target (`price_usd`) and inference-time-available feature schema
+- [x] Perform formal data leakage audit excluding IDs, URLs, timestamps, and price-derived fields
+- [x] Create reproducible dataset builder, `docs/DATA_DICTIONARY.md`, and modeling Parquet dataset with SHA-256 checksum
+- [x] Run schema & leakage unit tests and generate `PHASE_05_REPORT.md`
 
-## Phase 6: Train / Validation / Test Splitting — `NOT_STARTED`
+## Phase 6: Train / Validation / Test Splitting — `IN_PROGRESS`
 - [ ] Implement `src/data/splitter.py` supporting group-aware duplicate cluster isolation, temporal split analysis, and geographic holdout analysis
 - [ ] Lock untouched final test partition for Phase 10
 - [ ] Author `reports/data_split_report.md`

@@ -1,0 +1,131 @@
+{
+  "dataset_version": "v1.0.0",
+  "created_at": "2026-12-06T12:19:02.256327+00:00",
+  "source_cleaned_parquet": "cleaned_listings.parquet",
+  "output_parquet": "data/processed/modeling_dataset.parquet",
+  "sha256": "8b753bf70ac2677297e16d0e38936bcf2f0f61c8f83982de07bd3b6a0f705cea",
+  "row_count": 1995,
+  "unique_property_groups": 1765,
+  "target": {
+    "name": "price_usd",
+    "unit": "USD",
+    "dtype": "float64",
+    "min": 24000.0,
+    "median": 89870.0,
+    "mean": 110276.18,
+    "max": 2200000.0
+  },
+  "features": {
+    "all": [
+      "area",
+      "rooms",
+      "floor",
+      "total_floors",
+      "latitude",
+      "longitude",
+      "district",
+      "building_type",
+      "property_type",
+      "condition"
+    ],
+    "numeric": [
+      "area",
+      "rooms",
+      "floor",
+      "total_floors",
+      "latitude",
+      "longitude"
+    ],
+    "categorical": [
+      "district",
+      "building_type",
+      "property_type",
+      "condition"
+    ],
+    "supported_districts": [
+      "Bektemir",
+      "Chilonzor",
+      "Mirabad",
+      "Mirzo Ulugbek",
+      "Olmazor",
+      "Sergeli",
+      "Shayxontohur",
+      "Uchtepa",
+      "Yakkasaroy",
+      "Yangihayot",
+      "Yashnobod",
+      "Yunusobod"
+    ],
+    "supported_building_types": [
+      "New building",
+      "Secondary",
+      "Unknown"
+    ],
+    "supported_property_types": [
+      "Apartment",
+      "House",
+      "Townhouse"
+    ],
+    "supported_conditions": [
+      "Cosmetic / Good",
+      "Euro / Modern",
+      "Needs renovation",
+      "Shell / Rough finish",
+      "Unknown"
+    ]
+  },
+  "split_metadata_columns": [
+    "property_group_id",
+    "published_at",
+    "source"
+  ],
+  "leakage_audit": {
+    "passed": true,
+    "target_column": "price_usd",
+    "feature_columns": [
+      "area",
+      "rooms",
+      "floor",
+      "total_floors",
+      "latitude",
+      "longitude",
+      "district",
+      "building_type",
+      "property_type",
+      "condition"
+    ],
+    "numeric_features": [
+      "area",
+      "rooms",
+      "floor",
+      "total_floors",
+      "latitude",
+      "longitude"
+    ],
+    "categorical_features": [
+      "district",
+      "building_type",
+      "property_type",
+      "condition"
+    ],
+    "split_metadata_columns_excluded_from_X": [
+      "property_group_id",
+      "published_at",
+      "source"
+    ],
+    "overlapping_forbidden_columns": [],
+    "missing_feature_columns": [],
+    "suspicious_near_unity_correlations": [],
+    "excluded_raw_columns": [
+      "listing_id",
+      "listing_url",
+      "title",
+      "price",
+      "currency",
+      "price_uzs",
+      "collected_at",
+      "description",
+      "source_hash"
+    ]
+  }
+}
