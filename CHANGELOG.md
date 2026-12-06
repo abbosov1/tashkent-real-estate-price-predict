@@ -2,6 +2,12 @@
 
 All notable architectural, data, modeling, API, frontend, and QA changes to **Tashkent Real Estate Price Prediction** are documented in this file.
 
+## [0.14.0-phase13] - 2026-12-06
+### Added
+- Implemented `src/inference/{validation.py,model_loader.py,output_formatter.py,predictor.py}` and `scripts/run_phase13_export_artifacts.py`.
+- Exported versioned `v1.0.0` production artifacts (`champion_model_v1.0.0.joblib`, `uncertainty_calibrator_v1.0.0.joblib`, `feature_engineer_v1.0.0.joblib`, `model_metadata.json`) with pre-deserialization SHA-256 tamper protection.
+- Added `tests/test_phase13_inference.py` verifying training-serving parity, key-order invariance, and tamper rejection.
+
 ## [0.13.0-phase12] - 2026-12-06
 ### Added
 - Implemented `src/models/uncertainty.py` (`CalibratedUncertaintyPredictor` — locally-adaptive Split Conformal Prediction in log-price space calibrated on `val.parquet` + $k$-NN density & completeness reliability scoring).

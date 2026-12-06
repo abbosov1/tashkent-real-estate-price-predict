@@ -1,0 +1,105 @@
+{
+  "model_version": "1.0.0",
+  "model_name": "CatBoost Regressor (Tuned)",
+  "model_family": "CatBoost Regressor",
+  "hyperparameters": {
+    "iterations": 684,
+    "learning_rate": 0.07215964178207647,
+    "depth": 7,
+    "l2_leaf_reg": 7.293696705370003,
+    "subsample": 0.7051461235739506,
+    "random_strength": 2.7652378632447703
+  },
+  "exported_at": "2026-12-06T16:15:22.602605+00:00",
+  "git_commit": "fbef829",
+  "random_seed": 42,
+  "dataset_version": "v1.0.0",
+  "training_dataset_sha256": "8b753bf70ac2677297e16d0e38936bcf2f0f61c8f83982de07bd3b6a0f705cea",
+  "train_rows": 1394,
+  "calibration_rows": 300,
+  "feature_order": [
+    "area",
+    "rooms",
+    "floor",
+    "total_floors",
+    "latitude",
+    "longitude",
+    "district",
+    "building_type",
+    "property_type",
+    "condition"
+  ],
+  "supported_districts": [
+    "Bektemir",
+    "Chilonzor",
+    "Mirabad",
+    "Mirzo Ulugbek",
+    "Olmazor",
+    "Sergeli",
+    "Shayxontohur",
+    "Uchtepa",
+    "Yakkasaroy",
+    "Yangihayot",
+    "Yashnobod",
+    "Yunusobod"
+  ],
+  "supported_building_types": [
+    "New building",
+    "Secondary",
+    "Unknown"
+  ],
+  "supported_property_types": [
+    "Apartment",
+    "House",
+    "Townhouse"
+  ],
+  "supported_conditions": [
+    "Cosmetic / Good",
+    "Euro / Modern",
+    "Needs renovation",
+    "Shell / Rough finish",
+    "Unknown"
+  ],
+  "exchange_rate": {
+    "usd_to_uzs": 12084.47,
+    "official_date": "05.12.2026",
+    "source": "Central Bank of Uzbekistan"
+  },
+  "validation_metrics": {
+    "mae_usd": 21987.32,
+    "rmse_usd": 86381.36,
+    "r2": 0.3749,
+    "medae_usd": 7999.9,
+    "mape_pct": 14.54,
+    "mdape_pct": 8.59,
+    "within_10pct": 55.67,
+    "within_15pct": 66.33,
+    "within_20pct": 78.33
+  },
+  "test_metrics": {
+    "mae_usd": 20480.22,
+    "rmse_usd": 100171.29,
+    "r2": 0.4435,
+    "medae_usd": 7342.58,
+    "mape_pct": 13.62,
+    "mdape_pct": 8.28,
+    "within_10pct": 57.48,
+    "within_15pct": 70.43,
+    "within_20pct": 79.73
+  },
+  "uncertainty_calibration": {
+    "methodology": "Locally-Adaptive Split Conformal Prediction in log-price space calibrated on val.parquet (n=300)",
+    "test_coverage_80_pct": 82.06,
+    "test_coverage_90_pct": 90.37,
+    "median_width_80_usd": 28074.69,
+    "median_width_90_usd": 40693.2
+  },
+  "artifacts": {
+    "model_relpath": "models/champion_model_v1.0.0.joblib",
+    "model_sha256": "c97ad842f8e7c3371786890fec46d0c8e5f9488c34e529c573044bf521f5f12c",
+    "uncertainty_relpath": "models/uncertainty_calibrator_v1.0.0.joblib",
+    "uncertainty_sha256": "58d3f7775e2247176fe51c4d54d5946a8a7328dd7fb93b67a5a2d1c005fdfdba",
+    "preprocessor_relpath": "preprocessing/feature_engineer_v1.0.0.joblib",
+    "preprocessor_sha256": "f970b8b31570430fbc5a84c32a1884376cb681f0ffbee74bb49ef3ece2a0e5df"
+  }
+}

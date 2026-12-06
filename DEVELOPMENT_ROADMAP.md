@@ -87,13 +87,13 @@ Status Legend: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `TESTING` | `PASSED` 
 - [x] Implement feature-completeness & training-density reliability scoring
 - [x] Run calibration tests and generate `PHASE_12_REPORT.md`
 
-## Phase 13: Model Artifacts and Inference Pipeline — `IN_PROGRESS`
-- [ ] Export versioned model, preprocessor, calibrator, schema, and SHA-256 metadata to `artifacts/`
-- [ ] Implement `src/inference/{validation.py,model_loader.py,predictor.py,output_formatter.py}`
-- [ ] Verify training-inference parity and strict input rejection on invalid payloads
-- [ ] Run inference pipeline tests and generate `PHASE_13_REPORT.md`
+## Phase 13: Model Artifacts and Inference Pipeline — `PASSED`
+- [x] Export versioned model, preprocessor, calibrator, schema, and SHA-256 metadata to `artifacts/`
+- [x] Implement `src/inference/{validation.py,model_loader.py,predictor.py,output_formatter.py}`
+- [x] Verify training-inference parity and strict input rejection on invalid payloads
+- [x] Run inference pipeline tests and generate `PHASE_13_REPORT.md`
 
-## Phase 14: FastAPI Backend Development — `NOT_STARTED`
+## Phase 14: FastAPI Backend Development — `IN_PROGRESS`
 - [ ] Implement `backend/app/` with `GET /health`, `GET /model/info`, `POST /predict`, `POST /predict/batch`, and `GET /districts`
 - [ ] Configure Pydantic v2 schemas, restricted CORS, structured logging, and sanitized error handling
 - [ ] Write comprehensive `backend/tests/` suite using `httpx` / `TestClient`
