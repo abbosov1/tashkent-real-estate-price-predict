@@ -21,7 +21,7 @@ class RealEstateAPIClient:
     """Thin typed HTTPX client for the Tashkent Real Estate FastAPI service."""
 
     def __init__(self, base_url: str | None = None, timeout: float = 10.0) -> None:
-        raw_url = base_url or os.getenv("BACKEND_API_URL", "http://127.0.0.1:8000")
+        raw_url = str(base_url or os.getenv("BACKEND_API_URL") or "http://127.0.0.1:8000")
         self.base_url = raw_url.rstrip("/")
         self.timeout = timeout
 

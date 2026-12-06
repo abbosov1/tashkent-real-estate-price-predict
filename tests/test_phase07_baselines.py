@@ -7,7 +7,13 @@ import json
 import numpy as np
 import pandas as pd
 
-from src.config import DATA_REPORTS_DIR, FIGURES_DIR, METADATA_ARTIFACT_DIR, PROCESSED_DATA_DIR, REPORTS_DIR
+from src.config import (
+    DATA_REPORTS_DIR,
+    FIGURES_DIR,
+    METADATA_ARTIFACT_DIR,
+    PROCESSED_DATA_DIR,
+    REPORTS_DIR,
+)
 from src.data.dataset_builder import MODEL_FEATURES, NUMERIC_FEATURES, TARGET_COLUMN
 from src.models.baselines import build_baseline_pipelines
 

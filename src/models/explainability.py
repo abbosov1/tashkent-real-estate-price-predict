@@ -125,53 +125,47 @@ def run_explainability_analysis(
         n_repeats=8,
         random_state=RANDOM_SEED,
     )
-    perm_rows = sorted(
-        [
-            {
-                "feature": feat,
-                "mae_increase_usd": round(float(perm.importances_mean[i]), 2),
-                "mae_increase_std_usd": round(float(perm.importances_std[i]), 2),
-            }
-            for i, feat in enumerate(MODEL_FEATURES)
-        ],
-        key=lambda x: x["mae_increase_usd"],
-        reverse=True,
-    )
+    perm_unsorted: list[dict[str, Any]] = [
+        {
+            "feature": feat,
+            "mae_increase_usd": round(float(perm.importances_mean[i]), 2),
+            "mae_increase_std_usd": round(float(perm.importances_std[i]), 2),
+        }
+        for i, feat in enumerate(MODEL_FEATURES)
+    ]
+    perm_rows = sorted(perm_unsorted, key=lambda x: float(x["mae_increase_usd"]), reverse=True)
 
     # 2. Exact TreeSHAP on Test set across all 27 engineered features
     shap_vals, base_val_log, X_test_eng = compute_exact_shap_matrix(model, X_test)
     eng_cols = list(X_test_eng.columns)
     mean_abs_shap = np.mean(np.abs(shap_vals), axis=0)
-    shap_global_rows = sorted(
-        [
-            {
-                "engineered_feature": eng_cols[i],
-                "mean_abs_shap_log": round(float(mean_abs_shap[i]), 5),
-                "approx_multiplicative_swing_pct": round(float((np.exp(mean_abs_shap[i]) - 1.0) * 100.0), 2),
-            }
-            for i in range(len(eng_cols))
-        ],
-        key=lambda x: x["mean_abs_shap_log"],
-        reverse=True,
-    )
+    shap_unsorted: list[dict[str, Any]] = [
+        {
+            "engineered_feature": eng_cols[i],
+            "mean_abs_shap_log": round(float(mean_abs_shap[i]), 5),
+            "approx_multiplicative_swing_pct": round(float((np.exp(mean_abs_shap[i]) - 1.0) * 100.0), 2),
+        }
+        for i in range(len(eng_cols))
+    ]
+    shap_global_rows = sorted(shap_unsorted, key=lambda x: float(x["mean_abs_shap_log"]), reverse=True)
 
     # 3. Native feature importance where exposed
     if isinstance(model, CatBoostNativeLogRegressor):
         nat_imp = model.model_.get_feature_importance()
-        native_rows = sorted(
-            [{"engineered_feature": eng_cols[i], "native_importance": round(float(nat_imp[i]), 3)} for i in range(len(eng_cols))],
-            key=lambda x: x["native_importance"],
-            reverse=True,
-        )
+        nat_unsorted: list[dict[str, Any]] = [
+            {"engineered_feature": eng_cols[i], "native_importance": round(float(nat_imp[i]), 3)}
+            for i in range(len(eng_cols))
+        ]
+        native_rows = sorted(nat_unsorted, key=lambda x: float(x["native_importance"]), reverse=True)
     else:
         reg = model.pipeline_.named_steps["reg"]
         if hasattr(reg, "feature_importances_"):
             nat_imp = reg.feature_importances_
-            native_rows = sorted(
-                [{"engineered_feature": eng_cols[i], "native_importance": round(float(nat_imp[i]), 4)} for i in range(len(eng_cols))],
-                key=lambda x: x["native_importance"],
-                reverse=True,
-            )
+            nat_unsorted2: list[dict[str, Any]] = [
+                {"engineered_feature": eng_cols[i], "native_importance": round(float(nat_imp[i]), 4)}
+                for i in range(len(eng_cols))
+            ]
+            native_rows = sorted(nat_unsorted2, key=lambda x: float(x["native_importance"]), reverse=True)
         else:
             native_rows = [
                 {"engineered_feature": r["engineered_feature"], "native_importance": r["mean_abs_shap_log"]}

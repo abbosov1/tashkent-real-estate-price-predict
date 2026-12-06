@@ -98,7 +98,7 @@ def run_hyperparameter_optimization(
     # 1. Optimize CatBoost Regressor
     # ------------------------------------------------------------------
     def cb_objective(trial: optuna.Trial) -> float:
-        params = {
+        params: dict[str, Any] = {
             "iterations": trial.suggest_int("iterations", 700, 1500, step=200),
             "learning_rate": trial.suggest_float("learning_rate", 0.025, 0.085, log=True),
             "depth": trial.suggest_int("depth", 4, 8),

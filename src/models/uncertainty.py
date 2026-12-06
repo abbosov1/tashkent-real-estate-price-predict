@@ -126,7 +126,7 @@ class CalibratedUncertaintyPredictor(BaseEstimator):
     def predict_intervals(
         self,
         X: pd.DataFrame,
-        point_preds_usd: np.ndarray,
+        point_preds_usd: np.ndarray | list[float],
     ) -> dict[str, np.ndarray]:
         """Compute calibrated 80% and 90% USD prediction intervals."""
         scales = np.maximum(self.spread_pipeline_.predict(X[list(MODEL_FEATURES)]), self.min_scale)
@@ -278,7 +278,7 @@ def run_uncertainty_calibration_and_audit(
     cov_80 = round(float(eval_df["covered_80"].mean() * 100.0), 2)
     cov_90 = round(float(eval_df["covered_90"].mean() * 100.0), 2)
 
-    by_dist = []
+    by_dist: list[dict[str, Any]] = []
     for dname, sub in eval_df.groupby("district"):
         by_dist.append(
             {
@@ -290,7 +290,7 @@ def run_uncertainty_calibration_and_audit(
                 "median_width_90_usd": round(float(sub["width_90_usd"].median()), 0),
             }
         )
-    by_dist.sort(key=lambda r: r["count"], reverse=True)
+    by_dist.sort(key=lambda r: int(r["count"]), reverse=True)
 
     by_seg = []
     for sname, sub in eval_df.groupby("price_segment", observed=False):
