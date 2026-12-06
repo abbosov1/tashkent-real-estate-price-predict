@@ -1,0 +1,177 @@
+{
+  "total_records": 1995,
+  "unique_property_groups": 1765,
+  "num_sources": 2,
+  "num_districts": 12,
+  "median_price_usd": 89870.0,
+  "mean_price_usd": 110276.18,
+  "std_price_usd": 105775.24,
+  "median_price_per_sqm_usd": 1471.7,
+  "mean_price_per_sqm_usd": 1561.44,
+  "median_area_sqm": 64.0,
+  "mean_area_sqm": 72.06,
+  "highest_median_ppsqm_district": "Yakkasaroy",
+  "lowest_median_ppsqm_district": "Yangihayot",
+  "highest_median_total_price_district": "Yakkasaroy",
+  "lowest_median_total_price_district": "Sergeli",
+  "spearman_area_vs_price": 0.7759,
+  "spearman_rooms_vs_price": 0.6918,
+  "district_summary": [
+    {
+      "district": "Yakkasaroy",
+      "count": 123,
+      "median_price_usd": 135000.0,
+      "mean_price_usd": 159597.94,
+      "median_ppsqm_usd": 1812.5,
+      "median_area_sqm": 71.35
+    },
+    {
+      "district": "Mirabad",
+      "count": 287,
+      "median_price_usd": 115000.0,
+      "mean_price_usd": 134286.38,
+      "median_ppsqm_usd": 1666.67,
+      "median_area_sqm": 67.15
+    },
+    {
+      "district": "Shayxontohur",
+      "count": 49,
+      "median_price_usd": 115000.0,
+      "mean_price_usd": 162203.47,
+      "median_ppsqm_usd": 1564.36,
+      "median_area_sqm": 70.0
+    },
+    {
+      "district": "Mirzo Ulugbek",
+      "count": 449,
+      "median_price_usd": 91000.0,
+      "mean_price_usd": 119167.0,
+      "median_ppsqm_usd": 1513.95,
+      "median_area_sqm": 60.0
+    },
+    {
+      "district": "Yunusobod",
+      "count": 160,
+      "median_price_usd": 105000.0,
+      "mean_price_usd": 128771.7,
+      "median_ppsqm_usd": 1442.77,
+      "median_area_sqm": 72.0
+    },
+    {
+      "district": "Yashnobod",
+      "count": 556,
+      "median_price_usd": 77500.0,
+      "mean_price_usd": 89165.49,
+      "median_ppsqm_usd": 1379.3,
+      "median_area_sqm": 58.0
+    },
+    {
+      "district": "Chilonzor",
+      "count": 79,
+      "median_price_usd": 72500.0,
+      "mean_price_usd": 84435.44,
+      "median_ppsqm_usd": 1375.0,
+      "median_area_sqm": 54.31
+    },
+    {
+      "district": "Uchtepa",
+      "count": 37,
+      "median_price_usd": 69000.0,
+      "mean_price_usd": 84465.14,
+      "median_ppsqm_usd": 1307.69,
+      "median_area_sqm": 54.0
+    },
+    {
+      "district": "Bektemir",
+      "count": 137,
+      "median_price_usd": 80231.0,
+      "mean_price_usd": 76020.01,
+      "median_ppsqm_usd": 1296.48,
+      "median_area_sqm": 67.83
+    },
+    {
+      "district": "Olmazor",
+      "count": 36,
+      "median_price_usd": 93500.0,
+      "mean_price_usd": 107303.75,
+      "median_ppsqm_usd": 1269.09,
+      "median_area_sqm": 72.0
+    },
+    {
+      "district": "Sergeli",
+      "count": 55,
+      "median_price_usd": 67500.0,
+      "mean_price_usd": 75263.88,
+      "median_ppsqm_usd": 1068.97,
+      "median_area_sqm": 60.0
+    },
+    {
+      "district": "Yangihayot",
+      "count": 27,
+      "median_price_usd": 67900.0,
+      "mean_price_usd": 73481.48,
+      "median_ppsqm_usd": 1036.04,
+      "median_area_sqm": 66.0
+    }
+  ],
+  "apartment_building_type_summary": [
+    {
+      "building_type": "New building",
+      "count": 1471,
+      "median_price_usd": 87459.0,
+      "median_ppsqm_usd": 1466.67,
+      "median_area_sqm": 61.03
+    },
+    {
+      "building_type": "Secondary",
+      "count": 458,
+      "median_price_usd": 100000.0,
+      "median_ppsqm_usd": 1512.58,
+      "median_area_sqm": 67.0
+    }
+  ],
+  "condition_summary": [
+    {
+      "condition": "Euro / Modern",
+      "count": 651,
+      "median_price_usd": 99000.0,
+      "median_ppsqm_usd": 1622.64
+    },
+    {
+      "condition": "Shell / Rough finish",
+      "count": 527,
+      "median_price_usd": 91430.0,
+      "median_ppsqm_usd": 1511.3
+    },
+    {
+      "condition": "Unknown",
+      "count": 238,
+      "median_price_usd": 90000.0,
+      "median_ppsqm_usd": 1381.94
+    },
+    {
+      "condition": "Cosmetic / Good",
+      "count": 490,
+      "median_price_usd": 76973.0,
+      "median_ppsqm_usd": 1373.61
+    },
+    {
+      "condition": "Needs renovation",
+      "count": 89,
+      "median_price_usd": 79000.0,
+      "median_ppsqm_usd": 1276.85
+    }
+  ],
+  "generated_charts": [
+    "01_price_histogram.png",
+    "02_price_boxplot.png",
+    "03_price_per_sqm_distribution.png",
+    "04_district_price_comparison.png",
+    "05_area_vs_price_scatter.png",
+    "06_rooms_vs_price.png",
+    "07_building_type_comparison.png",
+    "08_correlation_heatmap.png",
+    "09_missing_values_chart.png",
+    "10_geographic_price_map.png"
+  ]
+}

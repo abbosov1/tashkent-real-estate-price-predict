@@ -76,10 +76,13 @@ def normalize_property_type(raw_value: str | None) -> str:
     low = raw_value.lower()
     if any(k in low for k in ("таунхаус", "townhouse")):
         return "Townhouse"
-    if any(k in low for k in ("дом", "коттедж", "дача", "участ", "house", "cottage", "hovli", "dacha")):
-        return "House"
-    if any(k in low for k in ("квартир", "студи", "комнат", "flat", "apartment", "kvartira")):
+    # Check apartment tokens before house tokens so 'newhousesflats' / 'newhouse flat' map to Apartment
+    if any(k in low for k in ("квартир", "апартамент", "студи", "комнат", "flat", "apartment", "kvartira")):
         return "Apartment"
+    if any(k in low for k in ("дом", "коттедж", "дача", "участ", "cottage", "hovli", "dacha")) or re.search(
+        r"\bhouses?\b", low
+    ):
+        return "House"
     return "Other"
 
 

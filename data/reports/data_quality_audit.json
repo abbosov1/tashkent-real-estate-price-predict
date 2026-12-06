@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T12:10:22.738030+00:00",
+  "generated_at": "2026-12-06T12:15:51.621658+00:00",
   "exchange_rate_usd_to_uzs": 12084.47,
   "before_cleaning": {
     "row_count": 2160,
@@ -144,6 +144,6 @@
     "categorical_features": "Explicit 'Unknown' category assigned when condition or building_type is unavailable.",
     "coordinates": "Never invented; missing coordinates handled via district-centroid fallback fit strictly on training data or missingness indicator."
   },
-  "cleaned_parquet_sha256": "1036525dd7fa1bd7d01246cf4e09dffb56da189ae1f22f11e112ed5bf001dea7",
+  "cleaned_parquet_sha256": "3b4cab90a3c506f9a1de7b15f4b2190932f3b66893a13739db303c643ce4b35b",
   "exchange_rate_official_date": "05.12.2026"
 }

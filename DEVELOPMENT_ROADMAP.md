@@ -35,13 +35,13 @@ Status Legend: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `TESTING` | `PASSED` 
 - [x] Produce missingness, outlier, before/after comparison, and rejected-records reports
 - [x] Run data cleaning tests and generate `PHASE_03_REPORT.md`
 
-## Phase 4: Exploratory Data Analysis — `IN_PROGRESS`
-- [ ] Build and execute `notebooks/01_exploratory_data_analysis.ipynb` on real cleaned data
-- [ ] Generate >=10 publication-grade charts covering price, area, districts, rooms, building types, correlations, missingness, and geography
-- [ ] Author plain-English findings and leakage/bias notes in `reports/eda_report.md`
-- [ ] Verify notebook execution & chart artifacts and generate `PHASE_04_REPORT.md`
+## Phase 4: Exploratory Data Analysis — `PASSED`
+- [x] Build and execute `notebooks/01_exploratory_data_analysis.ipynb` on real cleaned data
+- [x] Generate >=10 publication-grade charts covering price, area, districts, rooms, building types, correlations, missingness, and geography
+- [x] Author plain-English findings and leakage/bias notes in `reports/eda_report.md`
+- [x] Verify notebook execution & chart artifacts and generate `PHASE_04_REPORT.md`
 
-## Phase 5: Dataset Design and Modeling Readiness — `NOT_STARTED`
+## Phase 5: Dataset Design and Modeling Readiness — `IN_PROGRESS`
 - [ ] Define target (`price_usd`) and inference-time-available feature schema
 - [ ] Perform formal data leakage audit excluding IDs, URLs, timestamps, and price-derived fields
 - [ ] Create reproducible dataset builder, `docs/DATA_DICTIONARY.md`, and modeling Parquet dataset with SHA-256 checksum

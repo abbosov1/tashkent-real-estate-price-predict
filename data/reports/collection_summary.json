@@ -1,6 +1,6 @@
 {
-  "collection_started_at": "2026-12-06T12:06:06.478143+00:00",
-  "collection_finished_at": "2026-12-06T12:08:39.178011+00:00",
+  "collection_started_at": "2026-12-06T12:15:46.187933+00:00",
+  "collection_finished_at": "2026-12-06T12:15:46.572107+00:00",
   "exchange_rate": {
     "usd_to_uzs": 12084.47,
     "official_date": "05.12.2026",
@@ -131,5 +131,5 @@
     }
   },
   "output_parquet": "data/interim/collected_listings.parquet",
-  "output_sha256": "32ae193e2f5eaee539ad5deaca184d99127d8c2c6c9e62e67107a32cc9af5530"
+  "output_sha256": "9d029d8aadb0c269ad80737c26c9c4939ae82e6e1980ccd675fee61fcdc141f0"
 }

@@ -230,6 +230,8 @@ def test_resumable_checkpoint_roundtrip(tmp_path: Path) -> None:
     assert "https://example.org/p1" in col_resumed.load_checkpoint()["completed_urls"]
     assert normalize_building_type("Новостройка") == "New building"
     assert normalize_property_type("Таунхаус") == "Townhouse"
+    assert normalize_property_type("квартиры flat newhousesflats") == "Apartment"
+    assert normalize_property_type("Дома и коттеджи housesale") == "House"
     assert normalize_condition("Черновая отделка") == "Shell / Rough finish"
     assert AccessRestrictionError is not None
 

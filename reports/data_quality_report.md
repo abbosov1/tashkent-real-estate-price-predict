@@ -1,8 +1,8 @@
 # Data Quality Audit and Cleaning Report
 
-- **Generated At**: `2026-12-06T12:10:22.738030+00:00`
+- **Generated At**: `2026-12-06T12:15:51.621658+00:00`
 - **Official Exchange Rate**: `1 USD = 12084.47 UZS` (Central Bank of Uzbekistan, `05.12.2026`)
-- **Cleaned Dataset Checksum (`SHA-256`)**: `1036525dd7fa1bd7d01246cf4e09dffb56da189ae1f22f11e112ed5bf001dea7`
+- **Cleaned Dataset Checksum (`SHA-256`)**: `3b4cab90a3c506f9a1de7b15f4b2190932f3b66893a13739db303c643ce4b35b`
 
 ## 1. Before vs After Comparison
 

@@ -2,6 +2,13 @@
 
 All notable architectural, data, modeling, API, frontend, and QA changes to **Tashkent Real Estate Price Prediction** are documented in this file.
 
+## [0.5.0-phase4] - 2026-12-06
+### Added
+- Implemented `src/data/eda.py` and `scripts/build_eda_notebook.py`; generated 10 publication-grade charts in `reports/figures/eda/`, `data/reports/eda_summary.json`, `reports/eda_report.md`, and executed `notebooks/01_exploratory_data_analysis.ipynb`.
+- Added `tests/test_phase04_eda.py`.
+### Fixed
+- Fixed substring order in `src/data_collection/normalizer.py` (`normalize_property_type`) so Etagi `newhousesflats` new-build apartments map to `Apartment` (`1,929` apartments, `61` houses, `5` townhouses) rather than `House`.
+
 ## [0.4.0-phase3] - 2026-12-06
 ### Added
 - Implemented `src/data/cleaner.py` and `scripts/run_cleaning.py` with multi-stage spatial/field deduplication, Union-Find `property_group_id` clustering for relisted properties, CBU currency verification, domain validation, source-stratified missingness audit, and luxury-preserving outlier diagnostics.
