@@ -11,7 +11,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from frontend.streamlit_app.api_client import BackendClientError, RealEstateAPIClient
-from frontend.streamlit_app.data_views import load_json_report
+from frontend.streamlit_app.data_views import load_json_report, load_spatial_listings
 from frontend.streamlit_app.i18n import (
     BUILDING_TYPE_LABELS,
     CONDITION_LABELS,
@@ -110,10 +110,10 @@ def render_home_page(
         unsafe_allow_html=True,
     )
 
-    total_rec = eda.get("total_records", 1995)
-    unique_grp = eda.get("unique_property_groups", 1765)
-    med_price = eda.get("median_price_usd", 89870)
-    med_ppsqm = eda.get("median_price_per_sqm_usd", 1472)
+    total_rec = eda.get("total_records", 3133)
+    unique_grp = eda.get("unique_property_groups", 2632)
+    med_price = eda.get("median_price_usd", 95000)
+    med_ppsqm = eda.get("median_price_per_sqm_usd", 1474)
 
     c1, c2, c3, c4 = st.columns(4)
     c1.markdown(
@@ -325,30 +325,81 @@ def render_predictor_page(
                 use_container_width=True,
             )
 
-        # Show interactive location pin map on left column below form
-        pin_lat = float(lat_val) if use_coords else DISTRICT_COORDS.get(district, (41.3111, 69.2797))[0]
-        pin_lon = float(lon_val) if use_coords else DISTRICT_COORDS.get(district, (41.3111, 69.2797))[1]
-        pin_df = pd.DataFrame(
-            [
-                {
-                    "lat": pin_lat,
-                    "lon": pin_lon,
-                    "label": label_for(DISTRICT_LABELS, district, lang),
-                }
-            ]
+        # Sync form state on submit so preset & pin map stay aligned
+        if submitted:
+            st.session_state["p_district"] = district
+            st.session_state["p_prop_type"] = property_type
+            st.session_state["p_bldg_type"] = building_type
+            st.session_state["p_condition"] = condition
+            st.session_state["p_area"] = float(area)
+            st.session_state["p_rooms"] = int(rooms)
+            st.session_state["p_floor"] = int(floor)
+            st.session_state["p_total_floors"] = int(total_floors)
+
+        # Show interactive location pin map on left column below form (explicit center + plain Python lists)
+        pin_lat = float(lat_val) if use_coords else float(DISTRICT_COORDS.get(district, (41.3111, 69.2797))[0])
+        pin_lon = float(lon_val) if use_coords else float(DISTRICT_COORDS.get(district, (41.3111, 69.2797))[1])
+        pin_label = label_for(DISTRICT_LABELS, district, lang)
+
+        ref_lats: list[float] = []
+        ref_lons: list[float] = []
+        ref_texts: list[str] = []
+        dist_summary_map = {str(r["district"]): r for r in eda.get("district_summary", [])}
+        for d_name, (d_lat, d_lon) in DISTRICT_COORDS.items():
+            if d_name == district and not use_coords:
+                continue
+            ref_lats.append(float(d_lat))
+            ref_lons.append(float(d_lon))
+            d_loc = label_for(DISTRICT_LABELS, d_name, lang)
+            d_pps = dist_summary_map.get(d_name, {}).get("median_ppsqm_usd")
+            ref_texts.append(f"{d_loc} (${d_pps:,.0f}/m²)" if d_pps else d_loc)
+
+        fig_pin = go.Figure()
+        if ref_lats:
+            fig_pin.add_trace(
+                go.Scattermap(
+                    lat=ref_lats,
+                    lon=ref_lons,
+                    mode="markers",
+                    marker={"size": 10, "color": "#0284c7", "opacity": 0.65},
+                    text=ref_texts,
+                    hovertemplate="<b>%{text}</b><extra></extra>",
+                    showlegend=False,
+                )
+            )
+        fig_pin.add_trace(
+            go.Scattermap(
+                lat=[pin_lat],
+                lon=[pin_lon],
+                mode="markers",
+                marker={"size": 34, "color": "#ef4444", "opacity": 0.28},
+                hoverinfo="skip",
+                showlegend=False,
+            )
         )
-        fig_pin = px.scatter_map(
-            pin_df,
-            lat="lat",
-            lon="lon",
-            hover_name="label",
-            zoom=11.2,
-            height=240,
+        fig_pin.add_trace(
+            go.Scattermap(
+                lat=[pin_lat],
+                lon=[pin_lon],
+                mode="markers+text",
+                marker={"size": 15, "color": "#dc2626"},
+                text=[pin_label],
+                textposition="top center",
+                textfont={"size": 12, "color": "#111827"},
+                hovertemplate=(
+                    f"<b>{pin_label}</b><br>Lat: {pin_lat:.5f}°N<br>Lon: {pin_lon:.5f}°E<extra></extra>"
+                ),
+                showlegend=False,
+            )
         )
-        fig_pin.update_traces(marker={"size": 15, "color": "#0f766e"})
         fig_pin.update_layout(
-            map_style="open-street-map",
-            margin={"l": 0, "r": 0, "t": 28, "b": 0},
+            map={
+                "style": "carto-voyager",
+                "center": {"lat": pin_lat, "lon": pin_lon},
+                "zoom": 11.8,
+            },
+            height=285,
+            margin={"l": 0, "r": 0, "t": 30, "b": 0},
             title={"text": tr(lang, "map_pin_title"), "font": {"size": 13}},
         )
         st.plotly_chart(fig_pin, use_container_width=True)
@@ -434,7 +485,7 @@ def render_predictor_page(
         badge_cls = "badge-high" if lvl == "High" else ("badge-moderate" if lvl == "Moderate" else "badge-low")
         st.markdown(
             f'<div class="val-banner"><span class="{badge_cls}">{lvl_loc}</span> '
-            f'<div style="margin-top:0.45rem;font-size:0.86rem;color:#334155;">'
+            f'<div class="val-banner-note">'
             f'{tr(lang, "disclaimer_note")} (Train district listings: <b>{rel["district_training_count"]}</b>)</div></div>',
             unsafe_allow_html=True,
         )
@@ -508,24 +559,134 @@ def render_market_explorer_page(eda: dict[str, Any], lang: str) -> None:
 
     dist_df = pd.DataFrame(eda["district_summary"]).copy()
     dist_df["district_loc"] = dist_df["district"].apply(lambda d: label_for(DISTRICT_LABELS, str(d), lang))
-    dist_df["lat"] = dist_df["district"].apply(lambda d: DISTRICT_COORDS.get(str(d), (41.31, 69.28))[0])
-    dist_df["lon"] = dist_df["district"].apply(lambda d: DISTRICT_COORDS.get(str(d), (41.31, 69.28))[1])
+    dist_df["lat"] = dist_df["district"].apply(lambda d: float(DISTRICT_COORDS.get(str(d), (41.31, 69.28))[0]))
+    dist_df["lon"] = dist_df["district"].apply(lambda d: float(DISTRICT_COORDS.get(str(d), (41.31, 69.28))[1]))
 
-    fig_map = px.scatter_map(
-        dist_df,
-        lat="lat",
-        lon="lon",
-        size="count",
-        color="median_ppsqm_usd",
-        hover_name="district_loc",
-        hover_data={"median_price_usd": ":$,.0f", "median_ppsqm_usd": ":$,.0f", "count": True, "lat": False, "lon": False},
-        color_continuous_scale="Viridis",
-        size_max=34,
-        zoom=10.4,
-        height=440,
-        title=tr(lang, "exp_map_title"),
+    spatial_df = load_spatial_listings()
+    tb1, tb2 = st.columns([2.2, 1.2])
+    mode_options = ["districts", "points"] if not spatial_df.empty else ["districts"]
+    with tb1:
+        map_mode = st.radio(
+            tr(lang, "map_mode_label"),
+            options=mode_options,
+            format_func=lambda m: (
+                tr(lang, "map_mode_districts")
+                if m == "districts"
+                else f"{tr(lang, 'map_mode_points')} ({len(spatial_df):,})"
+            ),
+            horizontal=True,
+            key="market_map_mode",
+        )
+    with tb2:
+        style_map = {
+            "Carto Voyager (HD)": "carto-voyager",
+            "OpenStreetMap": "open-street-map",
+            "Carto Dark": "carto-darkmatter",
+        }
+        style_choice = st.selectbox(
+            tr(lang, "map_style_label"),
+            options=list(style_map.keys()),
+            index=0,
+            key="market_map_style",
+        )
+    chosen_style = style_map[style_choice]
+    text_color = "#f8fafc" if chosen_style == "carto-darkmatter" else "#0f172a"
+
+    fig_map = go.Figure()
+    if map_mode == "points" and not spatial_df.empty:
+        pts = spatial_df.copy()
+        pts["dist_loc"] = pts["district"].apply(lambda d: label_for(DISTRICT_LABELS, str(d), lang))
+        pts["btype_loc"] = pts["building_type"].apply(lambda b: label_for(BUILDING_TYPE_LABELS, str(b), lang))
+        hover_texts = [
+            (
+                f"<b>{d}</b> ({bt})<br>"
+                f"Price: <b>${p:,.0f}</b> (${pps:,.0f}/m²)<br>"
+                f"Area: {a:.0f} m² • Rooms: {int(rm) if pd.notna(rm) else '—'}"
+            )
+            for d, bt, p, pps, a, rm in zip(
+                pts["dist_loc"],
+                pts["btype_loc"],
+                pts["price_usd"],
+                pts["ppsqm_usd"],
+                pts["area"],
+                pts["rooms"],
+                strict=False,
+            )
+        ]
+        fig_map.add_trace(
+            go.Scattermap(
+                lat=[float(x) for x in pts["latitude"].tolist()],
+                lon=[float(x) for x in pts["longitude"].tolist()],
+                mode="markers",
+                marker={
+                    "size": 7.5,
+                    "opacity": 0.80,
+                    "color": [float(x) for x in pts["ppsqm_usd"].tolist()],
+                    "colorscale": "Turbo",
+                    "cmin": 800,
+                    "cmax": 2600,
+                    "showscale": True,
+                    "colorbar": {"title": "$/m²"},
+                },
+                text=hover_texts,
+                hovertemplate="%{text}<extra></extra>",
+                showlegend=False,
+            )
+        )
+    else:
+        max_cnt = max(float(dist_df["count"].max()), 1.0)
+        bubble_sizes = [float(20.0 + 24.0 * ((float(c) / max_cnt) ** 0.5)) for c in dist_df["count"].tolist()]
+        labels = [
+            f"{d} (${pps:,.0f}/m²)"
+            for d, pps in zip(dist_df["district_loc"].tolist(), dist_df["median_ppsqm_usd"].tolist(), strict=False)
+        ]
+        hovers = [
+            (
+                f"<b>{d}</b><br>"
+                f"Median $/m²: <b>${pps:,.0f}</b><br>"
+                f"Median Price: <b>${mp:,.0f}</b><br>"
+                f"Listings: <b>{int(cnt):,}</b>"
+            )
+            for d, pps, mp, cnt in zip(
+                dist_df["district_loc"].tolist(),
+                dist_df["median_ppsqm_usd"].tolist(),
+                dist_df["median_price_usd"].tolist(),
+                dist_df["count"].tolist(),
+                strict=False,
+            )
+        ]
+        fig_map.add_trace(
+            go.Scattermap(
+                lat=[float(x) for x in dist_df["lat"].tolist()],
+                lon=[float(x) for x in dist_df["lon"].tolist()],
+                mode="markers+text",
+                marker={
+                    "size": bubble_sizes,
+                    "opacity": 0.88,
+                    "color": [float(x) for x in dist_df["median_ppsqm_usd"].tolist()],
+                    "colorscale": "Viridis",
+                    "showscale": True,
+                    "colorbar": {"title": "$/m²"},
+                },
+                text=labels,
+                textposition="top center",
+                textfont={"size": 11, "color": text_color},
+                customdata=hovers,
+                hovertemplate="%{customdata}<extra></extra>",
+                showlegend=False,
+            )
+        )
+
+    fig_map.update_layout(
+        map={
+            "style": chosen_style,
+            "center": {"lat": 41.2840, "lon": 69.2720},
+            "zoom": 10.15,
+        },
+        height=520,
+        margin={"l": 0, "r": 0, "t": 40, "b": 0},
+        title={"text": tr(lang, "exp_map_title"), "font": {"size": 15}},
     )
-    fig_map.update_layout(map_style="open-street-map", margin={"l": 0, "r": 0, "t": 40, "b": 0})
     st.plotly_chart(fig_map, use_container_width=True)
 
     c1, c2 = st.columns(2)

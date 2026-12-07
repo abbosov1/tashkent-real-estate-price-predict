@@ -1,4 +1,4 @@
-"""Modern PropTech SaaS CSS styling for Tashkent Real Estate Price Predictor."""
+"""Modern PropTech SaaS CSS styling for Tashkent Real Estate Price Predictor (Dark & Light theme adaptive)."""
 
 from __future__ import annotations
 
@@ -15,8 +15,8 @@ CUSTOM_CSS = """
         padding: 2.0rem 2.4rem;
         border-radius: 18px;
         margin-bottom: 1.5rem;
-        box-shadow: 0 12px 30px rgba(11, 31, 58, 0.18);
-        border: 1px solid rgba(255, 255, 255, 0.10);
+        box-shadow: 0 12px 30px rgba(11, 31, 58, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.14);
     }
     .hero-pill {
         display: inline-block;
@@ -44,66 +44,75 @@ CUSTOM_CSS = """
         margin-bottom: 0;
     }
     .kpi-box {
-        background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-        border: 1px solid #e2e8f0;
-        border-top: 4px solid #0f766e;
+        background: var(--secondary-background-color, #ffffff);
+        border: 1px solid rgba(148, 163, 184, 0.24);
+        border-top: 4px solid #14b8a6;
         border-radius: 14px;
         padding: 1.1rem 1.25rem;
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
         min-height: 118px;
     }
     .kpi-label {
         font-size: 0.78rem;
         text-transform: uppercase;
         letter-spacing: 0.05em;
-        color: #475569;
+        color: var(--text-color, #475569);
+        opacity: 0.78;
         font-weight: 700;
     }
     .kpi-value {
         font-size: 1.65rem;
         font-weight: 800;
-        color: #0f172a;
+        color: var(--text-color, #0f172a);
         margin-top: 0.25rem;
     }
     .kpi-sub {
         font-size: 0.83rem;
-        color: #64748b;
+        color: var(--text-color, #64748b);
+        opacity: 0.72;
         margin-top: 0.2rem;
     }
     .feature-step {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
+        background: var(--secondary-background-color, #ffffff);
+        border: 1px solid rgba(148, 163, 184, 0.24);
         border-radius: 14px;
         padding: 1.2rem 1.35rem;
         height: 100%;
-        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
+        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
     }
     .feature-step h4 {
-        color: #0b1f3a;
+        color: var(--text-color, #0b1f3a);
         margin-top: 0;
         margin-bottom: 0.45rem;
         font-size: 1.02rem;
         font-weight: 700;
     }
     .feature-step p {
-        color: #475569;
+        color: var(--text-color, #475569);
+        opacity: 0.84;
         font-size: 0.91rem;
         line-height: 1.5;
         margin-bottom: 0;
     }
     .val-banner {
-        background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
-        border: 1px solid #99f6e4;
+        background: rgba(20, 184, 166, 0.10);
+        border: 1px solid rgba(20, 184, 166, 0.38);
         border-radius: 14px;
-        padding: 1.1rem 1.3rem;
+        padding: 1.05rem 1.25rem;
         margin-bottom: 0.9rem;
+    }
+    .val-banner-note {
+        margin-top: 0.48rem;
+        font-size: 0.86rem;
+        color: var(--text-color, #334155);
+        opacity: 0.88;
     }
     .badge-high {
         display: inline-block;
         padding: 0.28rem 0.85rem;
         border-radius: 999px;
-        background: #dcfce7;
-        color: #166534;
+        background: #16a34a;
+        color: #ffffff;
         font-weight: 700;
         font-size: 0.84rem;
     }
@@ -111,8 +120,8 @@ CUSTOM_CSS = """
         display: inline-block;
         padding: 0.28rem 0.85rem;
         border-radius: 999px;
-        background: #fef9c3;
-        color: #854d0e;
+        background: #d97706;
+        color: #ffffff;
         font-weight: 700;
         font-size: 0.84rem;
     }
@@ -120,8 +129,8 @@ CUSTOM_CSS = """
         display: inline-block;
         padding: 0.28rem 0.85rem;
         border-radius: 999px;
-        background: #fee2e2;
-        color: #991b1b;
+        background: #dc2626;
+        color: #ffffff;
         font-weight: 700;
         font-size: 0.84rem;
     }

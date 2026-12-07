@@ -107,3 +107,10 @@ def test_streamlit_all_pages_and_uz_ru_en_languages_render_and_predict() -> None
             metric_labels = [m.label for m in at.metric]
             assert "Estimated Price (USD)" in metric_labels
             assert "Estimated Price (UZS)" in metric_labels
+
+            # Regression check: verify Market Explorer street points mode also renders cleanly without error
+            at.sidebar.radio(key="ui_page").set_value("Market Explorer").run()
+            assert not at.exception
+            if len(at.radio(key="market_map_mode").options) > 1:
+                at.radio(key="market_map_mode").set_value("points").run()
+                assert not at.exception
