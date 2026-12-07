@@ -47,21 +47,21 @@ Implemented in [`src/features/engineering.py`](./src/features/engineering.py) (`
 
 ## 9. Data Splitting Strategy
 Implemented in [`src/data/splitter.py`](./src/data/splitter.py) ([reports/data_split_report.md](./reports/data_split_report.md)):
-- **Primary Split**: 20-fold `StratifiedGroupKFold` (`groups=property_group_id`, `y=district`) into **Train (`1,394` rows / `1,236` clusters)**, **Validation (`300` rows / `264` clusters)**, and **Locked Test (`301` rows / `265` clusters)** with **zero group overlap** and all 12 districts balanced in every split.
-- **Additional Splits**: Chronological temporal split on timestamped `Realt24` listings (`n=531`) and Leave-One-District-Out geographic holdouts across the 6 largest districts.
+- **Primary Split**: 20-fold `StratifiedGroupKFold` (`groups=property_group_id`, `y=district`) into **Train (`2,192` rows / `1,846` clusters)**, **Validation (`469` rows / `392` clusters)**, and **Locked Test (`472` rows / `394` clusters)** with **zero group overlap** and all 12 districts balanced in every split.
+- **Additional Splits**: Chronological temporal split on timestamped `Realt24` listings (`n=531`) and Leave-One-District-Out geographic holdouts across major districts.
 
 ## 10. Models Compared & 11. Evaluation Metrics
 
 | Model | Phase | Val MAE (USD) | Val MedAE | Val MAPE | Val ±15% | Locked Test MAE | Locked Test MedAE | Locked Test MAPE | Locked Test ±15% |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `Mean Dummy Regressor` | 7 | $48,123 | $34,977 | 47.40% | 21.7% | $46,020 | $32,906 | 45.58% | 23.6% |
-| `Median Dummy Regressor` | 7 | $44,929 | $23,069 | 35.94% | 24.3% | $41,720 | $21,607 | 33.50% | 28.6% |
-| `Linear Regression` | 7 | $28,292 | $11,906 | 22.22% | 52.3% | $26,263 | $12,432 | 21.12% | 51.2% |
-| `Log-Target Ridge Regression` | 7 | $25,083 | $11,992 | 19.66% | 54.7% | $21,801 | $11,004 | 17.18% | 59.8% |
-| `Random Forest Regressor` | 8 | $23,751 | $7,093 | 15.50% | 69.0% | — | — | — | — |
-| `HistGradientBoosting (Tuned)` | 9 | $22,833 | $8,109 | 15.61% | 67.0% | — | — | — | — |
-| `XGBoost Regressor (Tuned)` | 9 | $22,576 | $6,873 | 14.34% | 69.0% | — | — | — | — |
-| **`CatBoost Regressor (Tuned Champion)`** | **9 / 10** | **$21,987** | **$8,000** | **14.54%** | **66.3%** | **$20,480** | **$7,343** | **13.62%** | **70.4%** |
+| `Mean Dummy Regressor` | 7 | $45,659 | $35,461 | 45.54% | 22.2% | $54,335 | $37,500 | 53.91% | 19.9% |
+| `Median Dummy Regressor` | 7 | $39,332 | $20,500 | 30.92% | 30.5% | $49,374 | $25,705 | 38.72% | 23.9% |
+| `Log-Target Ridge Regression` | 7 | $24,203 | $9,720 | 16.71% | 59.3% | $28,884 | $10,752 | 19.06% | 57.2% |
+| `Linear Regression` | 7 | $23,359 | $13,824 | 19.57% | 49.7% | $26,588 | $11,776 | 21.00% | 54.5% |
+| `XGBoost Regressor (Tuned)` | 9 | $16,144 | $5,640 | 10.91% | 75.7% | — | — | — | — |
+| `Random Forest Regressor` | 8 | $15,957 | $5,416 | 10.99% | 73.1% | — | — | — | — |
+| `HistGradientBoosting (Tuned)` | 9 | $15,533 | $5,604 | 10.38% | 77.6% | — | — | — | — |
+| **`CatBoost Regressor (Tuned v1.1.0)`** | **9 / 10** | **$14,256** | **$5,359** | **9.96%** | **77.4%** | **$20,329** | **$6,097** | **12.18%** | **76.7%** |
 
 ## 12. Best Model Selection
 **`CatBoost Regressor (Tuned, v1.1.0)`** (`iterations=697, lr=0.0722, depth=7, l2_leaf_reg=7.29, subsample=0.705, random_strength=2.765` on `log1p(price_usd)`) achieved **Validation MAE `$14,256.07`**, **$R^2 = 0.7607$**, and **MAPE `9.96%`** (`n=469`), and generalized to the untouched locked test set (`n=472`) with **MAE `$20,329.03`**, **$R^2 = 0.6329$**, **MedAE `$6,097.26`**, **MAPE `12.18%`**, **MdAPE `7.28%`**, **`76.69%` within `±15%`**, and **`84.11%` within `±20%`**.
@@ -76,7 +76,7 @@ Implemented in [`src/models/explainability.py`](./src/models/explainability.py) 
 
 ## 14. Prediction Uncertainty
 Implemented in [`src/models/uncertainty.py`](./src/models/uncertainty.py) ([reports/uncertainty_report.md](./reports/uncertainty_report.md)):
-- **Locally-Adaptive Split Conformal Prediction** calibrated on `val.parquet` (`n=300`) achieved **`82.06%` empirical coverage** at the `80%` nominal target (median width `$28,075`) and **`90.37%` empirical coverage** at the `90%` nominal target (median width `$40,693`) on locked `test.parquet`, paired with $k$-NN density & completeness reliability scoring (`High` / `Moderate` / `Low`).
+- **Locally-Adaptive Split Conformal Prediction** calibrated on `val.parquet` (`n=469`) achieved **`77.33%` empirical coverage** at the `80%` nominal target (median width `$21,731`) and **`88.98%` empirical coverage** at the `90%` nominal target (median width `$30,790`) on locked `test.parquet` (`n=472`), paired with $k$-NN density & completeness reliability scoring (`High` / `Moderate` / `Low`).
 
 ![Conformal Prediction Intervals](./reports/figures/uncertainty/01_conformal_prediction_intervals.png)
 
@@ -131,7 +131,7 @@ docker run --rm -p 7860:7860 tashkent-re-predictor:1.0.0
 ## 20. Project Limitations
 Documented in [docs/LIMITATIONS.md](./docs/LIMITATIONS.md):
 1. Reflects public **asking prices** rather than notarized closing prices (`3–8%` negotiation spread).
-2. Detached `House` records (`61` of `1,995`) lack land-plot acreage (`сотки`), causing higher upper-tail dollar RMSE (`$100,171` test RMSE vs `$7,343` test MedAE) and bounded tree extrapolation above `$400k`.
+2. Detached `House` records (`131` of `3,133`) lack land-plot acreage (`сотки`), causing higher upper-tail dollar RMSE (`$77,822` test RMSE vs `$6,097` test MedAE) and bounded tree extrapolation above `$400k`.
 3. Peripheral districts (`Yangihayot`: 27, `Olmazor`: 36, `Uchtepa`: 37) have smaller sample counts.
 4. Strictly an informational ML estimate — **not a certified appraisal**.
 

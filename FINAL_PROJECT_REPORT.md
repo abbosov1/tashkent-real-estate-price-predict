@@ -53,22 +53,22 @@ An end-to-end, reproducible, legally compliant Machine Learning engineering syst
 
 ---
 
-## 4. Complete Model Comparison Table
+## 4. Complete Model Comparison Table (`v1.1.0` Dataset: `3,133` Cleaned Listings)
 
 | Model | Phase | 5-Fold CV MAE | Val MAE (USD) | Val MedAE | Val MAPE | Val ±15% | Test MAE (USD) | Test MedAE | Test MAPE | Test MdAPE | Test ±15% | Test ±20% |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `Mean Dummy Regressor` | 7 | — | $48,123 | $34,977 | 47.40% | 21.7% | $46,020 | $32,906 | 45.58% | 37.28% | 23.6% | 33.2% |
-| `Median Dummy Regressor` | 7 | — | $44,929 | $23,069 | 35.94% | 24.3% | $41,720 | $21,607 | 33.50% | 25.33% | 28.6% | 37.9% |
-| `Linear Regression` | 7 | — | $28,292 | $11,906 | 22.22% | 52.3% | $26,263 | $12,432 | 21.12% | 14.77% | 51.2% | 65.8% |
-| `Log-Target Ridge` | 7 | — | $25,083 | $11,992 | 19.66% | 54.7% | $21,801 | $11,004 | 17.18% | 10.95% | 59.8% | 67.4% |
-| `Random Forest` | 8 | $21,198 | $23,751 | $7,093 | 15.50% | 69.0% | — | — | — | — | — | — |
-| `HistGradientBoosting (Tuned)` | 9 | $20,040 | $22,833 | $8,109 | 15.61% | 67.0% | — | — | — | — | — | — |
-| `XGBoost (Tuned)` | 9 | $19,686 | $22,576 | $6,873 | 14.34% | 69.0% | — | — | — | — | — | — |
-| **`CatBoost (Tuned Champion)`** | **9 / 10** | **$19,138** | **$21,987** | **$8,000** | **14.54%** | **66.3%** | **$20,480** | **$7,343** | **13.62%** | **8.28%** | **70.4%** | **79.7%** |
+| `Mean Dummy Regressor` | 7 | — | $45,659 | $35,461 | 45.54% | 22.2% | $54,335 | $37,500 | 53.91% | 41.92% | 19.9% | 27.8% |
+| `Median Dummy Regressor` | 7 | — | $39,332 | $20,500 | 30.92% | 30.5% | $49,374 | $25,705 | 38.72% | 31.15% | 23.9% | 32.6% |
+| `Log-Target Ridge` | 7 | — | $24,203 | $9,720 | 16.71% | 59.3% | $28,884 | $10,752 | 19.06% | 12.79% | 57.2% | 67.8% |
+| `Linear Regression` | 7 | — | $23,359 | $13,824 | 19.57% | 49.7% | $26,588 | $11,776 | 21.00% | 13.65% | 54.5% | 66.3% |
+| `XGBoost (Tuned)` | 9 | $18,421 | $16,144 | $5,640 | 10.91% | 75.7% | — | — | — | — | — | — |
+| `Random Forest` | 8 | $19,626 | $15,957 | $5,416 | 10.99% | 73.1% | — | — | — | — | — | — |
+| `HistGradientBoosting (Tuned)` | 9 | $18,797 | $15,533 | $5,604 | 10.38% | 77.6% | — | — | — | — | — | — |
+| **`CatBoost (Tuned v1.1.0)`** | **9 / 10** | **$17,893** | **$14,256** | **$5,359** | **9.96%** | **77.4%** | **$20,329** | **$6,097** | **12.18%** | **7.28%** | **76.7%** | **84.1%** |
 
-### Conformal Uncertainty Calibration on Locked Test (`n = 301`)
-- **80% Nominal Interval**: **`82.06%`** empirical coverage (median width `$28,075` USD)
-- **90% Nominal Interval**: **`90.37%`** empirical coverage (median width `$40,693` USD)
+### Conformal Uncertainty Calibration on Locked Test (`n = 472`)
+- **80% Nominal Interval**: **`77.33%`** empirical coverage (median width `$21,731` USD)
+- **90% Nominal Interval**: **`88.98%`** empirical coverage (median width `$30,790` USD)
 
 ---
 

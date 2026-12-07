@@ -424,7 +424,7 @@ def generate_eda_artifacts(
 ---
 
 ## 5. Geographic Analysis (`10_geographic_price_map.png`)
-- Plotting all `1,995` properties by exact `(longitude, latitude)` reveals a pronounced **concentric radial gradient** centered around Amir Temur Square / Mirabad / Yakkasaroy / central Mirzo Ulugbek (`~41.311°N, 69.279°E`), where `$/m²` exceeds `$1,700–$2,500+/m²`, tapering smoothly outward toward Sergeli, Yangihayot, and Bektemir (`~$900–$1,250/m²`).
+- Plotting all `{summary['total_records']:,}` properties by exact `(longitude, latitude)` reveals a pronounced **concentric radial gradient** centered around Amir Temur Square / Mirabad / Yakkasaroy / central Mirzo Ulugbek (`~41.311°N, 69.279°E`), where `$/m²` exceeds `$1,700–$2,500+/m²`, tapering smoothly outward toward Sergeli, Yangihayot, and Bektemir (`~$900–$1,250/m²`).
 - Consequently, engineered distance-to-city-center and spatial cluster/coordinate features (fit strictly on training data) should provide strong continuous location signal alongside categorical `district`.
 
 ---

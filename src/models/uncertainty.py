@@ -339,7 +339,7 @@ def run_uncertainty_calibration_and_audit(
     plt.close(fig)
 
     summary = {
-        "methodology": "Locally-Adaptive Split Conformal Prediction in log-price space calibrated on val.parquet (n=300)",
+        "methodology": f"Locally-Adaptive Split Conformal Prediction in log-price space calibrated on val.parquet (n={len(val_df)})",
         "conformal_quantiles": {k: round(v, 4) for k, v in unc.quantiles_.items()},
         "test_marginal_coverage_80_pct": cov_80,
         "test_marginal_coverage_90_pct": cov_90,
@@ -367,7 +367,7 @@ def run_uncertainty_calibration_and_audit(
 
 ## 1. Methodology: Locally-Adaptive Split Conformal Prediction
 - Real estate errors scale multiplicatively with property price and vary with local market heterogeneity (detached houses vs standard 2-room apartments).
-- We fit a local log-residual spread estimator $\\hat{{s}}(x)$ on 5-fold out-of-fold residuals inside `train.parquet` (`n = 1,394`), then compute normalized nonconformity scores $\\alpha_i = |\\log y_i - \\log \\hat{{y}}_i| / \\hat{{s}}(x_i)$ on the **held-out calibration split (`val.parquet`, `n = 300`)** using finite-sample conformal quantiles $\\lceil (n_{{cal}} + 1)(1 - \\alpha) \\rceil$.
+- We fit a local log-residual spread estimator $\\hat{{s}}(x)$ on 5-fold out-of-fold residuals inside `train.parquet` (`n = {len(train_df):,}`), then compute normalized nonconformity scores $\\alpha_i = |\\log y_i - \\log \\hat{{y}}_i| / \\hat{{s}}(x_i)$ on the **held-out calibration split (`val.parquet`, `n = {len(val_df):,}`)** using finite-sample conformal quantiles $\\lceil (n_{{cal}} + 1)(1 - \\alpha) \\rceil$.
 - **Zero Fake Confidence Percentages**: We never fabricate arbitrary `"94% confident"` scores. Instead, we return empirically calibrated **80% and 90% USD prediction intervals** alongside a qualitative **Reliability Tier** (`High` / `Moderate` / `Low`) derived from district training support, input completeness, and $k$-NN feature-space distance.
 
 ---

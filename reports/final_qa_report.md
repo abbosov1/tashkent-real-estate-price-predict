@@ -12,8 +12,8 @@
 | Tool / Suite | Command | Scope | Result |
 |---|---|---|---|
 | **Ruff Linter** | `.venv/bin/ruff check src backend frontend scripts tests` | All Python packages & tests | **0 errors** (`All checks passed!`) |
-| **MyPy Type Checker** | `.venv/bin/mypy src backend frontend scripts tests` | 85 source files | **0 errors** (`Success: no issues found in 85 source files`) |
-| **Pytest Full Suite** | `.venv/bin/pytest -v` | 19 test modules (`49` test cases) | **49 passed, 0 failed, 0 skipped** (`23.73s`) |
+| **MyPy Type Checker** | `.venv/bin/mypy src backend frontend scripts tests` | 86 source files | **0 errors** (`Success: no issues found in 86 source files`) |
+| **Pytest Full Suite** | `.venv/bin/pytest -v` | 19 test modules (`51` test cases) | **51 passed, 0 failed, 0 skipped** |
 
 ---
 
@@ -24,7 +24,7 @@
 2. **Data Cleaning & Dataset Integrity (`tests/test_phase03_cleaning.py`, `tests/test_phase04_eda.py`, `tests/test_phase05_dataset.py`)**:
    - Verified cross-source duplicate removal vs connected-component `property_group_id` preservation for distinct units, luxury outlier retention, 10 executed EDA figures + notebook outputs, and formal zero-leakage audit.
 3. **ML Splitting, Training, HPO, Evaluation, Explainability & Conformal Calibration (`tests/test_phase06`..`test_phase13`)**:
-   - Verified pairwise-disjoint `property_group_id` splits across Train/Val/Test, chronological temporal ordering, LODO spatial holdouts, `train.parquet`-only preprocessing fit, baseline vs GBDT progression, untouched test set through Phase 9, TreeSHAP explanations, 82.06% / 90.37% conformal interval coverage, training-serving parity, and SHA-256 tamper rejection before `joblib.load()`.
+   - Verified pairwise-disjoint `property_group_id` splits across Train/Val/Test, chronological temporal ordering, LODO spatial holdouts, `train.parquet`-only preprocessing fit, baseline vs GBDT progression, untouched test set through Phase 9, TreeSHAP explanations, 77.33% / 88.98% conformal interval coverage (`v1.1.0`), training-serving parity, and SHA-256 tamper rejection before `joblib.load()`.
 4. **FastAPI Backend (`backend/tests/test_api.py`)**:
    - Verified `GET /health`, `GET /districts`, `GET /model/info`, `GET /openapi.json`, `POST /predict`, `POST /predict/batch`, `422` invalid input rejection, `503` degraded missing-model handling, and sanitized `500` error responses.
 5. **Streamlit Frontend & End-to-End Integration (`tests/test_phase15_frontend.py`, `tests/test_phase16_full_qa_and_security.py`)**:

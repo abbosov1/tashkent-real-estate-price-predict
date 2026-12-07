@@ -3,7 +3,7 @@
 1. **Asking Prices vs Closing Transaction Prices**:
    Public real estate portals in Uzbekistan list seller/agency **asking prices**, not notarized closing prices from cadastral registries. Actual negotiated sale prices in Tashkent typically differ by 3–8% from listed prices.
 2. **Detached Houses & Missing Land Plot Area (`сотки`)**:
-   While the dataset is predominantly apartments (`1,929` of `1,995` cleaned records), the `61` detached houses (`House`) do not include land-lot acreage (`сотки`) in the unified schema. Because land value dominates house pricing in central Tashkent districts, detached houses exhibit substantially larger dollar errors (`RMSE` sensitivity) and bounded tree extrapolation above `$400,000`. The system automatically assigns lower reliability scores and wider conformal intervals to houses.
+   While the dataset is predominantly apartments (`2,997` of `3,133` cleaned records), the `131` detached houses (`House`) do not include land-lot acreage (`сотки`) in the unified schema. Because land value dominates house pricing in central Tashkent districts, detached houses exhibit substantially larger dollar errors (`RMSE` sensitivity) and bounded tree extrapolation above `$400,000`. The system automatically assigns lower reliability scores and wider conformal intervals to houses.
 3. **District Sample Imbalance**:
    Listing density reflects organic portal supply (`Yashnobod`: 556, `Mirzo Ulugbek`: 449, `Mirabad`: 287 vs `Yangihayot`: 27, `Olmazor`: 36, `Uchtepa`: 37). Estimates in `< 40`-sample peripheral districts carry wider statistical uncertainty, explicitly surfaced in the reliability explanation.
 4. **Source & Temporal Scope**:

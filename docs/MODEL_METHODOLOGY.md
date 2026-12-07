@@ -12,8 +12,8 @@
 ## 3. Model Progression & HPO
 - **Phase 7 Baselines**: `Mean Dummy`, `Median Dummy`, `Linear Regression`, and `Log-Target Ridge Regression`.
 - **Phase 8 Advanced Ensembles**: `Random Forest`, `HistGradientBoosting`, `XGBoost` (native histogram categorical splits), and `CatBoost` (native `cat_features` + inner early stopping).
-- **Phase 9 Optuna HPO**: 32 deterministic TPE trials minimizing 5-fold `StratifiedGroupKFold` OOF MAE strictly on `train.parquet` (`n=1,394`), selecting tuned `CatBoost Regressor` (`iterations=684, lr=0.0722, depth=7, l2_leaf_reg=7.29, subsample=0.705, random_strength=2.765`).
+- **Phase 9 Optuna HPO**: 32 deterministic TPE trials minimizing 5-fold `StratifiedGroupKFold` OOF MAE strictly on `train.parquet` (`n=2,192`), selecting tuned `CatBoost Regressor` (`iterations=697, lr=0.0722, depth=7, l2_leaf_reg=7.29, subsample=0.705, random_strength=2.765`).
 
 ## 4. Calibrated Uncertainty & Explainability
-- **Locally-Adaptive Split Conformal Intervals**: Normalizes log-price residuals by an out-of-fold local difficulty estimator $\hat{s}(x)$ and calibrates finite-sample 80% and 90% quantiles on `val.parquet` (`n=300`).
+- **Locally-Adaptive Split Conformal Intervals**: Normalizes log-price residuals by an out-of-fold local difficulty estimator $\hat{s}(x)$ and calibrates finite-sample 80% and 90% quantiles on `val.parquet` (`n=469`).
 - **Exact TreeSHAP**: Decomposes every prediction into additive log-price feature contributions converted to intuitive multiplicative percentage effects.
