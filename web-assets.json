@@ -5,10 +5,12 @@
   "files": [
     "README.md",
     "app.js",
+    "assist.js",
     "cities.html",
     "clip.json",
     "common.css",
     "design.css",
+    "finish.css",
     "index.html",
     "ort-license.txt",
     "ort-wasm-simd-threaded.mjs",

@@ -9,7 +9,7 @@ ${field('Maydon · m²','sqm',65,14,300,.1)}${field('Xonalar','rooms',2,1,9)}${f
 <div class="split"><div class="panel stack"><h2>Xona holati · CLIP</h2><label>Rasm tanlang<input id="image" type="file" accept="image/jpeg,image/png,image/webp"></label><small>Model va hisob moduli taxminan 101 MB. Tajriba natijasi narxga qo‘shilmaydi.</small><div id="label"></div></div><div class="panel stack">
 <h2>Toshkent · yaqin obyektlar</h2><div class="fields">${field('Kenglik','lat',41.31,41.13,41.46,.000001)}${field('Uzunlik','lon',69.28,69.05,69.49,.000001)}</div><div id="poi"></div><small>To‘g‘ri chiziq bo‘ylab masofa. © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> ishtirokchilari.</small></div></div>
 <div class="panel stack"><h2>Shaharlarni solishtirish</h2><div id="overview"></div><button class="light" id="save">Hisobot · TXT ↓</button></div>
-<div class="panel stack"><h2>O‘zbekiston bo‘yicha uy-joy narxlari indeksi</h2>${plot([['O‘tgan yilning shu choragi = 100',Object.values(r.trend.official),'#125c67']],Object.keys(r.trend.official))}<small>Manba · <a href="https://api.siat.stat.uz/media/uploads/sdmx/sdmx_data_4726.xlsx">Statistika qo‘mitasi</a>. Indeks shahar prognozidan alohida.</small></div>`)
+<div class="panel stack"><h2>O‘zbekiston bo‘yicha uy-joy narxlari indeksi</h2>${plot([['O‘tgan yilning shu choragi = 100',Object.values(r.trend.official),'#125c67']],Object.keys(r.trend.official))}<small>Statistika qo‘mitasi. Indeks shahar prognozidan alohida.</small></div>`)
 const f=$('#home')
 function render(){
  const p=Object.fromEntries(new FormData(f)),rent=p.market==='rent',d=rent?r.rent:r.sale,c=d.cities[p.city],a=+p.sqm
