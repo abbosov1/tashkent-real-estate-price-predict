@@ -11,6 +11,12 @@ ${field('Maydon · m²','sqm',65,14,300,.1)}${field('Xonalar','rooms',2,1,9)}${f
 <div class="panel stack"><h2>Shaharlarni solishtirish</h2><div id="overview"></div><button class="light" id="save">Hisobot · TXT ↓</button></div>
 <div class="panel stack"><h2>O‘zbekiston bo‘yicha uy-joy narxlari indeksi</h2>${plot([['O‘tgan yilning shu choragi = 100',Object.values(r.trend.official),'#125c67']],Object.keys(r.trend.official))}<small>Statistika qo‘mitasi. Indeks shahar prognozidan alohida.</small></div>`)
 const f=$('#home')
+
+const compare=document.createElement('details')
+compare.id='marketCompare'
+compare.innerHTML='<summary>Boshqa shaharlarda qancha turadi?</summary><p>Bir xil parametrlar. Faqat yetarli e’lonli shaharlar. Qiymatlar USD da.</p><div id="marketRows"></div><button class="compact" type="button">Jadvalni saqlash</button>'
+$('#out').after(compare)
+
 function render(){
  const p=Object.fromEntries(new FormData(f)),rent=p.market==='rent',d=rent?r.rent:r.sale,c=d.cities[p.city],a=+p.sqm
  const entries=Object.entries(d.cities).sort((a,b)=>b[1].median-a[1].median)
@@ -19,9 +25,19 @@ function render(){
  const max=entries[0][1].median||1
  html('#cities',`<h2>Median narx · USD/m²</h2><svg viewBox="0 0 700 320" style="background:#f1f6f6;border-radius:12px" role="img" aria-label="Shahar markazlari">${entries.map(([k,v])=>{let x=40+(v.point[1]-59)*44,y=25+(43-v.point[0])*51;return `<g data-city="${k}" style="cursor:pointer"><title>${esc(v.name)} · ${n(v.median)}</title><circle cx="${x}" cy="${y}" r="${7+v.median/max*17}" fill="${k===p.city?'#c75a12':v.enabled?'#125c67':'#879599'}" opacity=".78" stroke="white"/>${['nukus','tashkent','samarkand','termez','buhara','fergana'].includes(k)?`<text x="${x}" y="${y-25}" font-size="16" text-anchor="middle">${esc(v.name)}</text>`:''}</g>`}).join('')}</svg><small>Nuqtani bosing. Doira kattaligi narxni, sariq rang tanlangan shaharni bildiradi. Markazlar © GeoNames.</small>`)
  document.querySelectorAll('[data-city]').forEach(g=>g.onclick=()=>{f.city.value=g.dataset.city;render()})
+ compare.hidden=true
  if(!f.checkValidity()||+p.floor>+p.floors||!c?.enabled)return html('#out',c?.enabled?'Maydon va qavatlarni tekshiring.':'Ushbu bozor uchun e’lonlar yetarli emas.')
  const v=[Math.log(a/60),25*p.rooms/a-1,p.floor/p.floors,Math.log(p.floors/5),+(p.market==='primary')]
  const price=a*Math.exp(c.bias+v.reduce((s,x,i)=>s+x*d.coef[i],0))
+ const rows=entries.filter(([,city])=>city.enabled).map(([,city])=>{
+  const value=a*Math.exp(city.bias+v.reduce((s,x,i)=>s+x*d.coef[i],0))
+  return {city:city.name,price:Math.round(value),delta:Math.round(value-price),count:city.n}
+ }).sort((a,b)=>a.price-b.price)
+ compare.hidden=false
+ const columns=['Shahar',rent?'Ijara / oy':'Sotuv',esc(c.name)+' bilan farq','E’lon']
+ html('#marketRows',table(columns,rows.map(x=>[x.city,usd(x.price),x.delta>0?'+'+n(x.delta,0):n(x.delta,0),x.count])))
+ compare.querySelector('button').onclick=()=>save('shaharlar.txt',d.snapshot+' · USD · '+p.sqm+' m² · '+p.rooms+' xona · '+p.floor+'/'+p.floors+' · '+p.market+'\n'+[columns,...rows.map(x=>Object.values(x))].map(r=>r.join('\t')).join('\n'))
+
  html('#out',`<small>${esc(c.name)} · ${rent?'oylik ijara':'sotuv'} · ${d.snapshot}</small><strong class="big stat">${usd(price)}</strong><p>${n(price/a)} USD/m² · ${c.n} ta e’lon · Median xato ${err(c.mdape)}</p>${+p.asking?`<b>E’lon bahodan ${pct(Math.abs(p.asking/price-1))} ${p.asking>price?'yuqori':'past'}</b>`:''}<small>Taxminiy e’lon narxi. Bitim narxi va kelajakdagi o‘sishni ko‘rsatmaydi.</small>`)
 }
 f.oninput=render;f.onsubmit=action(render)
