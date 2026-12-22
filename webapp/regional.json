@@ -1,0 +1,267 @@
+{
+  "snapshot": "2026-12-20",
+  "cutoff": "2026-12-10",
+  "rate": {
+    "usd_uzs": 12118.67,
+    "date": "19.12.2026",
+    "source": "https://cbu.uz/uz/arkhiv-kursov-valyut/json/USD/"
+  },
+  "source": "https://www.olx.uz/nedvizhimost/kvartiry/prodazha/",
+  "totals": {
+    "rows": 1169,
+    "distinct_ids": 1124,
+    "deduplicated": 1111,
+    "eligible": 1106,
+    "train": 885,
+    "supported": 17,
+    "n_cities": 18,
+    "outside_tashkent": 1011
+  },
+  "minimum": 35,
+  "model": "Huber log USD per square metre",
+  "validation": {
+    "n": 221,
+    "mae_usd": 10458,
+    "mdape": 11.16
+  },
+  "baseline": {
+    "n": 221,
+    "mae_usd": 11588,
+    "mdape": 14.66
+  },
+  "weights": {
+    "log_area": -0.21865361707986256,
+    "room_density": 0.15064479230265707,
+    "relative_floor": -0.1491447614070384,
+    "log_floors": 0.11252125091563978,
+    "primary": 0.03987698081387834
+  },
+  "cities": {
+    "samarkand": {
+      "name": "Samarqand",
+      "n": 90,
+      "enabled": true,
+      "intercept": 7.106899735771551,
+      "median": 1129,
+      "limits": [
+        25,
+        140
+      ],
+      "test_n": 23,
+      "test_mdape": 10.96
+    },
+    "buhara": {
+      "name": "Buxoro",
+      "n": 78,
+      "enabled": true,
+      "intercept": 6.706067121178676,
+      "median": 771,
+      "limits": [
+        31,
+        193
+      ],
+      "test_n": 29,
+      "test_mdape": 9.39
+    },
+    "andizhan": {
+      "name": "Andijon",
+      "n": 54,
+      "enabled": true,
+      "intercept": 6.5679462037714,
+      "median": 666,
+      "limits": [
+        30,
+        180
+      ],
+      "test_n": 1,
+      "test_mdape": null
+    },
+    "namangan": {
+      "name": "Namangan",
+      "n": 39,
+      "enabled": true,
+      "intercept": 6.527017035184474,
+      "median": 620,
+      "limits": [
+        30,
+        177
+      ],
+      "test_n": 4,
+      "test_mdape": null
+    },
+    "fergana": {
+      "name": "Farg‘ona",
+      "n": 63,
+      "enabled": true,
+      "intercept": 6.50050660944526,
+      "median": 588,
+      "limits": [
+        28,
+        157
+      ],
+      "test_n": 13,
+      "test_mdape": 21.74
+    },
+    "nukus": {
+      "name": "Nukus",
+      "n": 53,
+      "enabled": true,
+      "intercept": 6.401067368351168,
+      "median": 534,
+      "limits": [
+        30,
+        175
+      ],
+      "test_n": 3,
+      "test_mdape": null
+    },
+    "urgench": {
+      "name": "Urganch",
+      "n": 58,
+      "enabled": true,
+      "intercept": 6.563172891592724,
+      "median": 602,
+      "limits": [
+        29,
+        107
+      ],
+      "test_n": 10,
+      "test_mdape": 6.42
+    },
+    "navoi": {
+      "name": "Navoiy",
+      "n": 70,
+      "enabled": true,
+      "intercept": 6.65790905985538,
+      "median": 691,
+      "limits": [
+        23,
+        190
+      ],
+      "test_n": 22,
+      "test_mdape": 9.25
+    },
+    "karshi": {
+      "name": "Qarshi",
+      "n": 60,
+      "enabled": true,
+      "intercept": 6.476023654098878,
+      "median": 594,
+      "limits": [
+        42,
+        177
+      ],
+      "test_n": 9,
+      "test_mdape": 12.55
+    },
+    "termez": {
+      "name": "Termiz",
+      "n": 52,
+      "enabled": true,
+      "intercept": 6.546999730516272,
+      "median": 618,
+      "limits": [
+        27,
+        130
+      ],
+      "test_n": 8,
+      "test_mdape": 16.76
+    },
+    "dzhizak": {
+      "name": "Jizzax",
+      "n": 59,
+      "enabled": true,
+      "intercept": 6.45106355713749,
+      "median": 536,
+      "limits": [
+        28,
+        160
+      ],
+      "test_n": 3,
+      "test_mdape": null
+    },
+    "gulistan": {
+      "name": "Guliston",
+      "n": 63,
+      "enabled": true,
+      "intercept": 6.560434917701416,
+      "median": 600,
+      "limits": [
+        28,
+        112
+      ],
+      "test_n": 10,
+      "test_mdape": 8.13
+    },
+    "chirchik": {
+      "name": "Chirchiq",
+      "n": 68,
+      "enabled": true,
+      "intercept": 6.734059049521916,
+      "median": 755,
+      "limits": [
+        28,
+        92
+      ],
+      "test_n": 16,
+      "test_mdape": 12.2
+    },
+    "kokand": {
+      "name": "Qo‘qon",
+      "n": 44,
+      "enabled": true,
+      "intercept": 6.496289684135321,
+      "median": 559,
+      "limits": [
+        30,
+        175
+      ],
+      "test_n": 4,
+      "test_mdape": null
+    },
+    "almalyk": {
+      "name": "Olmaliq",
+      "n": 73,
+      "enabled": true,
+      "intercept": 6.458459707507479,
+      "median": 564,
+      "limits": [
+        24,
+        112
+      ],
+      "test_n": 17,
+      "test_mdape": 10.73
+    },
+    "angren": {
+      "name": "Angren",
+      "n": 68,
+      "enabled": true,
+      "intercept": 6.5519389398843035,
+      "median": 625,
+      "limits": [
+        27,
+        99
+      ],
+      "test_n": 8,
+      "test_mdape": 17.91
+    },
+    "margilan": {
+      "name": "Marg‘ilon",
+      "n": 19,
+      "enabled": false
+    },
+    "tashkent": {
+      "name": "Toshkent",
+      "n": 95,
+      "enabled": true,
+      "intercept": 7.375662747033169,
+      "median": 1561,
+      "limits": [
+        23,
+        196
+      ],
+      "test_n": 41,
+      "test_mdape": 17.62
+    }
+  }
+}

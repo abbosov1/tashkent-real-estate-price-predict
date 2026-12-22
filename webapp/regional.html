@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kvartira narxlari · Abbosov</title><link rel="stylesheet" href="design.css"></head>
+<body><main><header><a href="https://abbosov-ml-portfolio.static.hf.space/" target="_blank" rel="noopener">ABBOSOV / ML PORTFOLIO</a><span>REGIONAL DATA &nbsp; • &nbsp; UZ</span></header>
+<h1>Kvartira narxlari</h1><p>O‘zbekiston shaharlari bo‘yicha e’londagi taxminiy narx. Bu tajriba sotuvchining so‘ragan narxini hisoblaydi. Yakuniy bitim narxi farq qilishi mumkin.</p>
+<div class="line"><a href="index.html">← Toshkent tumanlari bo‘yicha alohida model</a><small id="snapshot"></small></div>
+<div class="grid"><section><h2>Kvartira haqida</h2>
+<label for="city">Shahar</label><select id="city" style="width:100%"></select>
+<label for="market">Uy turi</label><select id="market" style="width:100%"><option value="0">Ikkilamchi bozor</option><option value="1">Yangi qurilish</option></select>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<div><label for="area">Maydon, m²</label><input id="area" type="number" min="20" max="200" step=".1" value="60" required></div>
+<div><label for="rooms">Xonalar</label><input id="rooms" type="number" min="1" max="6" value="2" required></div>
+<div><label for="floor">Qavat</label><input id="floor" type="number" min="1" max="45" value="3" required></div>
+<div><label for="floors">Jami qavat</label><input id="floors" type="number" min="1" max="45" value="5" required></div></div></section>
+<section style="background:#edf4ed"><h2 id="label">Baholash</h2><div id="out" aria-live="polite">Model yuklanmoqda…</div><div id="status"></div></section></div>
+<section><h2>Bu natijani qanday talqin qilish kerak?</h2><p id="score"></p>
+<p id="limits">Bu e’lonlar bozorning kichik bir qismi. Ta’mir, mahalla, aniq manzil, hujjatlar yoki bino holati hisobga olinmaydi. Turli shaharlar bo‘yicha xatolar farq qiladi. Narxdan moliyaviy qarorning yagona asosi sifatida foydalanmang.</p>
+<details><summary>Model va ma’lumotlar</summary><p id="method"></p><p>Jami qavat, kvartira qavati, uy turi, xonalar soni, maydon va shahar modelga kiradi. Huber regressiyasi kvadrat metr narxining logarifmini o‘rganadi. Bir xil e’lonlar ID va asosiy xususiyatlari bo‘yicha ajratildi. Barcha hisoblar brauzerda bajariladi.</p><a href="regional.json">Umumlashtirilgan hisobot va koeffitsiyentlar</a></details>
+</section><h2>Shaharlar kesimida</h2><div id="cities" class="chips"></div>
+<footer><span><a href="https://www.olx.uz/nedvizhimost/kvartiry/prodazha/">OLX kvartira e’lonlari</a> · <a href="https://cbu.uz/uz/arkhiv-kursov-valyut/">Markaziy bank kursi</a></span><a href="https://abbosovm.uz/" target="_blank" rel="noopener">abbosovm.uz ↗</a></footer></main>
+<script type="module">
+const $=id=>document.getElementById(id);
+const node=(tag,value,cls)=>{const el=document.createElement(tag);el.textContent=value;if(cls)el.className=cls;return el};
+
+const usd=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
+function run(d){
+ const w=d.weights;
+ $('snapshot').textContent=d.snapshot+' · '+d.totals.supported+' ta shahar uchun model';
+ $('score').textContent='Model '+d.cutoff+' sanasidan oldingi '+d.totals.train+' ta e’londa o‘qitilib, '+d.validation.n+' ta yangi e’londa sinaldi. Median mutlaq foiz xatosi '+d.validation.mdape+'%. Shahar bo‘yicha median m² narxini maydonga ko‘paytirganda xato '+d.baseline.mdape+'% bo‘ldi. O‘rtacha mutlaq xato '+usd(d.validation.mae_usd)+'. Bu ko‘rsatkichlar barcha sinov shaharlari uchun birgalikda hisoblangan.';
+ $('method').textContent=d.totals.n_cities+' ta shahardan '+d.totals.eligible+' ta mos e’lon. Sinovdan so‘ng joriy model barcha mos e’lonlarda qayta o‘qitildi. Sana e’lonning dastlabki joylangan vaqtidir. Eski e’lonlar yangilangan bo‘lishi mumkin. Markaziy bank kursi ('+d.rate.date+') — 1 USD = '+d.rate.usd_uzs+' so‘m.';
+ for(const [slug,c] of Object.entries(d.cities)){
+  const opt=node('option',c.name+' · '+c.n+' ta');opt.value=slug;$('city').append(opt);
+  const btn=node('button',opt.textContent+(c.enabled?'':' · kuzatuv'));
+  btn.onclick=()=>{$('city').value=slug;estimate();$('city').scrollIntoView({block:'center'})};$('cities').append(btn);
+ }
+ function estimate(){
+  const c=d.cities[$('city').value],a=+$('area').value,r=+$('rooms').value,f=+$('floor').value,h=+$('floors').value;
+  const out=$('out');out.replaceChildren();$('label').textContent=c.name+' · '+c.n+' ta e’lon';$('status').textContent='';
+  if(!c.enabled){out.textContent='Hali ma’lumot kam. Baho chiqarish uchun kamida '+d.minimum+' ta mos e’lon kerak.';return}
+  if([...document.querySelectorAll('input')].some(el=>!el.checkValidity())||f>h){out.textContent='Qiymatlarni tekshiring. Kvartira qavati jami qavatdan katta bo‘lmasligi kerak.';return}
+  if(a<c.limits[0]||a>c.limits[1]||a/r<10||a/r>90){out.textContent='Namuna chegarasidan tashqarida. Bu shahar uchun '+c.limits.join('–')+' m², bir xonaga 10–90 m² kerak.';return}
+  const log=c.intercept+w.log_area*Math.log(a/60)+w.room_density*(25*r/a-1)+w.relative_floor*f/h+w.log_floors*Math.log(h/5)+w.primary*Number($('market').value);
+  const per=Math.exp(log),total=a*per;
+  const price=node('b',usd(total),'price');price.style.fontSize='clamp(2rem,5vw,3.2rem)';
+  out.append(node('small','TAXMINIY E’LON NARXI'),price,node('strong','≈ '+(total*d.rate.usd_uzs/1e6).toFixed(1)+' mln so‘m'),node('p',usd(per)+' / m² · Shahar medianasi '+usd(c.median)+' / m²'));
+  $('status').textContent=c.test_mdape===null?'Bu shaharda sinov uchun atigi '+c.test_n+' ta yangi e’lon bor. Mahalliy xatoni baholash uchun ma’lumot kam.':'Shahardagi '+c.test_n+' ta sinov e’lonida median foiz xatosi '+c.test_mdape+'%.';
+ }
+ document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',estimate));
+ estimate();
+}
+try{run(await (await fetch('./regional.json')).json())}catch(e){$('out').textContent='Ma’lumot ochilmadi. Sahifani yangilang.';console.error(e)}
+</script></body></html>

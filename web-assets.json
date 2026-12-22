@@ -1,0 +1,37 @@
+{
+  "name": "Uy-joy narxlari",
+  "port": 8912,
+  "page": "cities.html",
+  "files": [
+    "README.md",
+    "app.js",
+    "cities.html",
+    "clip.json",
+    "common.css",
+    "design.css",
+    "index.html",
+    "ort-license.txt",
+    "ort-wasm-simd-threaded.mjs",
+    "ort-wasm-simd-threaded.wasm",
+    "ort.wasm.min.mjs",
+    "points.json",
+    "regional.html",
+    "regional.json",
+    "report.json",
+    "style.css",
+    "tashkent_bundle.json",
+    "tools.js",
+    "vision.js",
+    "vision.onnx"
+  ],
+  "assets": {
+    "ort-wasm-simd-threaded.wasm": {
+      "url": "https://huggingface.co/spaces/abbosov/tashkent-real-estate/resolve/main/ort-wasm-simd-threaded.wasm",
+      "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+    },
+    "vision.onnx": {
+      "url": "https://huggingface.co/Xenova/clip-vit-base-patch32/resolve/6b7c523703ae26e39be4b03774966f8571c7f523/onnx/vision_model_quantized.onnx",
+      "sha256": "583fd1110a514667812fee7d684952aaf82a99b959760c8d7dca7e0ab9839299"
+    }
+  }
+}

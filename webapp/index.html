@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tashkent Real Estate Price Prediction — Interactive ML Demo</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    :root {
+      --bg: #080b12;
+      --card: rgba(17, 24, 39, 0.78);
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #38bdf8;
+      --accent2: #22c55e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 15% 10%, rgba(56,189,248,0.12), transparent 38%),
+                  radial-gradient(circle at 85% 20%, rgba(34,197,94,0.1), transparent 36%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 48px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 0.92rem; margin: 6px 0 0; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35); color: var(--accent);
+      text-decoration: none;
+    }
+    .pill.gh { background: rgba(255,255,255,0.06); border-color: var(--border); color: var(--text); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; }
+    .stat .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .stat .v { font-size: 1.35rem; font-weight: 800; margin-top: 4px; }
+    .grid { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 20px; align-items: start; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 20px; backdrop-filter: blur(12px); }
+    .card h2 { margin: 0 0 14px; font-size: 1.08rem; display: flex; justify-content: space-between; align-items: center; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
+    label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--muted); }
+    select, input[type="number"], input[type="range"] {
+      width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.75); color: var(--text); font-size: 14px;
+    }
+    input[type="range"] { padding: 4px 0; accent-color: var(--accent); }
+    .price-box {
+      background: linear-gradient(135deg, rgba(56,189,248,0.14), rgba(34,197,94,0.1));
+      border: 1px solid rgba(56,189,248,0.35); border-radius: 18px; padding: 18px; margin-bottom: 16px;
+    }
+    .price-main { font-size: clamp(1.9rem, 4vw, 2.5rem); font-weight: 800; color: #fff; }
+    .price-uzs { font-size: 0.95rem; color: var(--accent); font-weight: 600; margin-top: 2px; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+    .meta-row b { color: var(--text); }
+    .interval { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12.5px; }
+    .int-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); position: relative; margin: 8px 0; overflow: hidden; }
+    .int-90 { position: absolute; left: 8%; right: 8%; top: 0; bottom: 0; background: rgba(56,189,248,0.32); border-radius: 999px; }
+    .int-80 { position: absolute; left: 22%; right: 22%; top: 0; bottom: 0; background: rgba(56,189,248,0.85); border-radius: 999px; }
+    #map { height: 300px; border-radius: 16px; border: 1px solid var(--border); overflow: hidden; margin-top: 14px; }
+    .factors { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .factor { display: grid; grid-template-columns: 140px 1fr 76px; gap: 10px; align-items: center; font-size: 12.5px; }
+    .f-bar-bg { height: 8px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
+    .f-bar { height: 100%; border-radius: 999px; }
+    .pos { background: #22c55e; }
+    .neg { background: #f43f5e; }
+    .districts-card { margin-top: 20px; }
+    .dist-row { display: grid; grid-template-columns: 130px 1fr 92px; gap: 10px; align-items: center; font-size: 12.5px; margin: 7px 0; }
+    .d-bar-bg { height: 10px; background: rgba(255,255,255,0.07); border-radius: 999px; overflow: hidden; }
+    .d-bar { height: 100%; background: linear-gradient(90deg, #38bdf8, #22c55e); border-radius: 999px; }
+    .note { font-size: 12px; color: var(--muted); margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Tashkent Real Estate Price Prediction</h1>
+        <p class="sub">Interactive ML property valuation across all 12 districts of Tashkent with Conformal Uncertainty Intervals &amp; Spatial Map</p>
+      </div>
+      <div class="pills">
+        <a class="pill gh" style="background:#18594c;color:white" href="cities.html">18 shahar · Sotuv va ijara ↗</a>
+        <a class="pill gh" href="https://github.com/abbosov1/tashkent-real-estate-price-predict" target="_blank" rel="noopener">GitHub Repo ↗</a>
+        <a class="pill gh" href="https://abbosovm.uz" target="_blank" rel="noopener">abbosovm.uz ↗</a>
+      </div>
+    </header>
+
+    <section class="stats" id="stats-row"></section>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Property Parameters <span style="font-size:12px;color:var(--muted)" id="dist-km-label"></span></h2>
+        <div class="form-grid">
+          <label>District
+            <select id="district"></select>
+          </label>
+          <label>Property Type
+            <select id="property_type">
+              <option value="Apartment">Apartment</option>
+              <option value="House">House</option>
+              <option value="Townhouse">Townhouse</option>
+            </select>
+          </label>
+          <label>Area (m²): <b id="area-val" style="color:#fff">65 m²</b>
+            <input id="area" type="range" min="20" max="300" step="1" value="65" />
+          </label>
+          <label>Rooms
+            <input id="rooms" type="number" min="1" max="10" value="2" />
+          </label>
+          <label>Floor
+            <input id="floor" type="number" min="1" max="30" value="4" />
+          </label>
+          <label>Total Floors
+            <input id="total_floors" type="number" min="1" max="35" value="9" />
+          </label>
+          <label>Building Type
+            <select id="building_type">
+              <option value="New building">New building</option>
+              <option value="Secondary">Secondary</option>
+              <option value="Unknown">Unknown</option>
+            </select>
+          </label>
+          <label>Condition
+            <select id="condition">
+              <option value="Euro / Modern">Euro / Modern</option>
+              <option value="Cosmetic / Good">Cosmetic / Good</option>
+              <option value="Needs renovation">Needs renovation</option>
+              <option value="Shell / Rough finish">Shell / Rough finish</option>
+              <option value="Unknown">Unknown</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="map" aria-label="Click to select a location in Tashkent"></div>
+        <div id="map-status" class="note" role="status" hidden></div>
+        <p class="note">Click anywhere on the Tashkent map to refine GPS coordinates and distance to Amir Temur Square. Colored dots show real cleaned market listings.</p>
+      </div>
+
+      <div class="card">
+        <h2>Estimated Market Valuation</h2>
+        <div class="price-box">
+          <div class="price-main" id="pred-usd">$—</div>
+          <div class="price-uzs" id="pred-uzs">— UZS</div>
+          <div class="meta-row">
+            <span>Price / m²: <b id="pred-ppsqm">$—</b></span>
+            <span>District Median: <b id="dist-median">$—/m²</b></span>
+          </div>
+          <div class="interval">
+            <div><b>80% Conformal Interval:</b> <span id="int-80">—</span></div>
+            <div class="int-bar"><div class="int-90"></div><div class="int-80"></div></div>
+            <div><b>90% Conformal Interval:</b> <span id="int-90">—</span></div>
+          </div>
+        </div>
+
+        <h2>Local Factor Attribution</h2>
+        <div class="factors" id="factors"></div>
+        <p class="note" id="model-footnote"></p>
+      </div>
+    </div>
+
+    <div class="card districts-card">
+      <h2>12 Tashkent Districts — Median Asking Price per m² (Real Dataset)</h2>
+      <div id="district-bars"></div>
+    </div>
+  </div>
+
+  <script>
+    const AMIR_LAT = 41.311081, AMIR_LON = 69.279737;
+    let BUNDLE = null, map = null, marker = null, currentLat = AMIR_LAT, currentLon = AMIR_LON;
+
+    function haversineKm(lat, lon) {
+      const R = 6371, rad = Math.PI / 180;
+      const dLat = (lat - AMIR_LAT) * rad, dLon = (lon - AMIR_LON) * rad;
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(AMIR_LAT * rad) * Math.cos(lat * rad) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(a));
+    }
+
+    function fmtUSD(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
+    function fmtUZS(v) { return Math.round(v / 1e6).toLocaleString('en-US') + ' mln UZS'; }
+
+    function predict() {
+      if (!BUNDLE) return;
+      const m = BUNDLE.browser_model;
+      const area = Number(document.getElementById('area').value);
+      document.getElementById('area-val').textContent = area + ' m²';
+      const rooms = Math.max(1, Number(document.getElementById('rooms').value) || 2);
+      const totalFloors = Math.max(1, Number(document.getElementById('total_floors').value) || 9);
+      const floor = Math.min(totalFloors, Math.max(1, Number(document.getElementById('floor').value) || 1));
+      const district = document.getElementById('district').value;
+      const building_type = document.getElementById('building_type').value;
+      const property_type = document.getElementById('property_type').value;
+      const condition = document.getElementById('condition').value;
+      const distKm = haversineKm(currentLat, currentLon);
+      document.getElementById('dist-km-label').textContent = `${distKm.toFixed(1)} km to center`;
+
+      const nums = {
+        log_area: Math.log1p(area),
+        rooms,
+        floor_ratio: floor / totalFloors,
+        total_floors: totalFloors,
+        dist_km: distKm,
+      };
+
+      let logPred = m.intercept;
+      const contribs = [];
+
+      const labels = {
+        log_area: 'Floorplate Area',
+        rooms: 'Rooms',
+        floor_ratio: 'Floor Ratio',
+        total_floors: 'Building Height',
+        dist_km: 'Distance to Center',
+      };
+
+      for (const k of Object.keys(nums)) {
+        const z = (nums[k] - m.num_mean[k]) / m.num_scale[k];
+        const c = z * m.num_coefs[k];
+        logPred += c;
+        contribs.push({ name: labels[k], val: c });
+      }
+
+      const cats = { district, building_type, property_type, condition };
+      const catLabels = {
+        district: `District (${district})`,
+        building_type: `Building (${building_type})`,
+        property_type: `Type (${property_type})`,
+        condition: `Condition (${condition})`,
+      };
+      for (const k of Object.keys(cats)) {
+        const c = (m.cat_coefs[k] && m.cat_coefs[k][cats[k]]) || 0;
+        logPred += c;
+        contribs.push({ name: catLabels[k], val: c });
+      }
+
+      const priceUsd = Math.expm1(logPred);
+      const low80 = Math.expm1(logPred - m.q80), high80 = Math.expm1(logPred + m.q80);
+      const low90 = Math.expm1(logPred - m.q90), high90 = Math.expm1(logPred + m.q90);
+      const fx = BUNDLE.exchange_rate.usd_to_uzs;
+
+      document.getElementById('pred-usd').textContent = fmtUSD(priceUsd);
+      document.getElementById('pred-uzs').textContent = `${fmtUZS(priceUsd * fx)}  (1 USD = ${fx.toLocaleString('en-US')} UZS)`;
+      document.getElementById('pred-ppsqm').textContent = `${fmtUSD(priceUsd / area)} / m²`;
+      const dInfo = BUNDLE.districts[district];
+      document.getElementById('dist-median').textContent = `${fmtUSD(dInfo.median_ppsqm)} / m² (${dInfo.count} listings)`;
+      document.getElementById('int-80').textContent = `${fmtUSD(low80)} – ${fmtUSD(high80)}`;
+      document.getElementById('int-90').textContent = `${fmtUSD(low90)} – ${fmtUSD(high90)}`;
+
+      contribs.sort((a, b) => Math.abs(b.val) - Math.abs(a.val));
+      const maxAbs = Math.max(0.05, ...contribs.map((c) => Math.abs(c.val)));
+      document.getElementById('factors').innerHTML = contribs.slice(0, 7).map((c) => {
+        const pct = Math.min(100, (Math.abs(c.val) / maxAbs) * 100);
+        const effPct = (Math.exp(c.val) - 1) * 100;
+        const sign = effPct >= 0 ? '+' : '';
+        return `
+          <div class="factor">
+            <span>${c.name}</span>
+            <div class="f-bar-bg"><div class="f-bar ${c.val >= 0 ? 'pos' : 'neg'}" style="width:${pct.toFixed(1)}%"></div></div>
+            <span style="text-align:right;font-weight:700;color:${c.val >= 0 ? '#4ade80' : '#fb7185'}">${sign}${effPct.toFixed(1)}%</span>
+          </div>`;
+      }).join('');
+    }
+
+    async function init() {
+      BUNDLE = await (await fetch('./tashkent_bundle.json')).json();
+      const cm = BUNDLE.champion_metrics;
+      document.getElementById('stats-row').innerHTML = [
+        ['Champion Model', `${cm.model_name.replace(' (Tuned)', '')} v${cm.model_version}`],
+        ['Val MAPE / ±15%', `${cm.val.mape_pct}% · ${cm.val.within_15pct}%`],
+        ['90% Conformal Cov.', `${cm.uncertainty.test_coverage_90_pct}%`],
+        ['Cleaned Listings', `${cm.total_listings.toLocaleString('en-US')} (12 districts)`],
+      ].map(([k, v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+
+      document.getElementById('model-footnote').textContent =
+        `Browser inference runs a log-price Ridge model calibrated on val.parquet (Val MAPE ${BUNDLE.browser_model.browser_val_mape_pct}%). Full CatBoost v${cm.model_version} (Val MAPE ${cm.val.mape_pct}%, TreeSHAP) runs in the Docker/FastAPI stack on GitHub.`;
+
+      const dSel = document.getElementById('district');
+      const dEntries = Object.entries(BUNDLE.districts).sort((a, b) => b[1].median_ppsqm - a[1].median_ppsqm);
+      for (const [name] of dEntries) {
+        const opt = document.createElement('option');
+        opt.value = name; opt.textContent = name;
+        if (name === 'Yakkasaroy') opt.selected = true;
+        dSel.appendChild(opt);
+      }
+
+      const maxP = dEntries[0][1].median_ppsqm;
+      document.getElementById('district-bars').innerHTML = dEntries.map(([name, info]) => `
+        <div class="dist-row">
+          <span>${name}</span>
+          <div class="d-bar-bg"><div class="d-bar" style="width:${((info.median_ppsqm / maxP) * 100).toFixed(1)}%"></div></div>
+          <span style="text-align:right;font-weight:700">${fmtUSD(info.median_ppsqm)}/m²</span>
+        </div>`).join('');
+
+      const initD = BUNDLE.districts[dSel.value];
+      currentLat = initD.lat; currentLon = initD.lon;
+
+      if (window.L) {
+      map = L.map('map', {minZoom: 9, maxZoom: 19}).setView([41.3111, 69.2797], 11);
+      const notice = document.getElementById('map-status');
+      const streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19, updateWhenIdle: true, keepBuffer: 1,
+        referrerPolicy: 'strict-origin-when-cross-origin',
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>'
+      });
+      streets.on('tileerror', () => {
+        notice.textContent = 'Some streets could not load. You can still select a district and calculate a price.';
+        notice.hidden = false;
+      });
+      streets.on('load', () => {
+        if (Array.from(document.querySelectorAll('#map .leaflet-tile')).every(el => el.naturalWidth > 0)) notice.hidden = true;
+      });
+      streets.addTo(map);
+
+      for (const pt of BUNDLE.sample_points) {
+        const ppsqm = pt.price / pt.area;
+        const col = ppsqm > 1700 ? '#f43f5e' : ppsqm > 1300 ? '#38bdf8' : '#22c55e';
+        L.circleMarker([pt.lat, pt.lon], { radius: 4, color: "#102739", fillColor: col, fillOpacity: 0.86, weight: 1 })
+          .bindPopup(`<b>${pt.district}</b><br>${fmtUSD(pt.price)} · ${pt.area} m² (${pt.rooms}R)`)
+          .addTo(map);
+      }
+
+      marker = L.marker([currentLat, currentLon]).addTo(map);
+      map.on('click', (e) => {
+        currentLat = e.latlng.lat; currentLon = e.latlng.lng;
+        marker?.setLatLng([currentLat, currentLon]);
+        predict();
+      });
+
+      } else {
+        document.getElementById('map').textContent='Map unavailable. District estimates are still available.';
+      }
+      dSel.addEventListener('change', () => {
+        const info = BUNDLE.districts[dSel.value];
+        currentLat = info.lat; currentLon = info.lon;
+        marker?.setLatLng([currentLat, currentLon]);
+        map?.panTo([currentLat, currentLon]);
+        predict();
+      });
+
+      ['area', 'rooms', 'floor', 'total_floors', 'building_type', 'property_type', 'condition'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', predict);
+        document.getElementById(id).addEventListener('change', predict);
+      });
+
+      predict();
+    }
+
+    init();
+  </script>
+</body>
+</html>

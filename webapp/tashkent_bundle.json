@@ -1,0 +1,2133 @@
+{
+  "exchange_rate": {
+    "usd_to_uzs": 12084.47,
+    "official_date": "05.12.2026",
+    "source": "Central Bank of Uzbekistan"
+  },
+  "champion_metrics": {
+    "model_name": "CatBoost Regressor (Tuned)",
+    "model_version": "1.1.0",
+    "val": {
+      "mae_usd": 14256.07,
+      "rmse_usd": 46895.26,
+      "r2": 0.7607,
+      "medae_usd": 5358.87,
+      "mape_pct": 9.96,
+      "mdape_pct": 6.36,
+      "within_10pct": 62.69,
+      "within_15pct": 77.4,
+      "within_20pct": 85.71
+    },
+    "test": {
+      "mae_usd": 20329.03,
+      "rmse_usd": 77822.01,
+      "r2": 0.6329,
+      "medae_usd": 6097.26,
+      "mape_pct": 12.18,
+      "mdape_pct": 7.28,
+      "within_10pct": 63.35,
+      "within_15pct": 76.69,
+      "within_20pct": 84.11
+    },
+    "uncertainty": {
+      "methodology": "Locally-Adaptive Split Conformal Prediction in log-price space calibrated on val.parquet (n=300)",
+      "test_coverage_80_pct": 77.33,
+      "test_coverage_90_pct": 88.98,
+      "median_width_80_usd": 21730.93,
+      "median_width_90_usd": 30790.17
+    },
+    "total_listings": 3133
+  },
+  "districts": {
+    "Bektemir": {
+      "count": 321,
+      "median_price_usd": 66622,
+      "median_area": 60.6,
+      "median_ppsqm": 1155,
+      "lat": 41.26342,
+      "lon": 69.37486,
+      "dist_center_km": 9.55
+    },
+    "Chilonzor": {
+      "count": 82,
+      "median_price_usd": 74000,
+      "median_area": 55.0,
+      "median_ppsqm": 1371,
+      "lat": 41.28723,
+      "lon": 69.20643,
+      "dist_center_km": 6.67
+    },
+    "Mirabad": {
+      "count": 337,
+      "median_price_usd": 115000,
+      "median_area": 68.0,
+      "median_ppsqm": 1674,
+      "lat": 41.28088,
+      "lon": 69.29707,
+      "dist_center_km": 3.66
+    },
+    "Mirzo Ulugbek": {
+      "count": 830,
+      "median_price_usd": 93000,
+      "median_area": 58.7,
+      "median_ppsqm": 1650,
+      "lat": 41.32729,
+      "lon": 69.331,
+      "dist_center_km": 4.65
+    },
+    "Olmazor": {
+      "count": 120,
+      "median_price_usd": 86951,
+      "median_area": 64.5,
+      "median_ppsqm": 1459,
+      "lat": 41.35317,
+      "lon": 69.25426,
+      "dist_center_km": 5.14
+    },
+    "Sergeli": {
+      "count": 57,
+      "median_price_usd": 68000,
+      "median_area": 60.0,
+      "median_ppsqm": 1069,
+      "lat": 41.22403,
+      "lon": 69.25145,
+      "dist_center_km": 9.96
+    },
+    "Shayxontohur": {
+      "count": 51,
+      "median_price_usd": 115000,
+      "median_area": 72.0,
+      "median_ppsqm": 1486,
+      "lat": 41.32202,
+      "lon": 69.23204,
+      "dist_center_km": 4.16
+    },
+    "Uchtepa": {
+      "count": 38,
+      "median_price_usd": 69000,
+      "median_area": 54.5,
+      "median_ppsqm": 1304,
+      "lat": 41.28479,
+      "lon": 69.17611,
+      "dist_center_km": 9.14
+    },
+    "Yakkasaroy": {
+      "count": 130,
+      "median_price_usd": 136500,
+      "median_area": 72.5,
+      "median_ppsqm": 1812,
+      "lat": 41.27858,
+      "lon": 69.25034,
+      "dist_center_km": 4.37
+    },
+    "Yangihayot": {
+      "count": 29,
+      "median_price_usd": 72000,
+      "median_area": 66.0,
+      "median_ppsqm": 1049,
+      "lat": 41.19619,
+      "lon": 69.2122,
+      "dist_center_km": 13.97
+    },
+    "Yashnobod": {
+      "count": 960,
+      "median_price_usd": 82814,
+      "median_area": 58.0,
+      "median_ppsqm": 1492,
+      "lat": 41.28316,
+      "lon": 69.33848,
+      "dist_center_km": 5.81
+    },
+    "Yunusobod": {
+      "count": 178,
+      "median_price_usd": 110000,
+      "median_area": 75.0,
+      "median_ppsqm": 1417,
+      "lat": 41.36402,
+      "lon": 69.28918,
+      "dist_center_km": 5.94
+    }
+  },
+  "browser_model": {
+    "intercept": 11.440605638462852,
+    "num_coefs": {
+      "log_area": 0.3601308457771582,
+      "rooms": 0.03557383535132303,
+      "floor_ratio": -0.026848282988351315,
+      "total_floors": 0.038198181424637434,
+      "dist_km": -0.12661999861289064
+    },
+    "num_mean": {
+      "log_area": 4.158124705245804,
+      "rooms": 2.4251824817518246,
+      "floor_ratio": 0.5934139748335449,
+      "total_floors": 10.748175182481752,
+      "dist_km": 5.959011592248446
+    },
+    "num_scale": {
+      "log_area": 0.4616253745050892,
+      "rooms": 1.0986325954745273,
+      "floor_ratio": 0.2822562613941708,
+      "total_floors": 5.153704672613942,
+      "dist_km": 2.7080450814806754
+    },
+    "cat_coefs": {
+      "district": {
+        "Bektemir": -0.07916362549486257,
+        "Chilonzor": 0.009516033244141553,
+        "Mirabad": 0.01132862023853391,
+        "Mirzo Ulugbek": 0.14008003750361744,
+        "Olmazor": -0.08995281036511715,
+        "Sergeli": -0.17888673110529607,
+        "Shayxontohur": 0.05867197940034886,
+        "Uchtepa": -0.0038724279445474757,
+        "Yakkasaroy": 0.1493818950167407,
+        "Yangihayot": 0.030130980581981832,
+        "Yashnobod": -0.052504997534994394,
+        "Yunusobod": 0.005271046459402872
+      },
+      "building_type": {
+        "New building": 0.01620750974489231,
+        "Secondary": -0.027330195222365697,
+        "Unknown": 0.011122685477485855
+      },
+      "property_type": {
+        "Apartment": -0.011122685477485487,
+        "House": -0.01027108929392667,
+        "Townhouse": 0.021393774771406825
+      },
+      "condition": {
+        "Cosmetic / Good": -0.02614229335929352,
+        "Euro / Modern": 0.06714067134862288,
+        "Needs renovation": -0.15917985364385256,
+        "Shell / Rough finish": -0.008394537041285361,
+        "Unknown": 0.1265760126957951
+      }
+    },
+    "q80": 0.20191,
+    "q90": 0.29961,
+    "browser_val_mape_pct": 13.24
+  },
+  "sample_points": [
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 61061,
+      "area": 38.9,
+      "rooms": 1,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.29592,
+      "lon": 69.25542,
+      "price": 270000,
+      "area": 180.0,
+      "rooms": 2,
+      "district": "Yakkasaroy"
+    },
+    {
+      "lat": 41.28088,
+      "lon": 69.29707,
+      "price": 75729,
+      "area": 40.1,
+      "rooms": 1,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.28991,
+      "lon": 69.35643,
+      "price": 63000,
+      "area": 45.0,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.27804,
+      "lon": 69.24467,
+      "price": 90000,
+      "area": 67.0,
+      "rooms": 3,
+      "district": "Yakkasaroy"
+    },
+    {
+      "lat": 41.30377,
+      "lon": 69.34429,
+      "price": 81858,
+      "area": 49.9,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 71260,
+      "area": 45.2,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.31509,
+      "lon": 69.30592,
+      "price": 108000,
+      "area": 74.0,
+      "rooms": 3,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.26342,
+      "lon": 69.37486,
+      "price": 34360,
+      "area": 31.6,
+      "rooms": 1,
+      "district": "Bektemir"
+    },
+    {
+      "lat": 41.26342,
+      "lon": 69.37486,
+      "price": 82360,
+      "area": 70.4,
+      "rooms": 3,
+      "district": "Bektemir"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 102137,
+      "area": 67.3,
+      "rooms": 3,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.26342,
+      "lon": 69.37486,
+      "price": 71817,
+      "area": 64.7,
+      "rooms": 2,
+      "district": "Bektemir"
+    },
+    {
+      "lat": 41.28196,
+      "lon": 69.25654,
+      "price": 260000,
+      "area": 125.0,
+      "rooms": 4,
+      "district": "Yakkasaroy"
+    },
+    {
+      "lat": 41.29989,
+      "lon": 69.29005,
+      "price": 87500,
+      "area": 54.0,
+      "rooms": 2,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.25576,
+      "lon": 69.35644,
+      "price": 65013,
+      "area": 60.0,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.28231,
+      "lon": 69.34066,
+      "price": 360000,
+      "area": 104.0,
+      "rooms": 3,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.32467,
+      "lon": 69.40883,
+      "price": 52432,
+      "area": 35.3,
+      "rooms": 1,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.25576,
+      "lon": 69.35644,
+      "price": 64161,
+      "area": 58.5,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.3341,
+      "lon": 69.32441,
+      "price": 114000,
+      "area": 42.0,
+      "rooms": 2,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.32731,
+      "lon": 69.31847,
+      "price": 81962,
+      "area": 39.3,
+      "rooms": 1,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.26342,
+      "lon": 69.37486,
+      "price": 92444,
+      "area": 76.5,
+      "rooms": 3,
+      "district": "Bektemir"
+    },
+    {
+      "lat": 41.36453,
+      "lon": 69.27905,
+      "price": 132500,
+      "area": 97.0,
+      "rooms": 3,
+      "district": "Yunusobod"
+    },
+    {
+      "lat": 41.29994,
+      "lon": 69.28841,
+      "price": 165000,
+      "area": 75.0,
+      "rooms": 3,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.28088,
+      "lon": 69.29707,
+      "price": 156231,
+      "area": 100.9,
+      "rooms": 4,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.32729,
+      "lon": 69.31848,
+      "price": 139812,
+      "area": 79.7,
+      "rooms": 3,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.32453,
+      "lon": 69.4079,
+      "price": 81375,
+      "area": 45.0,
+      "rooms": 1,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.31506,
+      "lon": 69.3291,
+      "price": 79500,
+      "area": 63.0,
+      "rooms": 2,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.31669,
+      "lon": 69.32549,
+      "price": 195000,
+      "area": 75.0,
+      "rooms": 3,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.3619,
+      "lon": 69.27706,
+      "price": 98000,
+      "area": 54.0,
+      "rooms": 3,
+      "district": "Yunusobod"
+    },
+    {
+      "lat": 41.30377,
+      "lon": 69.34429,
+      "price": 93199,
+      "area": 49.9,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.35317,
+      "lon": 69.25426,
+      "price": 93032,
+      "area": 71.3,
+      "rooms": 3,
+      "district": "Olmazor"
+    },
+    {
+      "lat": 41.354,
+      "lon": 69.33981,
+      "price": 45500,
+      "area": 32.2,
+      "rooms": 1,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.35317,
+      "lon": 69.25426,
+      "price": 83872,
+      "area": 53.6,
+      "rooms": 2,
+      "district": "Olmazor"
+    },
+    {
+      "lat": 41.25979,
+      "lon": 69.22071,
+      "price": 150000,
+      "area": 148.0,
+      "rooms": 4,
+      "district": "Yakkasaroy"
+    },
+    {
+      "lat": 41.25576,
+      "lon": 69.35644,
+      "price": 109446,
+      "area": 115.3,
+      "rooms": 4,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.26342,
+      "lon": 69.37486,
+      "price": 41662,
+      "area": 38.0,
+      "rooms": 1,
+      "district": "Bektemir"
+    },
+    {
+      "lat": 41.34981,
+      "lon": 69.331,
+      "price": 106081,
+      "area": 67.3,
+      "rooms": 3,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 67945,
+      "area": 44.1,
+      "rooms": 1,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.26342,
+      "lon": 69.37486,
+      "price": 65458,
+      "area": 64.4,
+      "rooms": 2,
+      "district": "Bektemir"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 112830,
+      "area": 76.4,
+      "rooms": 3,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.28088,
+      "lon": 69.29707,
+      "price": 107918,
+      "area": 66.8,
+      "rooms": 2,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.28013,
+      "lon": 69.25697,
+      "price": 97000,
+      "area": 70.0,
+      "rooms": 2,
+      "district": "Yakkasaroy"
+    },
+    {
+      "lat": 41.27889,
+      "lon": 69.26738,
+      "price": 220000,
+      "area": 101.0,
+      "rooms": 3,
+      "district": "Yakkasaroy"
+    },
+    {
+      "lat": 41.28088,
+      "lon": 69.29707,
+      "price": 91430,
+      "area": 54.5,
+      "rooms": 2,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 120358,
+      "area": 64.9,
+      "rooms": 3,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.34981,
+      "lon": 69.331,
+      "price": 128219,
+      "area": 66.0,
+      "rooms": 3,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.32467,
+      "lon": 69.40883,
+      "price": 53221,
+      "area": 36.6,
+      "rooms": 1,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.28088,
+      "lon": 69.29707,
+      "price": 160829,
+      "area": 86.8,
+      "rooms": 3,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.25576,
+      "lon": 69.35644,
+      "price": 67590,
+      "area": 60.0,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.28338,
+      "lon": 69.30751,
+      "price": 65000,
+      "area": 38.0,
+      "rooms": 1,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.28944,
+      "lon": 69.35999,
+      "price": 68052,
+      "area": 54.0,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.30377,
+      "lon": 69.34429,
+      "price": 135725,
+      "area": 75.0,
+      "rooms": 3,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 70167,
+      "area": 45.4,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.30377,
+      "lon": 69.34429,
+      "price": 87091,
+      "area": 54.7,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.28088,
+      "lon": 69.29707,
+      "price": 191103,
+      "area": 128.0,
+      "rooms": 4,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.28944,
+      "lon": 69.35999,
+      "price": 78361,
+      "area": 60.0,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.26501,
+      "lon": 69.19435,
+      "price": 52000,
+      "area": 52.0,
+      "rooms": 2,
+      "district": "Chilonzor"
+    },
+    {
+      "lat": 41.34981,
+      "lon": 69.331,
+      "price": 73298,
+      "area": 38.3,
+      "rooms": 1,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.32887,
+      "lon": 69.32843,
+      "price": 127000,
+      "area": 65.0,
+      "rooms": 4,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 127860,
+      "area": 66.3,
+      "rooms": 3,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.26342,
+      "lon": 69.37486,
+      "price": 40760,
+      "area": 28.3,
+      "rooms": 1,
+      "district": "Bektemir"
+    },
+    {
+      "lat": 41.30591,
+      "lon": 69.32314,
+      "price": 88000,
+      "area": 48.0,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.34981,
+      "lon": 69.331,
+      "price": 63430,
+      "area": 37.0,
+      "rooms": 2,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.28088,
+      "lon": 69.29707,
+      "price": 138410,
+      "area": 86.2,
+      "rooms": 3,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.28088,
+      "lon": 69.29707,
+      "price": 91473,
+      "area": 49.9,
+      "rooms": 2,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.34981,
+      "lon": 69.331,
+      "price": 64794,
+      "area": 37.3,
+      "rooms": 2,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.28944,
+      "lon": 69.35999,
+      "price": 69454,
+      "area": 49.1,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.29882,
+      "lon": 69.28998,
+      "price": 103500,
+      "area": 60.0,
+      "rooms": 2,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.28601,
+      "lon": 69.25377,
+      "price": 395000,
+      "area": 280.0,
+      "rooms": 6,
+      "district": "Yakkasaroy"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 86804,
+      "area": 60.0,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 81107,
+      "area": 42.0,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.37414,
+      "lon": 69.25842,
+      "price": 275000,
+      "area": 300.0,
+      "rooms": 4,
+      "district": "Yunusobod"
+    },
+    {
+      "lat": 41.28944,
+      "lon": 69.35999,
+      "price": 69439,
+      "area": 50.0,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.34981,
+      "lon": 69.331,
+      "price": 76096,
+      "area": 46.2,
+      "rooms": 2,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.25203,
+      "lon": 69.37346,
+      "price": 59000,
+      "area": 60.0,
+      "rooms": 2,
+      "district": "Bektemir"
+    },
+    {
+      "lat": 41.28088,
+      "lon": 69.29707,
+      "price": 132564,
+      "area": 82.5,
+      "rooms": 3,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.26342,
+      "lon": 69.37486,
+      "price": 126604,
+      "area": 90.0,
+      "rooms": 3,
+      "district": "Bektemir"
+    },
+    {
+      "lat": 41.32447,
+      "lon": 69.40444,
+      "price": 83925,
+      "area": 68.0,
+      "rooms": 2,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.28394,
+      "lon": 69.3088,
+      "price": 60000,
+      "area": 31.0,
+      "rooms": 1,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.29897,
+      "lon": 69.27044,
+      "price": 150000,
+      "area": 100.0,
+      "rooms": 4,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.32467,
+      "lon": 69.40883,
+      "price": 62196,
+      "area": 40.8,
+      "rooms": 2,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.28088,
+      "lon": 69.29707,
+      "price": 68749,
+      "area": 43.0,
+      "rooms": 1,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.35317,
+      "lon": 69.25426,
+      "price": 81835,
+      "area": 52.5,
+      "rooms": 2,
+      "district": "Olmazor"
+    },
+    {
+      "lat": 41.28088,
+      "lon": 69.29707,
+      "price": 80946,
+      "area": 49.3,
+      "rooms": 2,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 78599,
+      "area": 41.1,
+      "rooms": 1,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 71571,
+      "area": 45.2,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.29458,
+      "lon": 69.27695,
+      "price": 115000,
+      "area": 66.0,
+      "rooms": 2,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.32907,
+      "lon": 69.32039,
+      "price": 110000,
+      "area": 72.0,
+      "rooms": 2,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.28944,
+      "lon": 69.35999,
+      "price": 74123,
+      "area": 53.1,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.2909,
+      "lon": 69.19008,
+      "price": 69000,
+      "area": 50.0,
+      "rooms": 2,
+      "district": "Chilonzor"
+    },
+    {
+      "lat": 41.30377,
+      "lon": 69.34429,
+      "price": 45807,
+      "area": 28.3,
+      "rooms": 1,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.34981,
+      "lon": 69.331,
+      "price": 61327,
+      "area": 38.5,
+      "rooms": 1,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 106523,
+      "area": 67.4,
+      "rooms": 3,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 110497,
+      "area": 77.1,
+      "rooms": 3,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.32959,
+      "lon": 69.26739,
+      "price": 300000,
+      "area": 150.0,
+      "rooms": 4,
+      "district": "Shayxontohur"
+    },
+    {
+      "lat": 41.25576,
+      "lon": 69.35644,
+      "price": 99950,
+      "area": 90.8,
+      "rooms": 4,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.33543,
+      "lon": 69.37535,
+      "price": 95000,
+      "area": 85.0,
+      "rooms": 3,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.26795,
+      "lon": 69.27861,
+      "price": 58000,
+      "area": 45.0,
+      "rooms": 1,
+      "district": "Sergeli"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 99744,
+      "area": 66.0,
+      "rooms": 3,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.30846,
+      "lon": 69.30863,
+      "price": 76000,
+      "area": 58.0,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.31137,
+      "lon": 69.33617,
+      "price": 179000,
+      "area": 110.0,
+      "rooms": 4,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.20061,
+      "lon": 69.25732,
+      "price": 45000,
+      "area": 73.0,
+      "rooms": 2,
+      "district": "Sergeli"
+    },
+    {
+      "lat": 41.31985,
+      "lon": 69.24979,
+      "price": 114300,
+      "area": 84.0,
+      "rooms": 4,
+      "district": "Shayxontohur"
+    },
+    {
+      "lat": 41.32729,
+      "lon": 69.31848,
+      "price": 168044,
+      "area": 82.4,
+      "rooms": 3,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.30716,
+      "lon": 69.33665,
+      "price": 182000,
+      "area": 90.0,
+      "rooms": 4,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.26828,
+      "lon": 69.18753,
+      "price": 64000,
+      "area": 50.0,
+      "rooms": 2,
+      "district": "Chilonzor"
+    },
+    {
+      "lat": 41.32462,
+      "lon": 69.40824,
+      "price": 221049,
+      "area": 149.9,
+      "rooms": 3,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 119993,
+      "area": 66.2,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.27019,
+      "lon": 69.2567,
+      "price": 125000,
+      "area": 100.0,
+      "rooms": 4,
+      "district": "Yakkasaroy"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 63637,
+      "area": 31.5,
+      "rooms": 1,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.28167,
+      "lon": 69.16501,
+      "price": 69000,
+      "area": 77.0,
+      "rooms": 3,
+      "district": "Uchtepa"
+    },
+    {
+      "lat": 41.28944,
+      "lon": 69.35999,
+      "price": 73570,
+      "area": 54.0,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.19387,
+      "lon": 69.22424,
+      "price": 230000,
+      "area": 222.0,
+      "rooms": 2,
+      "district": "Yangihayot"
+    },
+    {
+      "lat": 41.25576,
+      "lon": 69.35644,
+      "price": 37210,
+      "area": 31.5,
+      "rooms": 1,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.35317,
+      "lon": 69.25426,
+      "price": 65823,
+      "area": 41.4,
+      "rooms": 2,
+      "district": "Olmazor"
+    },
+    {
+      "lat": 41.28405,
+      "lon": 69.34087,
+      "price": 24000,
+      "area": 20.0,
+      "rooms": 1,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.34981,
+      "lon": 69.331,
+      "price": 127929,
+      "area": 67.0,
+      "rooms": 3,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.28496,
+      "lon": 69.18575,
+      "price": 58500,
+      "area": 36.0,
+      "rooms": 2,
+      "district": "Uchtepa"
+    },
+    {
+      "lat": 41.31791,
+      "lon": 69.3709,
+      "price": 880000,
+      "area": 500.0,
+      "rooms": 8,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.2695,
+      "lon": 69.24145,
+      "price": 103500,
+      "area": 57.0,
+      "rooms": 3,
+      "district": "Yakkasaroy"
+    },
+    {
+      "lat": 41.35317,
+      "lon": 69.25426,
+      "price": 100865,
+      "area": 76.0,
+      "rooms": 3,
+      "district": "Olmazor"
+    },
+    {
+      "lat": 41.28944,
+      "lon": 69.35999,
+      "price": 68612,
+      "area": 49.1,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.38,
+      "lon": 69.31037,
+      "price": 250000,
+      "area": 250.0,
+      "rooms": 8,
+      "district": "Yunusobod"
+    },
+    {
+      "lat": 41.28088,
+      "lon": 69.29707,
+      "price": 138502,
+      "area": 82.7,
+      "rooms": 3,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.32447,
+      "lon": 69.4078,
+      "price": 104700,
+      "area": 67.0,
+      "rooms": 2,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 118169,
+      "area": 64.6,
+      "rooms": 3,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.26919,
+      "lon": 69.32036,
+      "price": 68000,
+      "area": 71.0,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.29358,
+      "lon": 69.22235,
+      "price": 52000,
+      "area": 28.0,
+      "rooms": 1,
+      "district": "Chilonzor"
+    },
+    {
+      "lat": 41.28306,
+      "lon": 69.35968,
+      "price": 63000,
+      "area": 65.0,
+      "rooms": 3,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.27765,
+      "lon": 69.22093,
+      "price": 75500,
+      "area": 50.0,
+      "rooms": 2,
+      "district": "Chilonzor"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 114764,
+      "area": 62.2,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.32462,
+      "lon": 69.40824,
+      "price": 96458,
+      "area": 71.0,
+      "rooms": 2,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.37076,
+      "lon": 69.293,
+      "price": 112990,
+      "area": 84.0,
+      "rooms": 3,
+      "district": "Yunusobod"
+    },
+    {
+      "lat": 41.26342,
+      "lon": 69.37486,
+      "price": 43666,
+      "area": 40.9,
+      "rooms": 1,
+      "district": "Bektemir"
+    },
+    {
+      "lat": 41.25596,
+      "lon": 69.35648,
+      "price": 56221,
+      "area": 40.9,
+      "rooms": 1,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.30949,
+      "lon": 69.29162,
+      "price": 240000,
+      "area": 80.0,
+      "rooms": 3,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.32467,
+      "lon": 69.40883,
+      "price": 45229,
+      "area": 30.7,
+      "rooms": 1,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.36333,
+      "lon": 69.29149,
+      "price": 111000,
+      "area": 46.8,
+      "rooms": 2,
+      "district": "Yunusobod"
+    },
+    {
+      "lat": 41.25576,
+      "lon": 69.35644,
+      "price": 127484,
+      "area": 115.5,
+      "rooms": 4,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.30377,
+      "lon": 69.34429,
+      "price": 112528,
+      "area": 68.1,
+      "rooms": 3,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.33259,
+      "lon": 69.32826,
+      "price": 82400,
+      "area": 55.0,
+      "rooms": 2,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 93686,
+      "area": 64.9,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.35048,
+      "lon": 69.3294,
+      "price": 135000,
+      "area": 82.0,
+      "rooms": 3,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.28088,
+      "lon": 69.29707,
+      "price": 112846,
+      "area": 70.0,
+      "rooms": 2,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.28171,
+      "lon": 69.30684,
+      "price": 88000,
+      "area": 60.0,
+      "rooms": 3,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 116741,
+      "area": 64.1,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.32744,
+      "lon": 69.33198,
+      "price": 90000,
+      "area": 34.0,
+      "rooms": 2,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.33495,
+      "lon": 69.26202,
+      "price": 112000,
+      "area": 44.0,
+      "rooms": 2,
+      "district": "Shayxontohur"
+    },
+    {
+      "lat": 41.291,
+      "lon": 69.29923,
+      "price": 115000,
+      "area": 51.0,
+      "rooms": 3,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.24564,
+      "lon": 69.30069,
+      "price": 85000,
+      "area": 92.0,
+      "rooms": 4,
+      "district": "Sergeli"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 72694,
+      "area": 45.5,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.25596,
+      "lon": 69.35648,
+      "price": 90505,
+      "area": 62.6,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.25596,
+      "lon": 69.35648,
+      "price": 68818,
+      "area": 47.6,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.28944,
+      "lon": 69.35999,
+      "price": 69439,
+      "area": 50.0,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.28088,
+      "lon": 69.29707,
+      "price": 89511,
+      "area": 53.3,
+      "rooms": 2,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.2878,
+      "lon": 69.29582,
+      "price": 85000,
+      "area": 45.0,
+      "rooms": 2,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.32467,
+      "lon": 69.40883,
+      "price": 74473,
+      "area": 52.9,
+      "rooms": 2,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.26342,
+      "lon": 69.37486,
+      "price": 48707,
+      "area": 45.1,
+      "rooms": 1,
+      "district": "Bektemir"
+    },
+    {
+      "lat": 41.33948,
+      "lon": 69.29191,
+      "price": 130000,
+      "area": 75.0,
+      "rooms": 3,
+      "district": "Yunusobod"
+    },
+    {
+      "lat": 41.30369,
+      "lon": 69.31072,
+      "price": 249000,
+      "area": 130.0,
+      "rooms": 4,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.35317,
+      "lon": 69.25426,
+      "price": 97763,
+      "area": 65.3,
+      "rooms": 3,
+      "district": "Olmazor"
+    },
+    {
+      "lat": 41.30524,
+      "lon": 69.27377,
+      "price": 89500,
+      "area": 33.0,
+      "rooms": 1,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.25576,
+      "lon": 69.35644,
+      "price": 109494,
+      "area": 115.3,
+      "rooms": 4,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.25576,
+      "lon": 69.35644,
+      "price": 37244,
+      "area": 31.8,
+      "rooms": 1,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.34981,
+      "lon": 69.331,
+      "price": 89953,
+      "area": 59.2,
+      "rooms": 2,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.28088,
+      "lon": 69.29707,
+      "price": 107918,
+      "area": 66.8,
+      "rooms": 2,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.26342,
+      "lon": 69.37486,
+      "price": 56074,
+      "area": 45.5,
+      "rooms": 1,
+      "district": "Bektemir"
+    },
+    {
+      "lat": 41.34981,
+      "lon": 69.331,
+      "price": 90657,
+      "area": 58.1,
+      "rooms": 2,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.31386,
+      "lon": 69.32874,
+      "price": 90000,
+      "area": 60.0,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.28088,
+      "lon": 69.29707,
+      "price": 190183,
+      "area": 101.7,
+      "rooms": 4,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.26342,
+      "lon": 69.37486,
+      "price": 45559,
+      "area": 41.1,
+      "rooms": 1,
+      "district": "Bektemir"
+    },
+    {
+      "lat": 41.31546,
+      "lon": 69.23191,
+      "price": 89000,
+      "area": 55.0,
+      "rooms": 2,
+      "district": "Shayxontohur"
+    },
+    {
+      "lat": 41.28326,
+      "lon": 69.33621,
+      "price": 52000,
+      "area": 54.0,
+      "rooms": 3,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.33643,
+      "lon": 69.25846,
+      "price": 114000,
+      "area": 60.0,
+      "rooms": 2,
+      "district": "Shayxontohur"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 75734,
+      "area": 41.7,
+      "rooms": 1,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.26342,
+      "lon": 69.37486,
+      "price": 50123,
+      "area": 46.5,
+      "rooms": 1,
+      "district": "Bektemir"
+    },
+    {
+      "lat": 41.28088,
+      "lon": 69.29707,
+      "price": 112467,
+      "area": 69.7,
+      "rooms": 2,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.33697,
+      "lon": 69.17143,
+      "price": 107500,
+      "area": 104.0,
+      "rooms": 4,
+      "district": "Shayxontohur"
+    },
+    {
+      "lat": 41.32197,
+      "lon": 69.3028,
+      "price": 118500,
+      "area": 72.0,
+      "rooms": 3,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.32888,
+      "lon": 69.32842,
+      "price": 100000,
+      "area": 50.0,
+      "rooms": 2,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 117090,
+      "area": 77.7,
+      "rooms": 3,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.34981,
+      "lon": 69.331,
+      "price": 87563,
+      "area": 58.7,
+      "rooms": 2,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.29925,
+      "lon": 69.26828,
+      "price": 185000,
+      "area": 95.0,
+      "rooms": 3,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.32459,
+      "lon": 69.33625,
+      "price": 46500,
+      "area": 23.0,
+      "rooms": 1,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.28593,
+      "lon": 69.25543,
+      "price": 155000,
+      "area": 66.0,
+      "rooms": 3,
+      "district": "Yakkasaroy"
+    },
+    {
+      "lat": 41.32462,
+      "lon": 69.40824,
+      "price": 67318,
+      "area": 47.5,
+      "rooms": 2,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.28088,
+      "lon": 69.29707,
+      "price": 104729,
+      "area": 66.9,
+      "rooms": 2,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.31663,
+      "lon": 69.22862,
+      "price": 340000,
+      "area": 76.0,
+      "rooms": 2,
+      "district": "Shayxontohur"
+    },
+    {
+      "lat": 41.30531,
+      "lon": 69.32773,
+      "price": 168000,
+      "area": 86.0,
+      "rooms": 3,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.30092,
+      "lon": 69.31203,
+      "price": 53000,
+      "area": 40.0,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.26342,
+      "lon": 69.37486,
+      "price": 82048,
+      "area": 69.8,
+      "rooms": 3,
+      "district": "Bektemir"
+    },
+    {
+      "lat": 41.28088,
+      "lon": 69.29707,
+      "price": 131186,
+      "area": 76.8,
+      "rooms": 3,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.36201,
+      "lon": 69.30661,
+      "price": 883779,
+      "area": 600.0,
+      "rooms": 2,
+      "district": "Yunusobod"
+    },
+    {
+      "lat": 41.36912,
+      "lon": 69.26594,
+      "price": 255000,
+      "area": 116.0,
+      "rooms": 3,
+      "district": "Yunusobod"
+    },
+    {
+      "lat": 41.25571,
+      "lon": 69.34609,
+      "price": 145000,
+      "area": 164.7,
+      "rooms": 5,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.282,
+      "lon": 69.29664,
+      "price": 55872,
+      "area": 33.0,
+      "rooms": 1,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.28088,
+      "lon": 69.29707,
+      "price": 126693,
+      "area": 76.8,
+      "rooms": 3,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.27589,
+      "lon": 69.17506,
+      "price": 69000,
+      "area": 52.0,
+      "rooms": 2,
+      "district": "Uchtepa"
+    },
+    {
+      "lat": 41.26342,
+      "lon": 69.37486,
+      "price": 91555,
+      "area": 90.5,
+      "rooms": 3,
+      "district": "Bektemir"
+    },
+    {
+      "lat": 41.28944,
+      "lon": 69.35999,
+      "price": 69454,
+      "area": 49.1,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.30377,
+      "lon": 69.34429,
+      "price": 156500,
+      "area": 99.7,
+      "rooms": 3,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 109402,
+      "area": 60.9,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.33372,
+      "lon": 69.24932,
+      "price": 97000,
+      "area": 72.0,
+      "rooms": 3,
+      "district": "Olmazor"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 153909,
+      "area": 108.4,
+      "rooms": 4,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.32731,
+      "lon": 69.31847,
+      "price": 87738,
+      "area": 41.0,
+      "rooms": 1,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.31963,
+      "lon": 69.35392,
+      "price": 119500,
+      "area": 100.0,
+      "rooms": 3,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 72470,
+      "area": 45.3,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.33795,
+      "lon": 69.17374,
+      "price": 61000,
+      "area": 56.0,
+      "rooms": 2,
+      "district": "Shayxontohur"
+    },
+    {
+      "lat": 41.34981,
+      "lon": 69.331,
+      "price": 63238,
+      "area": 37.1,
+      "rooms": 1,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 109829,
+      "area": 72.2,
+      "rooms": 3,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.35164,
+      "lon": 69.38885,
+      "price": 125000,
+      "area": 83.0,
+      "rooms": 3,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.26342,
+      "lon": 69.37486,
+      "price": 91386,
+      "area": 90.2,
+      "rooms": 3,
+      "district": "Bektemir"
+    },
+    {
+      "lat": 41.26818,
+      "lon": 69.23395,
+      "price": 105000,
+      "area": 64.0,
+      "rooms": 2,
+      "district": "Yakkasaroy"
+    },
+    {
+      "lat": 41.20471,
+      "lon": 69.2106,
+      "price": 79500,
+      "area": 71.0,
+      "rooms": 2,
+      "district": "Yangihayot"
+    },
+    {
+      "lat": 41.33089,
+      "lon": 69.32856,
+      "price": 95000,
+      "area": 63.0,
+      "rooms": 3,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.34647,
+      "lon": 69.35693,
+      "price": 50000,
+      "area": 34.8,
+      "rooms": 1,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.32467,
+      "lon": 69.40883,
+      "price": 59619,
+      "area": 33.5,
+      "rooms": 1,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.29411,
+      "lon": 69.25974,
+      "price": 220000,
+      "area": 105.0,
+      "rooms": 3,
+      "district": "Yakkasaroy"
+    },
+    {
+      "lat": 41.26342,
+      "lon": 69.37486,
+      "price": 62142,
+      "area": 46.9,
+      "rooms": 1,
+      "district": "Bektemir"
+    },
+    {
+      "lat": 41.28265,
+      "lon": 69.2276,
+      "price": 131000,
+      "area": 75.0,
+      "rooms": 3,
+      "district": "Chilonzor"
+    },
+    {
+      "lat": 41.3154,
+      "lon": 69.29124,
+      "price": 157000,
+      "area": 86.0,
+      "rooms": 3,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.31467,
+      "lon": 69.32318,
+      "price": 65000,
+      "area": 30.0,
+      "rooms": 1,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.19446,
+      "lon": 69.2038,
+      "price": 43000,
+      "area": 40.0,
+      "rooms": 1,
+      "district": "Yangihayot"
+    },
+    {
+      "lat": 41.34981,
+      "lon": 69.331,
+      "price": 60438,
+      "area": 37.9,
+      "rooms": 1,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.28316,
+      "lon": 69.30658,
+      "price": 132133,
+      "area": 91.7,
+      "rooms": 3,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.28088,
+      "lon": 69.29707,
+      "price": 90812,
+      "area": 55.0,
+      "rooms": 2,
+      "district": "Mirabad"
+    },
+    {
+      "lat": 41.35317,
+      "lon": 69.25426,
+      "price": 87048,
+      "area": 64.8,
+      "rooms": 3,
+      "district": "Olmazor"
+    },
+    {
+      "lat": 41.32731,
+      "lon": 69.31847,
+      "price": 79753,
+      "area": 39.2,
+      "rooms": 1,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.30583,
+      "lon": 69.32775,
+      "price": 350000,
+      "area": 154.0,
+      "rooms": 4,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.31658,
+      "lon": 69.32103,
+      "price": 117000,
+      "area": 75.0,
+      "rooms": 3,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.34981,
+      "lon": 69.331,
+      "price": 91375,
+      "area": 59.0,
+      "rooms": 2,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.37186,
+      "lon": 69.21653,
+      "price": 390000,
+      "area": 450.0,
+      "rooms": 12,
+      "district": "Olmazor"
+    },
+    {
+      "lat": 41.22187,
+      "lon": 69.22222,
+      "price": 114000,
+      "area": 120.0,
+      "rooms": 5,
+      "district": "Sergeli"
+    },
+    {
+      "lat": 41.30278,
+      "lon": 69.29132,
+      "price": 125000,
+      "area": 68.0,
+      "rooms": 2,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.30943,
+      "lon": 69.311,
+      "price": 75000,
+      "area": 45.0,
+      "rooms": 1,
+      "district": "Yashnobod"
+    },
+    {
+      "lat": 41.26342,
+      "lon": 69.37486,
+      "price": 89714,
+      "area": 76.4,
+      "rooms": 3,
+      "district": "Bektemir"
+    },
+    {
+      "lat": 41.34981,
+      "lon": 69.331,
+      "price": 128787,
+      "area": 55.0,
+      "rooms": 1,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.34878,
+      "lon": 69.34016,
+      "price": 145000,
+      "area": 90.0,
+      "rooms": 4,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.31501,
+      "lon": 69.30826,
+      "price": 135000,
+      "area": 77.0,
+      "rooms": 3,
+      "district": "Mirzo Ulugbek"
+    },
+    {
+      "lat": 41.38105,
+      "lon": 69.30277,
+      "price": 93000,
+      "area": 100.0,
+      "rooms": 4,
+      "district": "Yunusobod"
+    }
+  ]
+}
