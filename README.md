@@ -139,3 +139,13 @@ Documented in [docs/LIMITATIONS.md](./docs/LIMITATIONS.md):
 - Collect explicit land-plot area (`сотки`), residential complex (`ЖК`) tier dictionary, and distance to nearest Tashkent Metro station entrance across all sources.
 - Train a separate specialized sub-model for detached houses/land vs multi-story apartments.
 - Add automated weekly scheduled collection + drift monitoring (`PSI` / conformal coverage tracking) to capture longitudinal price trends across quarters.
+
+## Shahar bo‘yicha bahoni tekshirish
+
+`cities.html` sahifasida 65 m² va 2 xona tanlang. Model bahosini shahardagi e’lonlarning 1 m² uchun median narxi × maydon bilan solishtiring. Shaharlar jadvali va TXT faylga test hajmi va tarixiy median xato qo‘shildi. 17 ta sotuv va 11 ta ijara bahosi uchun saqlangan formula tekshirildi.
+
+35 tadan kam e’lon bo‘lsa baho, 10 tadan kam test misoli bo‘lsa shahar xatosi ko‘rsatilmaydi. Solishtirish joriy e’lonlarga tegishli. Yangi vaqt davri va haqiqiy bitimlar tekshirilmagan.
+
+```bash
+node --test test_estimate.mjs
+```

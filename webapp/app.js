@@ -1,4 +1,5 @@
 import {$,html,esc,table,action,load,field,notice,n,stat,pct,plot,save} from './tools.js'
+import {estimate} from './estimate.mjs'
 const r=await load('report.json'),points=await load('points.json'),usd=v=>'$'+n(v,0)
 html('#work',`<div class="between"><a href="./">Toshkent · tumanlar va interaktiv xarita ↗</a><a href="regional.html">Avvalgi hududiy model ↗</a></div>
 <div class="split"><form class="panel stack" id="home"><h2>Kvartira</h2><div class="fields"><label>Shahar<select name="city">${Object.entries(r.sale.cities).map(([id,c])=>`<option value="${id}" ${id==='tashkent'?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
@@ -27,18 +28,24 @@ function render(){
  document.querySelectorAll('[data-city]').forEach(g=>g.onclick=()=>{f.city.value=g.dataset.city;render()})
  compare.hidden=true
  if(!f.checkValidity()||+p.floor>+p.floors||!c?.enabled)return html('#out',c?.enabled?'Maydon va qavatlarni tekshiring.':'Ushbu bozor uchun e’lonlar yetarli emas.')
- const v=[Math.log(a/60),25*p.rooms/a-1,p.floor/p.floors,Math.log(p.floors/5),+(p.market==='primary')]
- const price=a*Math.exp(c.bias+v.reduce((s,x,i)=>s+x*d.coef[i],0))
- const rows=entries.filter(([,city])=>city.enabled).map(([,city])=>{
-  const value=a*Math.exp(city.bias+v.reduce((s,x,i)=>s+x*d.coef[i],0))
-  return {city:city.name,price:Math.round(value),delta:Math.round(value-price),count:city.n}
+ const result=estimate(d,c,p)
+ if(!result)return html('#out','Baho uchun ma’lumot yetarli emas.')
+ const {price,reference,relative,error}=result
+ const rows=entries.flatMap(([,city])=>{
+  const item=estimate(d,city,p)
+  if(!item)return []
+  return [{city:city.name,price:Math.round(item.price),delta:Math.round(item.price)-Math.round(price),
+   count:city.n,test:item.test,error:item.error==null?'—':pct(item.error,2)}]
  }).sort((a,b)=>a.price-b.price)
  compare.hidden=false
- const columns=['Shahar',rent?'Ijara / oy':'Sotuv',esc(c.name)+' bilan farq','E’lon']
- html('#marketRows',table(columns,rows.map(x=>[x.city,usd(x.price),x.delta>0?'+'+n(x.delta,0):n(x.delta,0),x.count])))
+ const columns=['Shahar',rent?'Ijara / oy':'Sotuv',c.name+' bilan farq','E’lon','Test','Median xato']
+ html('#marketRows',table(columns,rows.map(x=>[x.city,usd(x.price),x.delta>0?'+'+n(x.delta,0):n(x.delta,0),x.count,x.test,x.error])))
  compare.querySelector('button').onclick=()=>save('shaharlar.txt',d.snapshot+' · USD · '+p.sqm+' m² · '+p.rooms+' xona · '+p.floor+'/'+p.floors+' · '+p.market+'\n'+[columns,...rows.map(x=>Object.values(x))].map(r=>r.join('\t')).join('\n'))
 
- html('#out',`<small>${esc(c.name)} · ${rent?'oylik ijara':'sotuv'} · ${d.snapshot}</small><strong class="big stat">${usd(price)}</strong><p>${n(price/a)} USD/m² · ${c.n} ta e’lon · Median xato ${err(c.mdape)}</p>${+p.asking?`<b>E’lon bahodan ${pct(Math.abs(p.asking/price-1))} ${p.asking>price?'yuqori':'past'}</b>`:''}<small>Taxminiy e’lon narxi. Bitim narxi va kelajakdagi o‘sishni ko‘rsatmaydi.</small>`)
+ html('#out',`<small>${esc(c.name)} · ${rent?'oylik ijara':'sotuv'} · ${d.snapshot}</small><strong class="big stat">${usd(price)}</strong><p>${n(price/a)} USD/m² · ${c.n} ta e’lon · Testda ${c.test} ta misol</p>
+ <p>${error==null?'Bu shaharda median xatoni ko‘rsatish uchun kamida 10 ta test misoli kerak.':'Shahar bo‘yicha tarixiy median xato '+err(error)+'.'}</p>
+ <p>Shahar medianasi × maydon · <b>${usd(reference)}</b><br>Model bahosining farqi ${relative>0?'+':''}${pct(relative,1)}</p>
+ <small>Bu solishtirishda faqat maydon va shahar hisobga olingan. Median xato bitta kvartira uchun kafolatlangan chegara bermaydi.</small>${+p.asking?`<b>E’lon bahodan ${pct(Math.abs(p.asking/price-1))} ${p.asking>price?'yuqori':'past'}</b>`:''}<br><small>Taxminiy e’lon narxi. Bitim narxi va kelajakdagi o‘sishni ko‘rsatmaydi.</small>`)
 }
 f.oninput=render;f.onsubmit=action(render)
 function poi(){
