@@ -41,7 +41,7 @@ class PropertyPredictionRequest(BaseModel):
     property_type: str = Field(
         default="Apartment",
         max_length=32,
-        description="Property category: 'Apartment', 'House', or 'Townhouse'.",
+        description="Property category: Apartment is currently valuated. House and Townhouse requests abstain (422).",
     )
     condition: str = Field(
         default="Unknown",
