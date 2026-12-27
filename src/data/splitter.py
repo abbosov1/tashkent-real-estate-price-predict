@@ -63,34 +63,43 @@ def create_temporal_split(
     train_frac: float = 0.70,
     val_frac: float = 0.15,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Split by both group and strict UTC time; purge groups spanning cutoffs.
+
+    Each retained group is wholly in one partition. Records with unknown time
+    cannot establish chronology, and crossing groups are excluded instead of
+    leaking future relistings into training or older rows into validation.
     """
-    Create chronological Oldest -> Validation -> Latest split on records with reliable
-    `published_at` timestamps, assigning entire `property_group_id` clusters by earliest timestamp
-    so relisted properties never cross temporal partitions.
-    """
-    ts_df = df[df["published_at"].notna()].copy()
+    if not (0 < train_frac < 1 and 0 < val_frac < 1 and train_frac + val_frac < 1):
+        raise ValueError("train_frac and val_frac must be positive and sum to less than one")
+    ts_df = df[df["published_at"].notna() & df["property_group_id"].notna()].copy()
     ts_df["_pub_dt"] = pd.to_datetime(ts_df["published_at"], utc=True, errors="coerce")
     ts_df = ts_df[ts_df["_pub_dt"].notna()].reset_index(drop=True)
+    bounds = ts_df.groupby("property_group_id")["_pub_dt"].agg(["min", "max"])
+    starts = bounds["min"].sort_values()
+    n_g = len(starts)
+    n_train = int(round(n_g * train_frac))
+    n_val = int(round(n_g * val_frac))
+    if min(n_train, n_val, n_g - n_train - n_val) < 1:
+        raise ValueError("Too few timestamped property groups for three partitions")
+    cutoff_val, cutoff_test = starts.iloc[n_train], starts.iloc[n_train + n_val]
+    if cutoff_val >= cutoff_test:
+        raise ValueError("Not enough distinct publication times for strict partitions")
+    train_groups = bounds.index[bounds["max"] < cutoff_val]
+    val_groups = bounds.index[(bounds["min"] >= cutoff_val) & (bounds["max"] < cutoff_test)]
+    test_groups = bounds.index[bounds["min"] >= cutoff_test]
 
-    # Order groups by their earliest timestamp to prevent forward-in-time group leakage
-    grp_order = (
-        ts_df.groupby("property_group_id")["_pub_dt"]
-        .min()
-        .sort_values(ascending=True)
+    parts = tuple(
+        ts_df[ts_df["property_group_id"].isin(group_ids)]
+        .sort_values("_pub_dt", kind="stable").reset_index(drop=True)
+        for group_ids in (train_groups, val_groups, test_groups)
     )
-    ordered_groups = grp_order.index.tolist()
-    n_g = len(ordered_groups)
-    n_train_g = int(round(n_g * train_frac))
-    n_val_g = int(round(n_g * val_frac))
-
-    train_groups = set(ordered_groups[:n_train_g])
-    val_groups = set(ordered_groups[n_train_g : n_train_g + n_val_g])
-    test_groups = set(ordered_groups[n_train_g + n_val_g :])
-
-    t_train = ts_df[ts_df["property_group_id"].isin(train_groups)].sort_values("_pub_dt").drop(columns=["_pub_dt"]).reset_index(drop=True)
-    t_val = ts_df[ts_df["property_group_id"].isin(val_groups)].sort_values("_pub_dt").drop(columns=["_pub_dt"]).reset_index(drop=True)
-    t_test = ts_df[ts_df["property_group_id"].isin(test_groups)].sort_values("_pub_dt").drop(columns=["_pub_dt"]).reset_index(drop=True)
-    return t_train, t_val, t_test
+    if any(part.empty for part in parts):
+        raise ValueError("Strict time/group split has an empty partition; collect more dated groups")
+    if not (parts[0]["_pub_dt"].max() < parts[1]["_pub_dt"].min()
+            and parts[1]["_pub_dt"].max() < parts[2]["_pub_dt"].min()):
+        raise RuntimeError("Temporal partition leakage")
+    return (parts[0].drop(columns=["_pub_dt"]), parts[1].drop(columns=["_pub_dt"]),
+            parts[2].drop(columns=["_pub_dt"]))
 
 
 def get_group_cv_splits(
@@ -172,6 +181,8 @@ def build_and_save_splits(
             "mean_price_usd": round(float(pdf[TARGET_COLUMN].mean()), 2) if len(pdf) else None,
         }
 
+    dated_rows = int((pd.to_datetime(df["published_at"], utc=True, errors="coerce").notna() & df["property_group_id"].notna()).sum())
+    temporal_retained = len(t_train) + len(t_val) + len(t_test)
     manifest: dict[str, Any] = {
         "created_at": datetime.now(UTC).isoformat(),
         "random_seed": seed,
@@ -184,7 +195,13 @@ def build_and_save_splits(
         },
         "temporal_subset_evaluation": {
             "description": "Chronological split on Realt24 subset carrying verified ISO-8601 published_at timestamps",
-            "total_timestamped_rows": len(t_train) + len(t_val) + len(t_test),
+            "total_timestamped_rows": dated_rows,
+            "retained_rows": temporal_retained,
+            "purged_cross_cutoff_rows": dated_rows - temporal_retained,
+            "strict_chronology_verified": True,
+            "train_min_published_at": str(t_train["published_at"].min()),
+            "val_min_published_at": str(t_val["published_at"].min()),
+            "test_min_published_at": str(t_test["published_at"].min()),
             "train_rows": len(t_train),
             "val_rows": len(t_val),
             "test_rows": len(t_test),
@@ -249,7 +266,7 @@ Real estate portals contain relisted and multi-agency near-duplicate apartments.
 ---
 
 ## 2. Temporal Split Strategy (`Realt24` Timestamped Subset)
-- Because `Tashkent Etagi` catalog pages do not expose publication timestamps (`published_at = null`), whereas `Realt24.uz` provides exact UTC `publishedAt` timestamps (`n = {ts_info['total_timestamped_rows']}`), we persist a dedicated chronological split (`temporal_train.parquet`: `{ts_info['train_rows']}`, `temporal_val.parquet`: `{ts_info['val_rows']}`, `temporal_test.parquet`: `{ts_info['test_rows']}`) ordered by earliest group publication timestamp to audit forward-in-time stability without fabricating timestamps for Etagi records.
+- Because `Tashkent Etagi` catalog pages do not expose publication timestamps (`published_at = null`), whereas `Realt24.uz` provides exact UTC `publishedAt` timestamps (`n = {ts_info['total_timestamped_rows']}`), we persist a dedicated chronological split (`temporal_train.parquet`: `{ts_info['train_rows']}`, `temporal_val.parquet`: `{ts_info['val_rows']}`, `temporal_test.parquet`: `{ts_info['test_rows']}`) with strictly separated UTC time ranges and no group overlap. {ts_info['purged_cross_cutoff_rows']} rows belonging to cutoff-spanning groups are excluded; no timestamps are fabricated for Etagi records.
 
 ---
 
