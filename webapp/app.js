@@ -28,6 +28,7 @@ function render(){
  document.querySelectorAll('[data-city]').forEach(g=>g.onclick=()=>{f.city.value=g.dataset.city;render()})
  compare.hidden=true
  if(!f.checkValidity()||+p.floor>+p.floors||!c?.enabled)return html('#out',c?.enabled?'Maydon va qavatlarni tekshiring.':'Ushbu bozor uchun e’lonlar yetarli emas.')
+ if(+p.sqm/+p.rooms<6)return html('#out','Har bir xona uchun kamida 6 m² maydon kiriting.')
  const result=estimate(d,c,p)
  if(!result)return html('#out','Baho uchun ma’lumot yetarli emas.')
  const {price,reference,relative,error}=result
