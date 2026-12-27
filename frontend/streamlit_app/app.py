@@ -246,6 +246,7 @@ def render_predictor_page(
                     index=districts.index(cur_dist) if cur_dist in districts else 0,
                     format_func=lambda d: label_for(DISTRICT_LABELS, d, lang),
                 )
+                st.caption(tr(lang, "property_type_scope"))
                 property_type = st.selectbox(
                     tr(lang, "lbl_prop_type"),
                     options=prop_options,
@@ -408,6 +409,10 @@ def render_predictor_page(
         st.subheader(tr(lang, "out_header"))
         if not submitted:
             st.info(tr(lang, "out_placeholder"))
+            return
+
+        if property_type != "Apartment":
+            st.warning(tr(lang, "property_type_abstention"))
             return
 
         form_errors = _validate_client_form(

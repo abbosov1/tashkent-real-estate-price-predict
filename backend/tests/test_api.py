@@ -29,6 +29,7 @@ def test_health_districts_and_model_info_endpoints() -> None:
         assert r_info.status_code == 200
         info = r_info.json()
         assert info["model_version"] in {"1.0.0", "1.1.0"}
+        assert info["supported_property_types"] == ["Apartment"]
         assert len(info["supported_features"]) == 10
         assert "test_metrics" in info["evaluation_metadata"]
 
@@ -141,3 +142,31 @@ def test_missing_model_artifact_and_sanitized_500_exception(tmp_path: Path) -> N
             assert r500.status_code == 500
             assert "/secret/internal/path" not in r500.text
             assert r500.json()["error"] == "internal_server_error"
+
+
+def test_non_apartment_abstention_and_batch_isolation() -> None:
+    with TestClient(create_app()) as client:
+        apartment = {"area": 75.0, "district": "Chilonzor", "rooms": 3}
+        baseline = client.post("/predict", json=apartment)
+        assert baseline.status_code == 200
+        for ptype in ("House", "Townhouse", " hOuSe "):
+            response = client.post("/predict", json={**apartment, "property_type": ptype})
+            assert response.status_code == 422
+            assert response.json()["details"][0]["field"] == "property_type"
+            assert "land-lot area" in response.json()["details"][0]["message"]
+            assert "estimated_price_usd" not in response.json()
+        response = client.post(
+            "/predict/batch",
+            json={"records": [
+                {**apartment, "property_type": "House"},
+                apartment,
+                {**apartment, "property_type": "Townhouse"},
+            ]},
+        )
+        assert response.status_code == 200
+        result = response.json()
+        assert result["succeeded"] == 1 and result["failed"] == 2
+        assert [row["status"] for row in result["results"]] == ["error", "ok", "error"]
+        assert result["results"][0]["prediction"] is None
+        assert result["results"][2]["prediction"] is None
+        assert result["results"][1]["prediction"]["estimated_price_usd"] == baseline.json()["estimated_price_usd"]

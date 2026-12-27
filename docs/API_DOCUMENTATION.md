@@ -35,7 +35,7 @@ Returns the 12 canonical Tashkent administrative districts accepted by `/predict
 ---
 
 ## 3. `GET /model/info`
-Returns active model metadata, supported categorical values, official CBU USD/UZS rate, validation & locked-test metrics, and conformal calibration coverage.
+Returns active model metadata, currently valuated property categories (Apartment only), official CBU USD/UZS rate, validation & locked-test metrics, and conformal calibration coverage.
 
 ---
 
@@ -60,14 +60,14 @@ curl -X POST http://127.0.0.1:8000/predict \
 
 ### Validation & Error Codes
 - `200 OK`: Valid prediction returned.
-- `422 Unprocessable Content`: Domain or schema validation error (e.g., `area < 10`, `floor > total_floors`, unsupported `district`, extra unknown fields, or unpaired coordinates).
+- `422 Unprocessable Content`: House/Townhouse valuation abstention (no land-lot area or type-specific validation), or domain/schema validation error (e.g., `area < 10`, `floor > total_floors`, unsupported `district`, extra unknown fields, or unpaired coordinates).
 - `503 Service Unavailable`: Verified model artifact is missing or failed SHA-256 verification.
 - `500 Internal Server Error`: Sanitized generic error payload (zero internal paths exposed).
 
 ---
 
 ## 5. `POST /predict/batch`
-Evaluates `1..100` property dictionaries in a single call, isolating per-record validation failures without aborting valid items:
+Evaluates `1..100` property dictionaries in a single call, isolating House/Townhouse abstentions and per-record validation failures without aborting valid items:
 
 ```json
 {

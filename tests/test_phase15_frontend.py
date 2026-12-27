@@ -108,6 +108,17 @@ def test_streamlit_all_pages_and_uz_ru_en_languages_render_and_predict() -> None
             assert "Estimated Price (USD)" in metric_labels
             assert "Estimated Price (UZS)" in metric_labels
 
+            # Non-apartments keep their selectable category but never call the backend
+            # or display a fabricated price. Test all three supported languages.
+            for lang_code, property_type in zip(("uz", "ru", "en"), ("House", "Townhouse", "House"), strict=True):
+                at.sidebar.selectbox(key="ui_lang").set_value(lang_code).run()
+                selector = next(widget for widget in at.selectbox if widget.label == tr(lang_code, "lbl_prop_type"))
+                selector.set_value(property_type)
+                at.button(key="submit_valuation").click().run()
+                assert not at.exception
+                assert tr(lang_code, "property_type_abstention") in [w.value for w in at.warning]
+                assert "Estimated Price (USD)" not in [m.label for m in at.metric]
+
             # Regression check: verify Market Explorer street points mode also renders cleanly without error
             at.sidebar.radio(key="ui_page").set_value("Market Explorer").run()
             assert not at.exception

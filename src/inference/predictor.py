@@ -32,6 +32,14 @@ class PropertyPricePredictor:
     def predict_one(self, payload: dict[str, Any], include_explanation: bool = True) -> dict[str, Any]:
         """Validate input, enforce canonical column ordering, and return full prediction payload."""
         clean_input = validate_property_payload(payload)
+        if clean_input["property_type"] != "Apartment":
+            raise PropertyInputValidationError(
+                [{
+                    "field": "property_type",
+                    "message": "The current model cannot reliably value houses or townhouses: "
+                    "land-lot area is unobserved and type-specific calibration has not been established.",
+                }]
+            )
         row_df = pd.DataFrame([clean_input], columns=self.feature_order)
 
         pred_usd = float(self.bundle.model.predict(row_df)[0])
