@@ -84,7 +84,7 @@
     <header>
       <div>
         <h1>Tashkent Real Estate Price Prediction</h1>
-        <p class="sub">Estimate a property in any of 12 districts. Select a location on the map to update the estimate and prediction interval.</p>
+        <p class="sub">Estimate an apartment in any of 12 districts. Select a location on the map to update the estimate and prediction interval.</p>
       </div>
       <div class="pills">
         <a class="pill gh" style="background:#18594c;color:white" href="cities.html">18 shahar · Sotuv va ijara ↗</a>
@@ -146,6 +146,7 @@
 
       <div class="card">
         <h2>Estimated Market Valuation</h2>
+        <p id="property-scope-status" class="note" role="status" hidden></p>
         <div class="price-box">
           <div class="price-main" id="pred-usd">$—</div>
           <div class="price-uzs" id="pred-uzs">— UZS</div>
@@ -153,7 +154,7 @@
             <span>Price / m²: <b id="pred-ppsqm">$—</b></span>
             <span>District Median: <b id="dist-median">$—/m²</b></span>
           </div>
-          <div class="interval">
+          <div class="interval" id="valuation-interval">
             <div><b>80% Conformal Interval:</b> <span id="int-80">—</span></div>
             <div class="int-bar"><div class="int-90"></div><div class="int-80"></div></div>
             <div><b>90% Conformal Interval:</b> <span id="int-90">—</span></div>
@@ -198,6 +199,20 @@
       const building_type = document.getElementById('building_type').value;
       const property_type = document.getElementById('property_type').value;
       const condition = document.getElementById('condition').value;
+      const scopeStatus = document.getElementById('property-scope-status');
+      if (property_type !== 'Apartment') {
+        scopeStatus.textContent = 'No reliable house or townhouse estimate: land-lot area and type-specific validation are unavailable.';
+        scopeStatus.hidden = false;
+        for (const id of ['pred-usd', 'pred-uzs', 'pred-ppsqm', 'dist-median', 'int-80', 'int-90']) {
+          document.getElementById(id).textContent = '—';
+        }
+        document.getElementById('valuation-interval').hidden = true;
+        document.getElementById('factors').innerHTML = '';
+        return;
+      }
+      scopeStatus.hidden = true;
+      scopeStatus.textContent = '';
+      document.getElementById('valuation-interval').hidden = false;
       const distKm = haversineKm(currentLat, currentLon);
       document.getElementById('dist-km-label').textContent = `${distKm.toFixed(1)} km to center`;
 
@@ -272,14 +287,14 @@
       BUNDLE = await (await fetch('./tashkent_bundle.json')).json();
       const cm = BUNDLE.champion_metrics;
       document.getElementById('stats-row').innerHTML = [
-        ['Champion Model', `${cm.model_name.replace(' (Tuned)', '')} v${cm.model_version}`],
-        ['Val MAPE / ±15%', `${cm.val.mape_pct}% · ${cm.val.within_15pct}%`],
-        ['90% Conformal Cov.', `${cm.uncertainty.test_coverage_90_pct}%`],
+        ['Local Champion Model', `${cm.model_name.replace(' (Tuned)', '')} v${cm.model_version}`],
+        ['Local Val MAPE / ±15%', `${cm.val.mape_pct}% · ${cm.val.within_15pct}%`],
+        ['Local 90% Conformal Cov.', `${cm.uncertainty.test_coverage_90_pct}%`],
         ['Cleaned Listings', `${cm.total_listings.toLocaleString('en-US')} (12 districts)`],
       ].map(([k, v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
 
       document.getElementById('model-footnote').textContent =
-        `Browser inference runs a log-price Ridge model calibrated on val.parquet (Val MAPE ${BUNDLE.browser_model.browser_val_mape_pct}%). Full CatBoost v${cm.model_version} (Val MAPE ${cm.val.mape_pct}%, TreeSHAP) runs in the Docker/FastAPI stack on GitHub.`;
+        `Browser inference estimates apartments only using a separate log-price Ridge model calibrated on val.parquet (Val MAPE ${BUNDLE.browser_model.browser_val_mape_pct}%). Historical aggregate metrics do not demonstrate house/townhouse reliability. Full CatBoost v${cm.model_version} (Val MAPE ${cm.val.mape_pct}%, TreeSHAP) runs in the Docker/FastAPI stack on GitHub.`;
 
       const dSel = document.getElementById('district');
       const dEntries = Object.entries(BUNDLE.districts).sort((a, b) => b[1].median_ppsqm - a[1].median_ppsqm);
