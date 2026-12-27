@@ -21,5 +21,6 @@ jobs:
       - run: python -m unittest discover -s tests -p test_strict_temporal.py
       - run: python -m unittest discover -s tests -p test_realt24_increment_probe.py
       - run: python -m unittest discover -s tests -p test_realt24_increment_snapshot.py
+      - run: python -m unittest discover -s tests -p test_uyscan_market_context.py
       - run: python -m scripts.check_property_scope
       - run: node --test test_estimate.mjs test_property_scope.mjs
