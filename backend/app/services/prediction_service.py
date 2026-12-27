@@ -64,7 +64,7 @@ class PredictionService:
             "supported_districts": list(meta["supported_districts"]),
             "supported_features": list(meta["feature_order"]),
             "supported_building_types": list(meta["supported_building_types"]),
-            "supported_property_types": list(meta["supported_property_types"]),
+            "supported_property_types": [ptype for ptype in meta["supported_property_types"] if ptype == "Apartment"],
             "supported_conditions": list(meta["supported_conditions"]),
             "exchange_rate": dict(meta["exchange_rate"]),
             "evaluation_metadata": {
