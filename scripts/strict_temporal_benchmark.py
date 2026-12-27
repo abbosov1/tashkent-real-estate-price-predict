@@ -1,4 +1,5 @@
 """CPU diagnostic: select a candidate by validation only; no model publication."""
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -16,6 +17,9 @@ from src.data.splitter import create_temporal_split
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--fresh-csv', type=Path, help='Separate sanitized candidate snapshot; never train on it')
+    args = parser.parse_args()
     root = Path(__file__).resolve().parents[1] / "data" / "processed"
     frames = [pd.read_parquet(root / f"temporal_{name}.parquet") for name in ("train","val","test")]
     tr, va, te = create_temporal_split(pd.concat(frames, ignore_index=True))
@@ -49,6 +53,22 @@ def main():
     print("test MAE USD:", round(mean_absolute_error(te.price_usd, pred), 2))
     print("test median baseline MAE USD:", round(mean_absolute_error(te.price_usd, np.repeat(median, len(te))), 2))
     print("test MdAPE:", round(np.median(abs(te.price_usd - pred) / te.price_usd) * 100, 2), "%")
+    if args.fresh_csv:
+        fresh = pd.read_csv(args.fresh_csv, dtype={"listing_id": str})
+        times = pd.to_datetime(fresh.published_at, utc=True, errors="coerce")
+        historic_end = max(pd.to_datetime(frame.published_at, utc=True).max() for frame in frames)
+        if (fresh.empty or not (fresh.source == "realt24").all()
+                or not (fresh.price_kind == "residential_sale_asking_usd").all()
+                or not (times > historic_end).all()
+                or fresh.listing_id.duplicated().any() or fresh.listing_url.duplicated().any()
+                or not (np.isfinite(fresh.price_usd) & (fresh.price_usd > 0)).all()):
+            raise ValueError("Fresh snapshot violates source, date, duplicate or asking-price contract")
+        fresh_pred = np.exp(model.predict(fresh[features]))
+        print("Fresh candidate holdout rows:", len(fresh), "districts:", fresh.district.nunique())
+        print("Fresh MAE USD:", round(mean_absolute_error(fresh.price_usd, fresh_pred), 2))
+        print("Fresh median baseline MAE USD:", round(mean_absolute_error(fresh.price_usd, np.repeat(median, len(fresh))), 2))
+        print("Fresh MdAPE:", round(np.median(abs(fresh.price_usd - fresh_pred) / fresh.price_usd) * 100, 2), "%")
+        print("Candidates are screened listings, not verified distinct properties; no tuning or publication.")
     # This is historical diagnostic data already evaluated by previous experiments,
     # not a fresh untouched benchmark. Do not publish or replace production weights.
 
