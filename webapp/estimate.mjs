@@ -5,7 +5,7 @@ export function estimate(market, city, input) {
   const area=Number(input.sqm), rooms=Number(input.rooms)
   const floor=Number(input.floor), floors=Number(input.floors)
   if (!(area>=14 && area<=300) || ![rooms,floor,floors].every(Number.isInteger) ||
-      rooms<1 || rooms>9 || floor<1 || floor>floors || floors>45 ||
+      rooms<1 || rooms>9 || area/rooms<6 || floor<1 || floor>floors || floors>45 ||
       !['primary','secondary','rent'].includes(input.market)) return null
   const features=[Math.log(area/60),25*rooms/area-1,floor/floors,
     Math.log(floors/5),Number(input.market==='primary')]

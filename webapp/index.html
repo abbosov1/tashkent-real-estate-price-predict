@@ -187,28 +187,47 @@
     function fmtUSD(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
     function fmtUZS(v) { return Math.round(v / 1e6).toLocaleString('en-US') + ' mln UZS'; }
 
+    function withholdEstimate(message) {
+      const status = document.getElementById('property-scope-status');
+      status.textContent = message;
+      status.hidden = false;
+      for (const id of ['pred-usd', 'pred-uzs', 'pred-ppsqm', 'dist-median', 'int-80', 'int-90']) {
+        document.getElementById(id).textContent = '—';
+      }
+      document.getElementById('dist-km-label').textContent = '';
+      document.getElementById('valuation-interval').hidden = true;
+      document.getElementById('factors').innerHTML = '';
+    }
+
     function predict() {
       if (!BUNDLE) return;
       const m = BUNDLE.browser_model;
       const area = Number(document.getElementById('area').value);
       document.getElementById('area-val').textContent = area + ' m²';
-      const rooms = Math.max(1, Number(document.getElementById('rooms').value) || 2);
-      const totalFloors = Math.max(1, Number(document.getElementById('total_floors').value) || 9);
-      const floor = Math.min(totalFloors, Math.max(1, Number(document.getElementById('floor').value) || 1));
+      const rooms = Number(document.getElementById('rooms').value);
+      const totalFloors = Number(document.getElementById('total_floors').value);
+      const floor = Number(document.getElementById('floor').value);
       const district = document.getElementById('district').value;
       const building_type = document.getElementById('building_type').value;
       const property_type = document.getElementById('property_type').value;
       const condition = document.getElementById('condition').value;
       const scopeStatus = document.getElementById('property-scope-status');
       if (property_type !== 'Apartment') {
-        scopeStatus.textContent = 'No reliable house or townhouse estimate: land-lot area and type-specific validation are unavailable.';
-        scopeStatus.hidden = false;
-        for (const id of ['pred-usd', 'pred-uzs', 'pred-ppsqm', 'dist-median', 'int-80', 'int-90']) {
-          document.getElementById(id).textContent = '—';
-        }
-        document.getElementById('valuation-interval').hidden = true;
-        document.getElementById('factors').innerHTML = '';
-        return;
+        return withholdEstimate('No reliable house or townhouse estimate: land-lot area and type-specific validation are unavailable.');
+      }
+      // Enforce the visible form limits instead of silently clamping or imputing invalid edits.
+      if (!Number.isFinite(area) || area < 20 || area > 300 ||
+          ![rooms, floor, totalFloors].every(Number.isInteger) ||
+          rooms < 1 || rooms > 10 || floor < 1 || floor > 30 ||
+          totalFloors < 1 || totalFloors > 35 || floor > totalFloors) {
+        return withholdEstimate('Check area (20–300 m²), rooms (1–10), floor (1–30) and total floors (1–35). Floor cannot exceed total floors.');
+      }
+      // Match the local API's physical sanity check and metropolitan bounding box.
+      if (area / rooms < 6) return withholdEstimate('Area must be at least 6 m² per room.');
+      if (!Object.hasOwn(BUNDLE.districts, district)) return withholdEstimate('Choose a Tashkent district.');
+      if (![currentLat, currentLon].every(Number.isFinite) ||
+          currentLat < 41.15 || currentLat > 41.45 || currentLon < 69.10 || currentLon > 69.48) {
+        return withholdEstimate('Choose a location in the Tashkent metropolitan area or select a district again.');
       }
       scopeStatus.hidden = true;
       scopeStatus.textContent = '';
