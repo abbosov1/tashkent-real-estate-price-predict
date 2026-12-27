@@ -45,6 +45,10 @@ def test_predictor_training_serving_parity_and_feature_order_invariance() -> Non
         clean_dict = {k: (None if pd.isna(v) else v) for k, v in row_dict.items()}
         # Reverse key order to confirm zero feature-order mismatch sensitivity
         reversed_dict = dict(reversed(list(clean_dict.items())))
+        if clean_dict["property_type"] != "Apartment":
+            with pytest.raises(PropertyInputValidationError):
+                predictor.predict_one(reversed_dict)
+            continue
         res = predictor.predict_one(reversed_dict)
         assert np.isclose(res["estimated_price_usd"], round(float(batch_preds[i]), 2), atol=0.05)
         assert res["prediction_interval_80_usd"]["lower"] < res["estimated_price_usd"] < res["prediction_interval_80_usd"]["upper"]
