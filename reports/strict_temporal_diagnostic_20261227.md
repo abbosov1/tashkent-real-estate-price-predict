@@ -61,3 +61,18 @@ Reproducible local opt-in commands (do not overwrite existing snapshot files):
 python -m scripts.collect_realt24_increment --source-terms-confirmed --pages 5 --output data/incremental/realt24_20261227.csv
 python -m scripts.strict_temporal_benchmark --fresh-csv data/incremental/realt24_20261227.csv
 ```
+
+
+## Bounded residential coverage expansion
+
+The approved public catalog routes are apartments, houses/cottages, and townhouses; one explicitly selected category per invocation. On every run, verify current site terms yourself, then the collector checks fresh robots rules and the reproduction/attribution notice on each selected page. It stops on access restrictions, redirects, or unexpected HTTP/catalog/terms responses. Limits: one category, start page 1–60, at most 5 catalog pages, 20 screened records per page and at most 100 per invocation, with at least 1.2 seconds between requests. Do not use this to crawl repeated batches or exceed verified source permissions.
+
+Example for a distinct house batch, after current permission is verified, using a private previously screened apartment CSV (the prior 65 candidates stay frozen and are never training inputs):
+
+```sh
+python -m scripts.collect_realt24_increment --source-terms-confirmed --category houses --start-page 1 --pages 3 --max-items 60 --previous-csv /private/realt24_apartments_20261227.csv --output /private/realt24_houses_next.csv
+```
+
+This command is a recipe, not evidence that any house records were collected. The optional previous CSV can omit listing IDs and URLs; it must retain canonical district, property type, floor area, rounded coordinates and publication time. Known previous identifiers, when available, and conservative 160m proximity/size matches (accounts for rounded prior coordinates) are excluded separately. The older historic boundary remains independent of collection in distinct categories. Exact identifiers, geo and price features are processed for screening; outputs are private and must not be committed or published. Aggregate sidecar counts include property types, district coverage, missing rooms/floor and possible relistings. Distinct eligible listing candidates are not independently verified unique properties. The existing normalizer can misclassify house titles mentioning rooms as apartments, so the selected house route requires an explicit structured house category and a building title; ambiguous and land-only titles are quarantined rather than forced into a house class.
+
+The next dataset-growth gate is to group relistings across all authorized snapshots and time windows, reserve the original 65 apart from training, quarantine rows whose area/geography/property type cannot be trusted, and independently validate asking-price labels. A later date range must remain untouched and group-disjoint from training/validation; select any model using validation only. Report independent counts by district and property type, missingness, and baseline/model MAE and MdAPE on the same later held-out set before promoting weights. Land area is absent or unreliable in current houses and should be sourced explicitly before a separate house/land model. Larger, repeated automated collection requires confirmed permission from the source rather than raising the limits. The original locked datasets and previously saved 65 are unchanged.
