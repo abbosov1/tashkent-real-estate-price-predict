@@ -17,6 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: pip install pandas numpy pyarrow scikit-learn
+      - run: pip install pandas numpy pyarrow scikit-learn requests beautifulsoup4 lxml
       - run: python -m unittest discover -s tests -p test_strict_temporal.py
+      - run: python -m unittest discover -s tests -p test_realt24_increment_probe.py
       - run: node --test test_estimate.mjs
