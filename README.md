@@ -8,7 +8,9 @@ End-to-End Machine Learning System for Residential Property Valuation, Spatial A
 **Tashkent Real Estate Price Prediction** is a reproducible, end-to-end Machine Learning engineering portfolio project covering legal data source auditing, rate-limited resumable collection, spatial deduplication, exploratory data analysis, leakage-safe feature engineering, group-stratified model selection, Optuna hyperparameter optimization, locally-adaptive split conformal prediction intervals, exact TreeSHAP explainability, a FastAPI REST backend, and a 5-page Streamlit web application.
 
 ## 2. Problem Statement
-Predict the residential market asking price (`price_usd` and `price_uzs`) of unseen apartments, houses, and townhouses across all 12 administrative districts of Tashkent using strictly prediction-time-available attributes (`area`, `rooms`, `district`, `floor`, `total_floors`, `building_type`, `property_type`, `condition`, and optional `latitude`/`longitude`), while quantifying prediction uncertainty and explaining individual property drivers.
+Predict the residential market asking price (`price_usd` and `price_uzs`) of unseen apartments across all 12 administrative districts of Tashkent using strictly prediction-time-available attributes (`area`, `rooms`, `district`, `floor`, `total_floors`, `building_type`, `property_type`, `condition`, and optional `latitude`/`longitude`), while quantifying prediction uncertainty and explaining individual property drivers.
+
+**Current serving scope:** the v1.1.0 API and local Streamlit UI abstain for houses/townhouses (land-lot area and type-specific validation unavailable). Their historical data remains in the research dataset.
 
 ## 3. Business Motivation
 Real estate listings in Uzbekistan span fragmented portals, mix USD (`у.е.`) and UZS (`сум`) pricing, include duplicate multi-agency relistings, and exhibit steep neighborhood and renovation price gradients. Buyers, sellers, and property analysts benefit from an objective benchmark that provides not just a single number, but calibrated 80%/90% price ranges and transparent factor attributions.
