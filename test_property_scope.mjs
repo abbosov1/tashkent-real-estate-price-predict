@@ -161,3 +161,72 @@ test('national UI clears price and city comparison for invalid apartment in both
     assert.match(htmlById.get('#out'),/<strong class="big stat">\$\d+<\/strong>/);
   }
 });
+
+// Native CatBoost/HGB learned-only export: fixed synthetic inputs, not real listing labels.
+import { loadBrowserCatBoost } from './webapp/estimate.mjs';
+import { webcrypto } from 'node:crypto';
+if(!globalThis.crypto)Object.defineProperty(globalThis,'crypto',{value:webcrypto});
+const nativeFixtures = JSON.parse(readFileSync(new URL('./tests/fixtures/browser_catboost_parity.json',import.meta.url)));
+const assertParity = (got,c) => {
+  if(c.invalid){assert.equal(got,null);return;}
+  assert(got&&Number.isFinite(got.price));
+  assert(Math.abs(got.price-c.price)<=.01&&Math.abs(got.price-c.price)/Math.abs(c.price)<=1e-6);
+  if(c.spread!==undefined){assert(Number.isFinite(got.spread));assert(Math.abs(got.spread-c.spread)<=1e-10);}
+  const v=got.intervals; const keys=['lower_90_usd','lower_80_usd','upper_80_usd','upper_90_usd'];
+  assert(keys.every(k=>Number.isFinite(v[k])&&v[k]>0));
+  assert(v.lower_90_usd<=v.lower_80_usd&&v.lower_80_usd<=got.price&&got.price<=v.upper_80_usd&&v.upper_80_usd<=v.upper_90_usd);
+  if(c.intervals)for(const k of keys){const e=Math.abs(v[k]-c.intervals[k]);assert(e<=.02&&e/Math.abs(c.intervals[k])<=1e-6);}
+};
+test('optional browser CatBoost point and its own conformal intervals match frozen native synthetic cases',async()=>{
+  const {pointCases,intervalCases}=nativeFixtures;
+  assert.equal(pointCases.filter(x=>!x.invalid).length,372);assert.equal(pointCases.filter(x=>x.invalid).length,12);
+  assert.equal(intervalCases.filter(x=>!x.invalid).length,120);assert.equal(intervalCases.filter(x=>x.invalid).length,12);
+  const predictCat=await loadBrowserCatBoost(bundle.browser_catboost);
+  for(const c of [...pointCases,...intervalCases]) assertParity(predictCat(c.input),c);
+});
+test('CatBoost fails closed for unavailable or tampered learned payload',async()=>{
+  for(const bad of [undefined,null,{...bundle.browser_catboost,model_version:'bogus'}])await assert.rejects(()=>loadBrowserCatBoost(bad));
+  for(const mutate of [x=>x.spread.quantiles['90']+=.001,x=>x.point.leaf_values[0][0]+=1,x=>x.point.hashes.Apartment=0,x=>delete x.point.tree_depth]){
+    const x=structuredClone(bundle.browser_catboost);mutate(x);await assert.rejects(()=>loadBrowserCatBoost(x));
+  }
+  assert.equal(typeof await loadBrowserCatBoost(bundle.browser_catboost),'function');
+});
+test('optional CatBoost UI switch preserves Ridge default, clears other factors and fails closed',async()=>{
+  const predictCat=await loadBrowserCatBoost(bundle.browser_catboost);
+  const c=nativeFixtures.intervalCases.find(x=>!x.invalid);
+  const elements=new Map();
+  const el=id=>{if(!elements.has(id))elements.set(id,{value:'',textContent:'',innerHTML:'',hidden:false});return elements.get(id)};
+  for(const [k,v] of Object.entries(c.input))el(k).value=String(v);
+  const context=vm.createContext({document:{getElementById:el},bundle,predictCat, input:c.input});
+  vm.runInContext(script,context);
+  vm.runInContext('BUNDLE=bundle; currentLat=input.latitude;currentLon=input.longitude;predict();',context);
+  const ridge=ids.map(id=>el(id).textContent);
+  assert.match(el('active-model').textContent,/Ridge/);
+  assert.ok(el('factors').innerHTML.includes('Floorplate Area'));
+  // Deliberately force selection before the loader is ready: no stale fallback.
+  el('estimate-model').value='catboost';vm.runInContext('predict()',context);
+  assert.deepEqual(ids.map(id=>el(id).textContent),ids.map(()=> '—'));
+  assert.match(el('property-scope-status').textContent,/unavailable/);
+  vm.runInContext('catboostPredictor=predictCat;predict();',context);
+  assert.match(el('active-model').textContent,/CatBoost/);
+  const usd=v=>'$'+Math.round(v).toLocaleString('en-US');
+  assert.equal(el('pred-usd').textContent,usd(c.price));
+  assert.equal(el('int-80').textContent,usd(c.intervals.lower_80_usd)+' – '+usd(c.intervals.upper_80_usd));
+  assert.equal(el('int-90').textContent,usd(c.intervals.lower_90_usd)+' – '+usd(c.intervals.upper_90_usd));
+  assert.equal(el('factors').innerHTML,'');
+  assert.match(el('model-footnote').textContent,/not guaranteed/);
+  for(const property of ['House','Townhouse']){
+    el('property_type').value=property;vm.runInContext('predict()',context);
+    assert.deepEqual(ids.map(id=>el(id).textContent),ids.map(()=> '—'));
+    assert.equal(el('factors').innerHTML,'');
+  }
+  el('property_type').value='Apartment';el('rooms').value='0';vm.runInContext('predict()',context);
+  assert.deepEqual(ids.map(id=>el(id).textContent),ids.map(()=> '—'));
+  el('rooms').value=String(c.input.rooms);
+  vm.runInContext("catboostPredictor=()=>{throw Error('test-only failure')};predict()",context);
+  assert.deepEqual(ids.map(id=>el(id).textContent),ids.map(()=> '—'));
+  assert.match(el('property-scope-status').textContent,/Select Ridge/);
+  el('estimate-model').value='ridge';vm.runInContext('predict()',context);
+  assert.deepEqual(ids.map(id=>el(id).textContent),ridge);
+  assert.ok(el('factors').innerHTML.includes('Floorplate Area'));
+});
