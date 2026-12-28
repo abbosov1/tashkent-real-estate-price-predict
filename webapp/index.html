@@ -146,6 +146,14 @@
 
       <div class="card">
         <h2>Estimated Market Valuation</h2>
+        <label>Estimate model
+          <select id="estimate-model">
+            <option value="ridge" selected>Ridge (default)</option>
+            <option value="catboost" id="catboost-option" disabled>CatBoost v1.1.0 (optional)</option>
+          </select>
+        </label>
+        <p class="note" id="model-availability" role="status">Checking optional CatBoost model…</p>
+        <p class="note" id="active-model" role="status">Active model: Ridge</p>
         <p id="property-scope-status" class="note" role="status" hidden></p>
         <div class="price-box">
           <div class="price-main" id="pred-usd">$—</div>
@@ -161,7 +169,7 @@
           </div>
         </div>
 
-        <h2>Local Factor Attribution</h2>
+        <h2>Local Factor Attribution (Ridge only)</h2>
         <div class="factors" id="factors"></div>
         <p class="note" id="model-footnote"></p>
       </div>
@@ -176,6 +184,28 @@
   <script>
     const AMIR_LAT = 41.311081, AMIR_LON = 69.279737;
     let BUNDLE = null, map = null, marker = null, currentLat = AMIR_LAT, currentLon = AMIR_LON;
+
+    let catboostPredictor = null;
+
+    async function loadOptionalCatBoost() {
+      const notice = document.getElementById('model-availability');
+      try {
+        const {loadBrowserCatBoost} = await import('./estimate.mjs');
+        catboostPredictor = await loadBrowserCatBoost(BUNDLE.browser_catboost);
+        document.getElementById('catboost-option').disabled = false;
+        notice.textContent = 'Optional CatBoost is available. Ridge remains the default.';
+      } catch {
+        catboostPredictor = null;
+        notice.textContent = 'Optional CatBoost is unavailable (bundle or validation problem). Ridge is still available.';
+      }
+    }
+
+    function showActiveModel(isCatBoost) {
+      document.getElementById('active-model').textContent = isCatBoost ? 'Active model: CatBoost v1.1.0 (optional)' : 'Active model: Ridge (default)';
+      document.getElementById('model-footnote').textContent = isCatBoost
+        ? 'CatBoost v1.1.0 is the existing local model, with its own historically calibrated nominal 80% and 90% intervals. Current coverage is not guaranteed. Feature attribution and k-NN reliability are available only in the local FastAPI/Docker stack; not provided here. Statistical apartment asking-price estimate, not a certified appraisal.'
+        : 'Browser inference estimates apartments only using a separate log-price Ridge model calibrated on val.parquet (Val MAPE '+BUNDLE.browser_model.browser_val_mape_pct+'%). Historical aggregate metrics do not demonstrate house/townhouse reliability. Statistical asking-price estimate, not a certified appraisal.';
+    }
 
     function haversineKm(lat, lon) {
       const R = 6371, rad = Math.PI / 180;
@@ -201,6 +231,8 @@
 
     function predict() {
       if (!BUNDLE) return;
+      const useCatBoost = document.getElementById('estimate-model')?.value === 'catboost';
+      showActiveModel(useCatBoost);
       const m = BUNDLE.browser_model;
       const area = Number(document.getElementById('area').value);
       document.getElementById('area-val').textContent = area + ' m²';
@@ -234,6 +266,31 @@
       document.getElementById('valuation-interval').hidden = false;
       const distKm = haversineKm(currentLat, currentLon);
       document.getElementById('dist-km-label').textContent = `${distKm.toFixed(1)} km to center`;
+
+      if (useCatBoost) {
+        if (!catboostPredictor) return withholdEstimate('CatBoost is unavailable. Select Ridge to use the baseline.');
+        try {
+          const result = catboostPredictor({area, rooms, floor, total_floors: totalFloors, district, building_type, property_type, condition, latitude: currentLat, longitude: currentLon});
+          if (!result) return withholdEstimate('CatBoost cannot estimate these property parameters. Check your inputs.');
+          const priceUsd = result.price, v = result.intervals;
+          const low80 = v.lower_80_usd, high80 = v.upper_80_usd, low90 = v.lower_90_usd, high90 = v.upper_90_usd;
+          if (![priceUsd, low80, high80, low90, high90].every(x=>Number.isFinite(x)&&x>0) || !(low90<=low80&&low80<=priceUsd&&priceUsd<=high80&&high80<=high90)) {
+            return withholdEstimate('CatBoost could not produce a valid estimate. Select Ridge to use the baseline.');
+          }
+          const fx = BUNDLE.exchange_rate.usd_to_uzs;
+          document.getElementById('pred-usd').textContent = fmtUSD(priceUsd);
+          document.getElementById('pred-uzs').textContent = fmtUZS(priceUsd * fx)+'  (1 USD = '+fx.toLocaleString('en-US')+' UZS)';
+          document.getElementById('pred-ppsqm').textContent = fmtUSD(priceUsd / area)+' / m²';
+          const dInfo = BUNDLE.districts[district];
+          document.getElementById('dist-median').textContent = fmtUSD(dInfo.median_ppsqm)+' / m² ('+dInfo.count+' listings)';
+          document.getElementById('int-80').textContent = fmtUSD(low80)+' – '+fmtUSD(high80);
+          document.getElementById('int-90').textContent = fmtUSD(low90)+' – '+fmtUSD(high90);
+          document.getElementById('factors').innerHTML = '';
+          return;
+        } catch {
+          return withholdEstimate('CatBoost could not produce an estimate. Select Ridge to use the baseline.');
+        }
+      }
 
       const nums = {
         log_area: Math.log1p(area),
@@ -312,8 +369,7 @@
         ['Cleaned Listings', `${cm.total_listings.toLocaleString('en-US')} (12 districts)`],
       ].map(([k, v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
 
-      document.getElementById('model-footnote').textContent =
-        `Browser inference estimates apartments only using a separate log-price Ridge model calibrated on val.parquet (Val MAPE ${BUNDLE.browser_model.browser_val_mape_pct}%). Historical aggregate metrics do not demonstrate house/townhouse reliability. Full CatBoost v${cm.model_version} (Val MAPE ${cm.val.mape_pct}%, TreeSHAP) runs in the Docker/FastAPI stack on GitHub.`;
+      document.getElementById('estimate-model').addEventListener('change', predict);
 
       const dSel = document.getElementById('district');
       const dEntries = Object.entries(BUNDLE.districts).sort((a, b) => b[1].median_ppsqm - a[1].median_ppsqm);
@@ -384,6 +440,7 @@
       });
 
       predict();
+      void loadOptionalCatBoost();
     }
 
     init();
