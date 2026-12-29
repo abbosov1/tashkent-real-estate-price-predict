@@ -26,8 +26,8 @@ LEAFLET = """(() => {
     marker:p=>marker.setLatLng(p)};
 })();"""
 
-def run(browser, html, candidate, with_map):
-    page = browser.new_page()
+def run(browser, html, candidate, with_map, mobile=False):
+    page = browser.new_page(viewport={"width":390,"height":844} if mobile else None)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     assets = {
@@ -43,6 +43,7 @@ def run(browser, html, candidate, with_map):
         if not url.startswith(ORIGIN):
             return r.abort()
         path = urlparse(url).path.lstrip("/") or "index.html"
+        if path == "favicon.ico": return r.fulfill(status=204, body="")
         assert path in assets, path
         contents, mime = assets[path]
         r.fulfill(status=200, content_type=mime, body=contents)
@@ -55,6 +56,17 @@ def run(browser, html, candidate, with_map):
         expect(page.locator("#estimate-model")).to_have_value("ridge")
         if not with_map:
             expect(page.locator("#map")).to_contain_text("District estimates are still available")
+        else:
+            assert page.evaluate("window.__marker.point") == page.evaluate("[BUNDLE.districts.Yakkasaroy.lat,BUNDLE.districts.Yakkasaroy.lon]")
+        if candidate:
+            center = page.evaluate("[BUNDLE.districts.Yakkasaroy.lat,BUNDLE.districts.Yakkasaroy.lon].map(x=>x.toFixed(5)).join(', ')")
+            expect(page.locator("#location-provenance")).to_contain_text(center)
+            if mobile:
+                for selector in ("#district","#location-provenance","#reset-location"):
+                    loc=page.locator(selector)
+                    expect(loc).to_be_visible()
+                    box=loc.bounding_box()
+                    assert box and box["x"]>=0 and box["x"]+box["width"]<=390,(selector,box)
         def result():
             return {
                 "outputs": [page.locator("#"+x).inner_text() for x in IDS],
@@ -163,6 +175,8 @@ if __name__ == "__main__":
         for model in ("ridge","catboost"):
             for field in ("center","district"):
                 assert old_map[model][field]==old_no_map[model][field]
+        mobile = run(browser, new, True, True, mobile=True)
+        assert mobile == new_map
         browser.close()
     print(json.dumps({"actual_model_outputs_preserved":True,"map":new_map,"no_map":new_no_map,
-      "synthetic_leaflet_event_boundary":True,"external_requests_blocked":True},ensure_ascii=False))
+      "synthetic_leaflet_event_boundary":True,"external_requests_blocked":True,"mobile_390px_controls_and_outputs":True},ensure_ascii=False))

@@ -11,8 +11,6 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -28,4 +26,5 @@ jobs:
       - run: node --test test_estimate.mjs test_property_scope.mjs
       - run: python -m pip install playwright==1.62.0
       - run: python -m playwright install --with-deps chromium
+      - run: git fetch --no-tags --depth=1 origin 56d693a25353750d12c24989b49ff9a6fd0c049d
       - run: python tests/test_location_browser.py
