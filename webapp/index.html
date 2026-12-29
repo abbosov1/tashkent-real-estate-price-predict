@@ -77,14 +77,16 @@
     .d-bar-bg { height: 10px; background: rgba(255,255,255,0.07); border-radius: 999px; overflow: hidden; }
     .d-bar { height: 100%; background: linear-gradient(90deg, #38bdf8, #22c55e); border-radius: 999px; }
     .note { font-size: 12px; color: var(--muted); margin-top: 14px; }
-  .wrap{max-width:1190px;margin:auto}header{margin-bottom:24px;background:linear-gradient(120deg,#102a42,#133e58);border:1px solid #28465b;padding:26px;border-radius:18px}header h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.04em}.sub{line-height:1.6}.pill{font-size:14px}.card{box-shadow:0 9px 18px #0002}input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #85d9f9;outline-offset:3px}#map{border:1px solid #44627b} @media(max-width:540px){header{padding:16px}.wrap{max-width:100%}.pills{flex-wrap:wrap}} </style>
+    #reset-location { padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: #133e58; color: var(--text); cursor: pointer; }
+    #reset-location:disabled { opacity: .55; cursor: default; }
+  .wrap{max-width:1190px;margin:auto}header{margin-bottom:24px;background:linear-gradient(120deg,#102a42,#133e58);border:1px solid #28465b;padding:26px;border-radius:18px}header h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.04em}.sub{line-height:1.6}.pill{font-size:14px}.card{box-shadow:0 9px 18px #0002}input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #85d9f9;outline-offset:3px}#map{border:1px solid #44627b} @media(max-width:540px){header{padding:16px}.wrap{max-width:100%}.pills{flex-wrap:wrap}} </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <div>
         <h1>Tashkent Real Estate Price Prediction</h1>
-        <p class="sub">Estimate an apartment in any of 12 districts. Select a location on the map to update the estimate and prediction interval.</p>
+        <p class="sub">Estimate an apartment in any of 12 districts. Choose a district, then optionally select a map pin to refine the estimate and prediction interval.</p>
       </div>
       <div class="pills">
         <a class="pill gh" style="background:#18594c;color:white" href="cities.html">18 shahar · Sotuv va ijara ↗</a>
@@ -141,7 +143,9 @@
 
         <div id="map" aria-label="Click to select a location in Tashkent"></div>
         <div id="map-status" class="note" role="status" hidden></div>
-        <p class="note">Click anywhere on the Tashkent map to refine GPS coordinates and distance to Amir Temur Square. Colored dots show real cleaned market listings.</p>
+        <p id="location-provenance" class="note" role="status">Loading selected district location…</p>
+        <button id="reset-location" type="button" disabled>Reset pin to selected district center</button>
+        <p class="note">Map pins change GPS coordinates and distance to Amir Temur Square, not the selected district. District boundaries are not verified. Colored dots show real cleaned market listings.</p>
       </div>
 
       <div class="card">
@@ -160,7 +164,7 @@
           <div class="price-uzs" id="pred-uzs">— UZS</div>
           <div class="meta-row">
             <span>Price / m²: <b id="pred-ppsqm">$—</b></span>
-            <span>District Median: <b id="dist-median">$—/m²</b></span>
+            <span>Selected District Median: <b id="dist-median">$—/m²</b></span>
           </div>
           <div class="interval" id="valuation-interval">
             <div><b>80% Conformal Interval:</b> <span id="int-80">—</span></div>
@@ -186,6 +190,7 @@
     let BUNDLE = null, map = null, marker = null, currentLat = AMIR_LAT, currentLon = AMIR_LON;
 
     let catboostPredictor = null;
+    let locationSource = "district-center";
 
     async function loadOptionalCatBoost() {
       const notice = document.getElementById('model-availability');
@@ -229,8 +234,46 @@
       document.getElementById('factors').innerHTML = '';
     }
 
+    function validLocation() {
+      return [currentLat, currentLon].every(Number.isFinite) &&
+        currentLat >= 41.15 && currentLat <= 41.45 &&
+        currentLon >= 69.10 && currentLon <= 69.48;
+    }
+
+    function showLocation() {
+      const district = document.getElementById('district').value;
+      const validDistrict = Object.hasOwn(BUNDLE.districts, district);
+      const status = document.getElementById('location-provenance');
+      const custom = locationSource === 'custom-pin';
+      const valid = validLocation();
+      const coordinates = [currentLat, currentLon].every(Number.isFinite)
+        ? ' (' + currentLat.toFixed(5) + ', ' + currentLon.toFixed(5) + ')' : '';
+      status.textContent = 'Selected district: ' + (validDistrict ? district : 'not selected') + '. ' +
+        (custom ? 'Custom map pin' + coordinates + '. District membership is not verified; choose the district separately.'
+          : validDistrict ? 'Using selected district center' + coordinates + '.' : 'No district center selected.') +
+        (valid ? '' : ' Location is invalid or outside the Tashkent metropolitan area; estimate withheld.');
+      document.getElementById('reset-location').disabled = !validDistrict || (!custom && valid);
+    }
+
+    function updateMarker() {
+      if (!marker) return;
+      if (validLocation()) marker.setLatLng([currentLat, currentLon]).addTo(map);
+      else marker.remove();
+    }
+
+    function resetLocation() {
+      const district = document.getElementById('district').value;
+      const info = Object.hasOwn(BUNDLE.districts, district) ? BUNDLE.districts[district] : null;
+      locationSource = 'district-center';
+      currentLat = info?.lat ?? NaN; currentLon = info?.lon ?? NaN;
+      updateMarker();
+      if (validLocation()) map?.panTo([currentLat, currentLon]);
+      predict();
+    }
+
     function predict() {
       if (!BUNDLE) return;
+      showLocation();
       const useCatBoost = document.getElementById('estimate-model')?.value === 'catboost';
       showActiveModel(useCatBoost);
       const m = BUNDLE.browser_model;
@@ -257,8 +300,7 @@
       // Match the local API's physical sanity check and metropolitan bounding box.
       if (area / rooms < 6) return withholdEstimate('Area must be at least 6 m² per room.');
       if (!Object.hasOwn(BUNDLE.districts, district)) return withholdEstimate('Choose a Tashkent district.');
-      if (![currentLat, currentLon].every(Number.isFinite) ||
-          currentLat < 41.15 || currentLat > 41.45 || currentLon < 69.10 || currentLon > 69.48) {
+      if (!validLocation()) {
         return withholdEstimate('Choose a location in the Tashkent metropolitan area or select a district again.');
       }
       scopeStatus.hidden = true;
@@ -418,21 +460,17 @@
 
       marker = L.marker([currentLat, currentLon]).addTo(map);
       map.on('click', (e) => {
+        locationSource = "custom-pin";
         currentLat = e.latlng.lat; currentLon = e.latlng.lng;
-        marker?.setLatLng([currentLat, currentLon]);
+        updateMarker();
         predict();
       });
 
       } else {
         document.getElementById('map').textContent='Map unavailable. District estimates are still available.';
       }
-      dSel.addEventListener('change', () => {
-        const info = BUNDLE.districts[dSel.value];
-        currentLat = info.lat; currentLon = info.lon;
-        marker?.setLatLng([currentLat, currentLon]);
-        map?.panTo([currentLat, currentLon]);
-        predict();
-      });
+      dSel.addEventListener('change', resetLocation);
+      document.getElementById('reset-location').addEventListener('click', resetLocation);
 
       ['area', 'rooms', 'floor', 'total_floors', 'building_type', 'property_type', 'condition'].forEach((id) => {
         document.getElementById(id).addEventListener('input', predict);
