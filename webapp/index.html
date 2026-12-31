@@ -162,6 +162,7 @@
         <div class="price-box">
           <div class="price-main" id="pred-usd">$—</div>
           <div class="price-uzs" id="pred-uzs">— UZS</div>
+          <p class="note" id="fx-provenance" role="status" hidden></p>
           <div class="meta-row">
             <span>Price / m²: <b id="pred-ppsqm">$—</b></span>
             <span>Selected District Median: <b id="dist-median">$—/m²</b></span>
@@ -222,6 +223,33 @@
     function fmtUSD(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
     function fmtUZS(v) { return Math.round(v / 1e6).toLocaleString('en-US') + ' mln UZS'; }
 
+    // This conversion is separate from the USD model prediction. Never imply live FX.
+    function renderUZS(priceUsd) {
+      const output = document.getElementById('pred-uzs');
+      const provenance = document.getElementById('fx-provenance');
+      const reference = BUNDLE.exchange_rate;
+      const rate = reference?.usd_to_uzs;
+      const date = typeof reference?.official_date === 'string' && reference.official_date.length === 10
+        ? /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(reference.official_date) : null;
+      const [day, month, year] = date ? date.slice(1).map(Number) : [0, 0, 0];
+      const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+      const monthDays = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+      const validDate = year > 0 && month >= 1 && month <= 12 && day >= 1 && day <= monthDays[month - 1];
+      const source = typeof reference?.source === 'string' ? reference.source.trim() : '';
+      const validSource = source.length > 0 && source.length <= 160 && !/[\u0000-\u001f\u007f]/u.test(source);
+      const amount = Number.isFinite(priceUsd) && priceUsd > 0 && Number.isFinite(rate) && rate > 0
+        ? priceUsd * rate : NaN;
+      provenance.hidden = false;
+      if (!Number.isFinite(amount) || amount <= 0 || !validDate || !validSource) {
+        output.textContent = '— UZS';
+        provenance.textContent = 'UZS conversion unavailable: missing or invalid bundled reference rate, date or source. USD estimate is independent.';
+        return;
+      }
+      output.textContent = fmtUZS(amount)+'  (1 USD = '+rate.toLocaleString('en-US')+' UZS)';
+      provenance.textContent = 'Approximate UZS conversion using a bundled reference dated '+
+        date[3]+'-'+date[2]+'-'+date[1]+'. Recorded source: '+source+'. Not a live exchange rate.';
+    }
+
     function withholdEstimate(message) {
       const status = document.getElementById('property-scope-status');
       status.textContent = message;
@@ -229,6 +257,9 @@
       for (const id of ['pred-usd', 'pred-uzs', 'pred-ppsqm', 'dist-median', 'int-80', 'int-90']) {
         document.getElementById(id).textContent = '—';
       }
+      const provenance = document.getElementById('fx-provenance');
+      provenance.textContent = '';
+      provenance.hidden = true;
       document.getElementById('dist-km-label').textContent = '';
       document.getElementById('valuation-interval').hidden = true;
       document.getElementById('factors').innerHTML = '';
@@ -319,9 +350,8 @@
           if (![priceUsd, low80, high80, low90, high90].every(x=>Number.isFinite(x)&&x>0) || !(low90<=low80&&low80<=priceUsd&&priceUsd<=high80&&high80<=high90)) {
             return withholdEstimate('CatBoost could not produce a valid estimate. Select Ridge to use the baseline.');
           }
-          const fx = BUNDLE.exchange_rate.usd_to_uzs;
           document.getElementById('pred-usd').textContent = fmtUSD(priceUsd);
-          document.getElementById('pred-uzs').textContent = fmtUZS(priceUsd * fx)+'  (1 USD = '+fx.toLocaleString('en-US')+' UZS)';
+          renderUZS(priceUsd);
           document.getElementById('pred-ppsqm').textContent = fmtUSD(priceUsd / area)+' / m²';
           const dInfo = BUNDLE.districts[district];
           document.getElementById('dist-median').textContent = fmtUSD(dInfo.median_ppsqm)+' / m² ('+dInfo.count+' listings)';
@@ -376,10 +406,9 @@
       const priceUsd = Math.expm1(logPred);
       const low80 = Math.expm1(logPred - m.q80), high80 = Math.expm1(logPred + m.q80);
       const low90 = Math.expm1(logPred - m.q90), high90 = Math.expm1(logPred + m.q90);
-      const fx = BUNDLE.exchange_rate.usd_to_uzs;
 
       document.getElementById('pred-usd').textContent = fmtUSD(priceUsd);
-      document.getElementById('pred-uzs').textContent = `${fmtUZS(priceUsd * fx)}  (1 USD = ${fx.toLocaleString('en-US')} UZS)`;
+      renderUZS(priceUsd);
       document.getElementById('pred-ppsqm').textContent = `${fmtUSD(priceUsd / area)} / m²`;
       const dInfo = BUNDLE.districts[district];
       document.getElementById('dist-median').textContent = `${fmtUSD(dInfo.median_ppsqm)} / m² (${dInfo.count} listings)`;
