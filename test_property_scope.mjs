@@ -230,3 +230,75 @@ test('optional CatBoost UI switch preserves Ridge default, clears other factors 
   assert.deepEqual(ids.map(id=>el(id).textContent),ridge);
   assert.ok(el('factors').innerHTML.includes('Floorplate Area'));
 });
+
+test('both apartment models keep USD estimates independent of the guarded bundled FX conversion',async()=>{
+  const localBundle=structuredClone(bundle);
+  const predictCat=await loadBrowserCatBoost(localBundle.browser_catboost);
+  const elements=new Map();
+  const el=id=>{if(!elements.has(id))elements.set(id,{value:'',textContent:'',innerHTML:'',hidden:false});return elements.get(id)};
+  const fields={area:'63',rooms:'3',floor:'3',total_floors:'9',district:'Chilonzor',
+    building_type:'Secondary',property_type:'Apartment',condition:'Cosmetic / Good'};
+  for(const [k,v] of Object.entries(fields))el(k).value=v;
+  const context=vm.createContext({document:{getElementById:el},localBundle,predictCat});
+  vm.runInContext(script,context);
+  vm.runInContext('BUNDLE=localBundle; catboostPredictor=predictCat; currentLat=BUNDLE.districts.Chilonzor.lat;currentLon=BUNDLE.districts.Chilonzor.lon;',context);
+  const ref=localBundle.exchange_rate;
+  assert.deepEqual(ref,{usd_to_uzs:12084.47,official_date:'05.12.2026',source:'Central Bank of Uzbekistan'});
+  const snapshot=()=>({usdValues:ids.filter(id=>id!=='pred-uzs').map(id=>el(id).textContent),
+    uzs:el('pred-uzs').textContent,fx:el('fx-provenance').textContent,hidden:el('fx-provenance').hidden});
+  const predict=(rate)=>{
+    localBundle.exchange_rate=rate;
+    vm.runInContext('predict()',context);
+    assert.equal(el('valuation-interval').hidden,false);
+    assert.equal(el('property-scope-status').hidden,true);
+    return snapshot();
+  };
+  const invalid=[
+    undefined,null,{}, { ...ref,usd_to_uzs:'12084.47'}, {...ref,usd_to_uzs:null},
+    {...ref,usd_to_uzs:0},{...ref,usd_to_uzs:-1},{...ref,usd_to_uzs:NaN},{...ref,usd_to_uzs:Infinity},
+    {...ref,usd_to_uzs:Number.MAX_VALUE},
+    {...ref,official_date:undefined},{...ref,official_date:'2026-12-05'},{...ref,official_date:'31.04.2026'},
+    {...ref,official_date:'29.02.2026'},{...ref,official_date:'05.13.2026'},{...ref,official_date:'00.12.2026'},
+    {...ref,official_date:'05.12.0000'},{...ref,official_date:'05.12.2026\n'},
+    {...ref,source:undefined},{...ref,source:'   '},{...ref,source:123},{...ref,source:'A\nB'},{...ref,source:'x'.repeat(161)}
+  ];
+  for (const model of ['ridge','catboost']) {
+    el('estimate-model').value=model;
+    const baseline=predict(ref);
+    assert.match(baseline.usdValues[0],/^\$[\d,]+$/);
+    assert.match(baseline.uzs,/mln UZS  \(1 USD = 12,084\.47 UZS\)/);
+    assert.equal(baseline.fx,'Approximate UZS conversion using a bundled reference dated 2026-12-05. Recorded source: Central Bank of Uzbekistan. Not a live exchange rate.');
+    assert.equal(baseline.hidden,false);
+    const alternate=predict({...ref,usd_to_uzs:12500});
+    assert.deepEqual(alternate.usdValues,baseline.usdValues);
+    assert.notEqual(alternate.uzs,baseline.uzs);
+    const usd=Number(baseline.usdValues[0].replace(/[^0-9]/g,''));
+    assert.equal(alternate.uzs,Math.round(usd*12500/1e6).toLocaleString('en-US')+' mln UZS  (1 USD = 12,500 UZS)');
+    assert.equal(alternate.fx,baseline.fx);
+    const leap=predict({...ref,official_date:'29.02.2024',source:'Synthetic reference'});
+    assert.deepEqual(leap.usdValues,baseline.usdValues);
+    assert.equal(leap.uzs,baseline.uzs);
+    assert.match(leap.fx,/2024-02-29\. Recorded source: Synthetic reference\./);
+    for (const badRate of invalid){
+      const bad=predict(badRate);
+      assert.deepEqual(bad.usdValues,baseline.usdValues);
+      assert.equal(bad.uzs,'— UZS');
+      assert.match(bad.fx,/UZS conversion unavailable.*USD estimate is independent/);
+      assert.equal(bad.hidden,false);
+    }
+    assert.deepEqual(predict(ref),baseline);
+    for (const invalidUsd of [0,-1,NaN,Infinity,Number.MAX_VALUE]){
+      vm.runInContext(`renderUZS(${String(invalidUsd)})`,context);
+      assert.equal(el('pred-uzs').textContent,'— UZS');
+      assert.match(el('fx-provenance').textContent,/UZS conversion unavailable/);
+    }
+    assert.deepEqual(predict(ref),baseline);
+    el('property_type').value='House';
+    vm.runInContext('predict()',context);
+    assert.deepEqual(ids.map(id=>el(id).textContent),ids.map(()=> '—'));
+    assert.equal(el('fx-provenance').textContent,'');
+    assert.equal(el('fx-provenance').hidden,true);
+    el('property_type').value='Apartment';
+    assert.deepEqual(predict(ref),baseline);
+  }
+});

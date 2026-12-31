@@ -28,3 +28,5 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: git fetch --no-tags --depth=1 origin 56d693a25353750d12c24989b49ff9a6fd0c049d
       - run: python tests/test_location_browser.py
+      - run: git fetch --no-tags --depth=1 origin 34c81de60a82784a45ae477dd62b5a08a87921a7
+      - run: python tests/test_fx_browser.py
