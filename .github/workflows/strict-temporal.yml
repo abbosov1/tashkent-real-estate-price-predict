@@ -30,3 +30,5 @@ jobs:
       - run: python tests/test_location_browser.py
       - run: git fetch --no-tags --depth=1 origin 34c81de60a82784a45ae477dd62b5a08a87921a7
       - run: python tests/test_fx_browser.py
+      - run: git fetch --no-tags --depth=1 origin 84d9b21a09acf39085dbeb668ef4061bf21902d1
+      - run: python tests/test_interval_scope_browser.py
