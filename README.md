@@ -78,7 +78,9 @@ Implemented in [`src/models/explainability.py`](./src/models/explainability.py) 
 
 ## 14. Prediction Uncertainty
 Implemented in [`src/models/uncertainty.py`](./src/models/uncertainty.py) ([reports/uncertainty_report.md](./reports/uncertainty_report.md)):
-- **Locally-Adaptive Split Conformal Prediction** calibrated on `val.parquet` (`n=469`) achieved **`77.33%` empirical coverage** at the `80%` nominal target (median width `$21,731`) and **`88.98%` empirical coverage** at the `90%` nominal target (median width `$30,790`) on locked `test.parquet` (`n=472`), paired with $k$-NN density & completeness reliability scoring (`High` / `Moderate` / `Low`).
+- **Historical CatBoost v1.1.0 intervals:** the nominal 80% and 90% intervals covered **365/472 (77.33%)** and **420/472 (88.98%)** listings respectively in the historical group-disjoint test mixture (apartments, houses and townhouses were eligible for research); median widths were `$21,731` and `$30,790`. The local API additionally reports qualitative $k$-NN density and completeness reliability tiers.
+- The default browser Ridge is a different estimator with its own intervals. On the previously inspected 51-listing compatible newer apartment subset, the nominal 80%/90% intervals covered 25/51 and 33/51 for Ridge, versus 38/51 and 41/51 for CatBoost. Neither achieved its nominal targets there ([comparison](./BROWSER-CATBOOST-20261228.md)).
+- These are historical asking-price results, not individual confidence percentages or guarantees for apartments today. The original calibration data also contributed to champion selection. See [calibration protocol, artifact provenance, and the independent evaluation gate](./docs/MODEL_METHODOLOGY.md#5-uncertainty-protocol-audit) before interpreting or updating these intervals.
 
 ![Conformal Prediction Intervals](./reports/figures/uncertainty/01_conformal_prediction_intervals.png)
 
