@@ -67,7 +67,7 @@ curl -X POST http://127.0.0.1:8000/predict \
 ---
 
 ## 5. `POST /predict/batch`
-Evaluates `1..100` property dictionaries in a single call, isolating House/Townhouse abstentions and per-record validation failures without aborting valid items:
+Evaluates `1..100` property dictionaries in a single call, isolating House/Townhouse abstentions and per-record validation failures without aborting valid items. Both routes reject boolean numeric attributes and unexpected property fields; malformed or overflowing numeric values in a batch produce an error for that record only. Valid numeric strings and omitted optional attributes retain their existing behavior. Batch errors for unexpected fields do not repeat the field name or value. Single-route schema errors retain FastAPI's existing `detail` response contract:
 
 ```json
 {
