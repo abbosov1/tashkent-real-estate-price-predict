@@ -107,10 +107,9 @@ def run(browser, html, candidate, mobile=False, available=True):
         expect(model_picker).to_have_value("ridge")
         expect(page.locator("#model-availability")).to_contain_text(
             "Optional CatBoost is available" if available else "Optional CatBoost is unavailable")
-        if available:
-            expect(page.locator("#catboost-option")).to_be_enabled()
-        else:
-            expect(page.locator("#catboost-option")).to_be_disabled()
+        # The native option has a disabled DOM property; Playwright's generic
+        # enabled/disabled assertion does not recognize OPTION in this browser.
+        assert page.locator("#catboost-option").evaluate("(option) => option.disabled") == (not available)
         assert page.evaluate("BUNDLE.champion_metrics.uncertainty.test_coverage_90_pct") == 88.98
         if candidate and available and not mobile:
             print("CHAMPION_METRIC_KEYS", page.evaluate("Object.keys(BUNDLE.champion_metrics)"),
