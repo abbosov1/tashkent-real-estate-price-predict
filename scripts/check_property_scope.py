@@ -83,6 +83,80 @@ class PropertyScopeSmoke(unittest.TestCase):
                 self.assertEqual([r["status"] for r in batch.json()["results"]], ["error", "ok", "error"])
                 self.assertEqual(model.predict.call_count, 2)
 
+                # Compare the exact real route contracts while the model and SHAP
+                # boundary is controlled. No synthetic price-accuracy claim.
+                explicit = {
+                    **apt, "floor": 4, "total_floors": 9,
+                    "latitude": 41.285, "longitude": 69.205,
+                }
+                numeric_strings = {
+                    **explicit,
+                    "area": "75.0", "rooms": "3.0", "floor": "4",
+                    "total_floors": "9", "latitude": "41.285", "longitude": "69.205",
+                }
+                valid = client.post("/predict", json=explicit)
+                self.assertEqual(valid.status_code, 200)
+                expected = valid.json()
+                numeric = client.post("/predict", json=numeric_strings)
+                self.assertEqual(numeric.status_code, 200)
+                self.assertEqual(numeric.json(), expected)
+                self.assertEqual(expected["estimated_price_usd"], 100000.0)
+                model.predict.reset_mock()
+
+                boolean_records = [
+                    ({**explicit, **({"floor": 1} if name == "total_floors" else {}), name: True}, name)
+                    for name in ("area", "rooms", "floor", "total_floors", "latitude", "longitude")
+                ] + [
+                    ({**explicit, name: False}, name)
+                    for name in ("rooms", "floor", "total_floors")
+                ]
+                # int is a valid JSON number but these values overflow float().
+                overflow = 10**400
+                bad = boolean_records + [
+                    ({**explicit, "total_floor": "fictional-not-a-property-field"}, "payload"),
+                    ({**explicit, "price_usd": "fictional-unexpected-value"}, "payload"),
+                    ({**explicit, "area": overflow}, "area"),
+                    ({**explicit, "latitude": overflow}, "latitude"),
+                    ({**explicit, "longitude": overflow}, "longitude"),
+                ]
+                for record, field in bad:
+                    response = client.post("/predict", json=record)
+                    self.assertEqual(response.status_code, 422, field)
+                model.predict.assert_not_called()
+
+                # A malformed row previously aborted the entire mixed batch
+                # for overflowing numbers, and unknown fields got ignored.
+                records = [apt, *[record for record, _ in bad], numeric_strings, explicit]
+                response = client.post("/predict/batch", json={"records": records})
+                self.assertEqual(response.status_code, 200)
+                body = response.json()
+                self.assertEqual(body["total"], len(records))
+                self.assertEqual(body["succeeded"], 3)
+                self.assertEqual(body["failed"], len(bad))
+                self.assertEqual([row["index"] for row in body["results"]], list(range(len(records))))
+                self.assertEqual(body["results"][0]["prediction"], baseline.json())
+                self.assertEqual(body["results"][-2]["prediction"], expected)
+                self.assertEqual(body["results"][-1]["prediction"], expected)
+                for row, (_, field) in zip(body["results"][1:-2], bad, strict=True):
+                    self.assertEqual(row["status"], "error", field)
+                    self.assertIsNone(row["prediction"])
+                    self.assertTrue(any(e["field"] == field for e in row["errors"]))
+                    if field == "payload":
+                        self.assertEqual(
+                            row["errors"],
+                            [{"field": "payload", "message": "Unexpected property attributes are not allowed."}],
+                        )
+                self.assertNotIn("fictional-not-a-property-field", response.text)
+                self.assertNotIn("fictional-unexpected-value", response.text)
+                self.assertNotIn('"total_floor":', response.text)
+                self.assertEqual(model.predict.call_count, 3)
+                print(
+                    "NUMERIC_API_CONTRACT: 14 invalid records rejected by single and batch; "
+                    "3 valid records preserved in order; numeric strings and omitted fields unchanged; "
+                    "controlled model boundary.",
+                    flush=True,
+                )
+
             with (
                 patch.object(RealEstateAPIClient, "get_health", return_value={"model_available": True, "model_version": "1.1.0"}),
                 patch.object(RealEstateAPIClient, "get_districts", return_value=["Chilonzor"]),
