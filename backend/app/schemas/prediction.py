@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class PropertyPredictionRequest(BaseModel):
@@ -50,6 +50,15 @@ class PropertyPredictionRequest(BaseModel):
     )
     latitude: float | None = Field(default=None, description="Optional WGS84 latitude inside Tashkent.")
     longitude: float | None = Field(default=None, description="Optional WGS84 longitude inside Tashkent.")
+
+    # Lax Pydantic coercion would turn JSON true/false into integers before
+    # canonical inference validation, unlike raw batch records.
+    @field_validator("area", "rooms", "floor", "total_floors", "latitude", "longitude", mode="before")
+    @classmethod
+    def reject_boolean_numbers(cls, value: Any) -> Any:
+        if isinstance(value, bool):
+            raise ValueError("Boolean is not a valid numeric property attribute.")
+        return value
 
 
 class BatchPredictionRequest(BaseModel):

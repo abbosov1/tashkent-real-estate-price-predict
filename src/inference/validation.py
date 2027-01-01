@@ -6,6 +6,7 @@ import math
 from typing import Any
 
 from src.config import TASHKENT_DISTRICTS, TASHKENT_LAT_BOUNDS, TASHKENT_LON_BOUNDS
+from src.data.dataset_builder import MODEL_FEATURES
 
 ALLOWED_BUILDING_TYPES: frozenset[str] = frozenset({"New building", "Secondary", "Unknown"})
 ALLOWED_PROPERTY_TYPES: frozenset[str] = frozenset({"Apartment", "House", "Townhouse"})
@@ -67,7 +68,7 @@ def _parse_strict_float(val: Any, field: str, errors: list[dict[str, str]]) -> f
         return None
     try:
         num = float(val)
-    except (ValueError, TypeError):
+    except (ValueError, TypeError, OverflowError):
         errors.append({"field": field, "message": "Must be a finite numeric value."})
         return None
     if math.isnan(num) or math.isinf(num):
@@ -80,6 +81,14 @@ def validate_property_payload(payload: dict[str, Any]) -> dict[str, Any]:
     """Validate and canonicalize a single property input dictionary."""
     if not isinstance(payload, dict):
         raise PropertyInputValidationError([{"field": "payload", "message": "Input must be a JSON object."}])
+
+    # A batch record reaches here without Pydantic's single-route extra="forbid".
+    # Reject a misspelled or unexpected field instead of silently imputing it.
+    # Do not echo the unrecognized field name or its value.
+    if any(field not in MODEL_FEATURES for field in payload):
+        raise PropertyInputValidationError(
+            [{"field": "payload", "message": "Unexpected property attributes are not allowed."}]
+        )
 
     errors: list[dict[str, str]] = []
 
