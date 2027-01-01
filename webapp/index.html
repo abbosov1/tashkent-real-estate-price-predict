@@ -167,10 +167,11 @@
             <span>Price / m²: <b id="pred-ppsqm">$—</b></span>
             <span>Selected District Median: <b id="dist-median">$—/m²</b></span>
           </div>
-          <div class="interval" id="valuation-interval">
-            <div><b>80% Conformal Interval:</b> <span id="int-80">—</span></div>
-            <div class="int-bar"><div class="int-90"></div><div class="int-80"></div></div>
-            <div><b>90% Conformal Interval:</b> <span id="int-90">—</span></div>
+          <div class="interval" id="valuation-interval" role="group" aria-label="Estimated price ranges" aria-describedby="interval-scope-note">
+            <div><b>Nominal 80% range:</b> <span id="int-80">—</span></div>
+            <div class="int-bar" aria-hidden="true"><div class="int-90"></div><div class="int-80"></div></div>
+            <div><b>Nominal 90% range:</b> <span id="int-90">—</span></div>
+            <p id="interval-scope-note" class="note">The selected model estimates these ranges from historical asking prices. The percentages are target coverage levels, not probabilities for this apartment or guarantees of current coverage.</p>
           </div>
         </div>
 
@@ -436,7 +437,7 @@
       document.getElementById('stats-row').innerHTML = [
         ['Local Champion Model', `${cm.model_name.replace(' (Tuned)', '')} v${cm.model_version}`],
         ['Local Val MAPE / ±15%', `${cm.val.mape_pct}% · ${cm.val.within_15pct}%`],
-        ['Local 90% Conformal Cov.', `${cm.uncertainty.test_coverage_90_pct}%`],
+        ['Local CatBoost historical mixed-property test · nominal 90% coverage', `${cm.uncertainty.test_coverage_90_pct}%`],
         ['Cleaned Listings', `${cm.total_listings.toLocaleString('en-US')} (12 districts)`],
       ].map(([k, v]) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
 
